@@ -1,0 +1,9 @@
+{
+  "name": "tribu-de-fuego-tests",
+  "private": true,
+  "description": "Pruebas sin navegador (jsdom) con jugadores bot",
+  "scripts": {
+    "test": "node bots.js casual 2 && node bots.js optimizador 2 && node arbol.js && node reset.js"
+  },
+  "devDependencies": { "jsdom": "^24.0.0" }
+}
