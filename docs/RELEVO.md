@@ -6,7 +6,7 @@ Para el agente que siga, en cualquier programa. Lee en este orden: `AGENTS.md`, 
 `index.html` es todavía la **v6.2 jugable**. El arte nuevo (`art/*.webp`), el estilo nuevo (`src/game.css`) y las herramientas están listos. **Falta reescribir `src/game.js` y el cuerpo de `index.html`.**
 
 **No corras `node tools/build.js` hasta tener las dos cosas:** metería el estilo nuevo con el código viejo y rompería el juego. Para volver a la v6.2: `git checkout index.html`.
-Nada de esto está en GitHub: son cambios locales sin commit. No hagas commit ni push sin que Marvic lo pida.
+Todo esto está en la rama `v7-en-curso` de GitHub; `main` sigue en la v6.2. Trabaja en esa rama. No hagas commit ni push sin que Marvic lo pida.
 
 ## Órdenes de Marvic (mandan sobre todo)
 1. Los assets buenos están en su escritorio, carpeta `Cavernicola` (y `Cavernicola/Cartas`). Ya están copiados en `assets/originales/` y `assets/originales/cartas/`.
