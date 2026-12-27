@@ -23,3 +23,4 @@
 | Dic 27 | Letra Lilita One y Fredoka en vez de Pixelify Sans | Sus números no se distinguían |
 | Dic 27 | Marco de ataque provisional: el de defensa recoloreado | El original no existe todavía |
 | Dic 27 | Herramientas en Node en vez de Python | La PC de Marvic no tiene Python |
+| Dic 27 | Habilidades activas: 4 rutas de 3 niveles, se equipa una, un uso por pelea y sin costo de energía | Aprobado por Marvic; reemplaza la decisión de tener un solo árbol. Valores en RELEVO.md, sin programar todavía |

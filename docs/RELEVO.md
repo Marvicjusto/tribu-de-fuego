@@ -74,7 +74,7 @@ Marca de inicio con el héroe, letreros sin cortar, paneles `#mleg` (leyenda) y 
 
 ### 7. Árboles
 - Pasivas: ramas hacia las esquinas, cerca de (34,35), (20,21) y (7,7) en espejo, sin encimarse. Siguen siendo 13 nodos.
-- Habilidades activas (nuevo, `data-tab="hab"`): 4 rutas de 3 niveles, se equipa una, **un uso por pelea, sin costo de energía**. **Propuesta mía, Marvic no la ha aprobado:** Fuego, Quema 3/5/7; Armas, daño 6/9/12 que ignora bloqueo; Defensa, bloqueo 6/10/14; Caza, roba 1, roba 2 +1 energía, roba 3 +1 energía. Guardar en `S.sk` y `S.skEq`; botón `#skill` en la pelea; dibujos `h_fuego h_armas h_defensa h_caza`.
+- Habilidades activas (nuevo, `data-tab="hab"`): 4 rutas de 3 niveles, se equipa una, **un uso por pelea, sin costo de energía**. **Aprobado por Marvic (27 dic 2026):** Fuego, Quema 3/5/7; Armas, daño 6/9/12 que ignora bloqueo; Defensa, bloqueo 6/10/14; Caza, roba 1, roba 2 +1 energía, roba 3 +1 energía. Guardar en `S.sk` y `S.skEq`; botón `#skill` en la pelea; dibujos `h_fuego h_armas h_defensa h_caza`.
 
 ### 8. Cierre
 - Armar, probar, mirar las capturas en los 3 tamaños y corregir. Revisar también campamento, cueva, tesoro, premio, final, tundra, volcán, jefe, 7 cartas o más y partida vacía.

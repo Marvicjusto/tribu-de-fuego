@@ -9,7 +9,7 @@
 
 ## Después
 - [ ] Dibujos que faltan: 3 cartas tuyas, 37 del rival y el marco de ataque; lista en `RELEVO.md`: prompts en `PROMPTS-cartas.md` grupos 4 y 5.
-- [ ] Árbol de habilidades activas, aparte del Árbol de la tribu (pasivas).
+- [ ] Árbol de habilidades activas, aparte del Árbol de la tribu (pasivas). Reglas aprobadas; falta programarlo.
 - [ ] Inventario y mapa más cerca de los conceptos (mapa por biomas).
 - [ ] Peleas de jefe más cortas (hoy pueden pasar del minuto).
 - [ ] Pantallas Tribu y Evento, cuando tengan contenido.
