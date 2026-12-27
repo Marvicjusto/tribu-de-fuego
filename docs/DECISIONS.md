@@ -18,3 +18,8 @@
 | Dic 27 | Tribu y Evento fuera del menú | El juego no tiene nada que mostrar ahí todavía; un botón vacío confunde |
 | Dic 27 | Texto de las cartas lo pone el juego, no la imagen | Para que se lea y se pueda cambiar; números escritos en imágenes de ChatGPT son de ejemplo |
 | Dic 27 | Marco y reverso de carta sacados de la hoja de interfaz de ChatGPT | Es la dirección visual que eligió Marvic |
+| Dic 27 | Imágenes de la carpeta Extra fuera del juego, menos la hoja de botones y barras | Lo decidió Marvic; los conceptos solo guían la organización |
+| Dic 27 | Arte en buena resolución, sin bajarlo a 64 px | La conversión anterior perdía detalle (cara del oso, ojos del lobo) |
+| Dic 27 | Letra Lilita One y Fredoka en vez de Pixelify Sans | Sus números no se distinguían |
+| Dic 27 | Marco de ataque provisional: el de defensa recoloreado | El original no existe todavía |
+| Dic 27 | Herramientas en Node en vez de Python | La PC de Marvic no tiene Python |

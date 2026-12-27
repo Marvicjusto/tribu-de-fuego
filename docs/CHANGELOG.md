@@ -1,4 +1,5 @@
 # Versiones
+- **v7 (en curso, sin armar todavía):** ver `RELEVO.md`.
 - **Repo (Dec 27, 2026):** primera subida a GitHub con documentación; sin referencias de Pinterest.
 - **v6.2 (Dec 27, 2026):** botón Empezar de cero con confirmación.
 - **v6.1:** inicio con menú (Aldea, Cacería, Equipo, Árbol, JUGAR) y Árbol de la tribu con 4 ramas.

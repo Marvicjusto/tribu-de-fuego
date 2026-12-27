@@ -2,11 +2,13 @@
 
 **Qué es:** Tribu de Fuego, roguelike de cartas de cavernícolas en pixel art. Juego de una sola página, sin dependencias. Dueño: Marvic. Lee `README.md` y `docs/GDD.md` antes de tocar nada.
 
+> **Hay una versión 7 a medias. Lee `docs/RELEVO.md` antes de tocar nada:** dice qué está hecho, qué falta y qué arte se puede usar.
+
 ## Cómo trabajar
 1. Edita `src/game.js` y `src/game.css`, nunca `index.html` directo (el build lo pisa).
-2. `python3 tools/build.py` para armar `index.html`.
+2. `node tools/build.js` para armar `index.html`.
 3. `cd tests && npm install && npm test`. Si cambias reglas de pelea, corre también `node bots.js novato 3` y `T=0 node bots.js optimizador 3` y mira las victorias y los turnos.
-4. Revisa en un navegador real (`python3 -m http.server`) antes de decir que algo se ve bien. Las pruebas no ven la pantalla.
+4. Revisa en un navegador real (`node tests/capturas.js`) antes de decir que algo se ve bien. Las pruebas no ven la pantalla.
 5. **Regla de Marvic:** cada vez que cambies el juego, actualiza en el mismo trabajo `docs/CHANGELOG.md` (versión nueva), `docs/DECISIONS.md` (si decidiste algo) y `docs/ROADMAP.md` (si cambió lo pendiente), sin que te lo pidan. Si cambias reglas o pantallas, actualiza también `docs/GDD.md` y `docs/ARCHITECTURE.md`.
 
 ## Reglas de diseño que no se cambian sin preguntar

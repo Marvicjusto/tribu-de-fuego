@@ -1,0 +1,7 @@
+{
+  "name": "tribu-de-fuego-tools",
+  "private": true,
+  "description": "Conversión del arte y armado del juego",
+  "scripts": { "arte": "node arte.js", "build": "node build.js" },
+  "devDependencies": { "sharp": "^0.34.0" }
+}
