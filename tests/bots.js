@@ -39,6 +39,7 @@ const S={
   const lethal=p.filter(x=>x.t==='atk'&&x.dmg>=f.hp+(x.id==='lanza'?0:f.block)).sort((a,b)=>a.cost-b.cost)[0];if(lethal)return lethal;
   if(F.psn>=3){const h=p.find(x=>x.id==='hierbas');if(h)return h}
   const buf=p.find(x=>['grito','rugido','rugido_cazador','pintura','totem','afilar','tambor','cardo','danza','ojo'].includes(x.id)&&(x.cost===0||F.turn<=2));if(buf)return buf;
+  const burnC=p.find(x=>['incendio','avivar','brasa','lanza_ignea','antorcha'].includes(x.id)&&f.hp>12&&!f.burn);if(burnC&&t.run.mentor==='chaman')return burnC;
   const inc=incoming();
   if(inc>=Math.min(12,hp*.35)){const df=p.filter(x=>x.t==='def').sort((a,b)=>b.cost-a.cost)[0];if(df)return df}
   if(hp<max*.45){const h=p.find(x=>['asado','hierbas'].includes(x.id));if(h)return h}

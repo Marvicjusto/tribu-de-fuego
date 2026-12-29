@@ -417,15 +417,15 @@ const quickBalance=()=>Number(run?.balance)>=5;
 const tribal=()=>Number(run?.balance)>=6;
 // V18: cada mentor cambia una regla de la pelea (antes daban +1 a la primera carta).
 const MENTORS={
- rastreadora:{n:'Rastreadora',ic:'eye',d:'Cada carta que guardas para el turno siguiente cuesta 1 menos.',deck:'Pedrada + Esquivar'},
- forjador:{n:'Forjador',ic:'escudo',d:'Tu Bloqueo no se pierde al empezar el turno: baja a la mitad.',deck:'Lanza + Hacha'},
+ rastreadora:{n:'Rastreadora',ic:'eye',d:'La primera carta guardada que juegas cada turno cuesta 1 menos.',deck:'Pedrada + Esquivar'},
+ forjador:{n:'Forjador',ic:'escudo',d:'Tu Bloqueo no se pierde al empezar el turno: baja a la mitad.',deck:'Hacha + Embestida'},
  chaman:{n:'Chamán',ic:'flame',d:'La Quema del rival no baja al final del turno.',deck:'Antorcha + Incendio'}
 };
 // V18: cada jefe tiene una ley que te limita a ti y deja dos salidas.
 const BOSS_RULES={
- jefe:{n:'Ley del clan',ic:'furia',d:'Si juegas 3 cartas o más en un turno, el jefe gana 2 de Furia. Juega menos cartas y más fuertes, o frénalo con Débil y Bloqueo.',short:'3 cartas o más en un turno: +2 Furia al jefe'},
- mamut:{n:'Lana gruesa',ic:'pelt',d:'Tus golpes de menos de 6 le hacen 0. Junta Furia y Racha para golpes grandes, o usa Quema y Espinas, que sí entran.',short:'Golpes de menos de 6 le hacen 0'},
- mamutL:{n:'Sangre de lava',ic:'quema',d:'Cada Quema que le pones te quema a ti la mitad. Pégale con golpes directos o cúrate a tiempo.',short:'Tu Quema también te quema (la mitad)'}
+ jefe:{n:'Ley del clan',ic:'furia',d:'Si juegas 3 cartas o más en un turno, el jefe gana 2 de Furia. Juega menos cartas y más fuertes, o frénalo con Débil y Bloqueo.',short:'3+ cartas por turno: +2 Furia'},
+ mamut:{n:'Lana gruesa',ic:'pelt',d:'Tus golpes de menos de 6 le hacen 0. Junta Furia y Racha para golpes grandes, o usa Quema y Espinas, que sí entran.',short:'Golpes de menos de 6: 0'},
+ mamutL:{n:'Sangre de lava',ic:'quema',d:'Cada Quema que le pones te quema a ti la mitad. Pégale con golpes directos o cúrate a tiempo.',short:'Tu Quema también te quema'}
 };
 const mentor=()=>tribal()&&MENTORS[run.mentor]||null;
 const mentorIs=k=>tribal()&&run?.mentor===k;
@@ -486,7 +486,7 @@ function newEnergy(){
 }
 
 const lengthOfRun=()=>run?.map?.length||STEPS;
-function openingDeck(quick=false,role=null){const ids=quick?['garrote','garrote','piedra','doble','lanza','cuero','cuero','contra','hierbas','antorcha']:[...START];if(TP('fu1'))ids[0]='grito';if(TP('su1'))ids[5]='contra';if(TP('en1'))ids[1]='antorcha';if(role==='rastreadora'){ids[0]='piedra';ids[5]='esquiva'}if(role==='forjador'){ids[0]='lanza';ids[2]='hacha'}if(role==='chaman'){ids[0]='antorcha';ids[2]='incendio'}return ids.map(id=>mkCard(id))}
+function openingDeck(quick=false,role=null){const ids=quick?['garrote','garrote','piedra','doble','lanza','cuero','cuero','contra','hierbas','antorcha']:[...START];if(TP('fu1'))ids[0]='grito';if(TP('su1'))ids[5]='contra';if(TP('en1'))ids[1]='antorcha';if(role==='rastreadora'){ids[0]='piedra';ids[5]='esquiva'}if(role==='forjador'){ids[0]='embestida';ids[2]='hacha'}if(role==='chaman'){ids[0]='antorcha';ids[2]='incendio'}return ids.map(id=>mkCard(id))}
 function firstTalentOptions(){return ['fu1','su1','en1'].filter(id=>!TP(id))}
 function grantFirstTalent(id){if(!S.initiationPending||!firstTalentOptions().includes(id))return false;S.tree??={};S.tree[id]=1;S.initiationPending=false;S.initiationDone=true;save();return true}
 function initiation(then){const choices=TREE.filter(n=>firstTalentOptions().includes(n.id));if(!choices.length){S.initiationPending=false;S.initiationDone=true;save();return then()}const o=ov('<h2>La tribu aprende de tu caída</h2><p>Elige una mejora pasiva permanente. No tienes que pagar por esta primera lección.</p><div class="row initiationChoices">'+choices.map(n=>'<button class="btn cy" data-init="'+n.id+'">'+ico(n.ic,2)+'<b>'+n.n+'</b><span>'+n.d+'</span></button>').join('')+'</div>','win');o.onclick=e=>{const b=e.target.closest('[data-init]');if(b&&grantFirstTalent(b.dataset.init)){closeOv();then()}}}
@@ -743,6 +743,7 @@ function routePreview(n,s){
   const tm=worldLootMult(),a=Math.round(3*tm),b=Math.round(6*tm);
   return previewChip('meat',a+'–'+b)+previewChip('log',a+'–'+b)+previewChip('stone',a+'–'+b)+previewChip('mazo','Carta')
  }
+ if(n.type==='boss'&&tribal())return previewChip('meat',range(20,28))+previewChip('log',range(16,24))+previewChip('stone',range(16,24))+previewChip('bone','6')+previewChip('chest','Equipo*');
  let meat=0,mat=0,bones=0;
  n.foes?.forEach(id=>{const d=FOES[id],k=d.boss?3:d.el?2:1;if(d.k==='a'){meat+=k;if(d.el||d.boss)bones+=d.boss?3:2}else{mat+=k;if(d.el||d.boss)bones+=2}});
  const bonus=n.type==='el'&&!huntedElite()?CACHE:0;
@@ -857,8 +858,8 @@ function closeOv(){
   restoreFocus=null;
 }
 function baseCost(c){const d=CARDS[c.id];return c.up&&d.uc!==undefined?d.uc:d.c}
-// Rastreadora: la carta que guardaste de un turno a otro cuesta 1 menos. Es lo que enseña la carta.
-function costNow(c){const b=baseCost(c);return F&&c._el&&c.kept&&mentorIs('rastreadora')?Math.max(0,b-1):b}
+// Rastreadora: la primera carta guardada (de un turno a otro) que juegas cada turno cuesta 1 menos. Es lo que enseña la carta.
+function costNow(c){const b=baseCost(c);return F&&c._el&&c.kept&&!F.keptUsed&&mentorIs('rastreadora')?Math.max(0,b-1):b}
 // Tambor: la próxima carta con coste sale gratis. La carta sigue enseñando su coste; el aviso va aparte.
 function costOf(c){if(F&&F.free&&c._el&&costNow(c)>0)return 0;return costNow(c)}
 function cardValues(c){const d=CARDS[c.id],v=(c.up?d.u:d.v).slice();if(modern()){if(['cuero','esquiva','contra','muralla'].includes(c.id))v[0]+=1;if(c.id==='contra')v[1]+=1;if(c.id==='cardo')v[0]+=1;if(c.id==='trampa')v[0]+=2}if(quickBalance()){const push={garrote:1,piedra:1,doble:1,antorcha:1,lanza:2,hacha:1,boleadora:1,mazazo:3,lanza_ignea:2,ascendente:1,martillo_esquirlas:1};v[0]+=(push[c.id]||0);if(['antorcha','lanza_ignea'].includes(c.id))v[1]++;if(c.id==='incendio')v[0]++}return v}
@@ -1343,7 +1344,7 @@ function refresh(){
     c._el.setAttribute('aria-disabled',String(costOf(c)>F.energy));const sel=c._el.classList.contains('sel');c._el.className=inner.className+(costOf(c)>F.energy?' no':' ok')+(sel?' sel':'')}});
   $('endt').classList.toggle('ready',!playable().length&&!skillReady());
   const eb=$('eat');eb.innerHTML=`${ico("meat",1.8)}<i>${S.jerky}</i>`;eb.disabled=!S.jerky||run.hp>=run.max;
-  const r=$('racha'),bonus=modern()?Math.min(3,F.racha):F.racha;r.classList.toggle('on',bonus>0||(tribal()&&F.played>0&&F.energy>0));r.innerHTML=(bonus>=3?`¡Racha +${bonus}!`:`Racha +${bonus}`)+(tribal()?'<small>'+(bonus>=3?'Al máximo este turno':'Cambia de tipo de carta: +1')+'</small>':'');
+  const r=$('racha'),bonus=modern()?Math.min(3,F.racha):F.racha;r.classList.toggle('on',bonus>0||(tribal()&&F.played>0&&F.energy>0));r.innerHTML=(bonus>=3?`¡Racha +${bonus}!`:`Racha +${bonus}`)+(tribal()?'<small>'+(bonus>=3?'Máximo':'Otro tipo: +1')+'</small>':'');
   drawPl();drawFoe();advise();
 }
 function handMetrics(n,W){
@@ -1385,7 +1386,7 @@ function envTick(who){
 }
 async function startTurn(){
   if(!F)return;
-  F.enemyTurn=false;F.turn++;if(tribal()){F.volDiscard=false;F.hand.forEach(c=>c.kept=mentorIs('rastreadora')?1:0)}F.blinded=rebalanced()&&!!F.mudPending;F.mudPending=0;if(F.turn>1&&!F.keep)F.block=mentorIs('forjador')?Math.floor(F.block/2):0;F.keep=0;F.thornsT=0;F.played=0;F.free=0;
+  F.enemyTurn=false;F.turn++;if(tribal()){F.volDiscard=false;F.keptUsed=0;F.hand.forEach(c=>c.kept=mentorIs('rastreadora')?1:0)}F.blinded=rebalanced()&&!!F.mudPending;F.mudPending=0;if(F.turn>1&&!F.keep)F.block=mentorIs('forjador')?Math.floor(F.block/2):0;F.keep=0;F.thornsT=0;F.played=0;F.free=0;
   if(iv('costillas'))F.block+=1+2*iv('costillas');
   const p=$('pl');
   if(F.psn){const d=Math.min(run.hp-1,Math.max(0,F.psn-iv('ambar')));run.hp=Math.max(1,run.hp-d);pop(p,'-'+d,'#7dff4a');sparks(p,'#7dff4a',10);sfx.poison();F.psn=Math.max(0,F.psn-1)}
@@ -1590,7 +1591,7 @@ async function playHandCard(el){
   const i=F.hand.findIndex(c=>c._el===el);if(i<0)return;
   const c=F.hand[i],d=CARDS[c.id],v=cardValues(c),cost=costOf(c);
   if(cost>F.energy){anim(el,'shake');anim($('energy'),'no');sfx.no();return}
-  busy=true;clearTimeout(F._auto);F.energy-=cost;if(F.free&&costNow(c)>0)F.free=0;sfx.card();
+  busy=true;clearTimeout(F._auto);F.energy-=cost;if(F.free&&costNow(c)>0)F.free=0;if(costNow(c)<baseCost(c))F.keptUsed=1;sfx.card();
   F.hand.splice(i,1);el.style.visibility='hidden';layHand();const before=combatState();
   const tgt=d.t==='atk'||['incendio','brasa','avivar'].includes(c.id)?$('foe'):$('pl');
   await flyCard(el,tgt);el.remove();c._el=null;
@@ -1717,7 +1718,7 @@ function loseFight(){if(window.__tribuStats)window.__tribuStats.push({k:'fight',
 // Gancho de pruebas: los bots (tests/bots.js) leen el estado y juegan cartas sin depender de gestos.
 window.__tribu={CARDS,EC,FOES,get S(){return S},get run(){return run},get F(){return F},get busy(){return busy},foe:()=>foe(),costOf:c=>costOf(c),
  play:i=>F&&F.hand[i]&&F.hand[i]._el?playHandCard(F.hand[i]._el):null,forecast:()=>F&&foe()&&typeof foeForecast==='function'?foeForecast(foe()):null,
- startRun:r=>startRun(r),startFight:(ids,type)=>startFight(ids,type),bossLawText:t=>bossLawText(t),
+ startRun:r=>startRun(r),drawMap:()=>{show('map');drawMap()},startFight:(ids,type)=>startFight(ids,type),bossLawText:t=>bossLawText(t),
  outlook:c=>outlook(c),dmgOut:(b,id)=>dmgOut(b,id),attackBase:(c,v)=>attackBase(c,v),cardValues:c=>cardValues(c),attackHits:(c,v)=>attackHits(c,v)};
 
 /* ---------- boot ---------- */
