@@ -3,7 +3,11 @@
   "private": true,
   "description": "Pruebas sin navegador (jsdom) con jugadores bot",
   "scripts": {
-    "test": "node bots.js casual 2 && node bots.js optimizador 2 && node arbol.js && node reset.js"
+    "test": "node bots.js casual 2 && node bots.js optimizador 2 && node arbol.js && node reset.js",
+    "sim": "node sim.js",
+    "analitico": "node analitico.js"
   },
-  "devDependencies": { "jsdom": "^24.0.0" }
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
 }

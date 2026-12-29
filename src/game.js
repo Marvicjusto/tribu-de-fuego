@@ -127,7 +127,7 @@ const FOES={
  tigreF:{n:'Tigre de ceniza',s:'tigreF',hp:44,k:'a',el:1,d:['zarp','zarps','brasa','carga','rugE']},
  oso:{n:'Oso cavernario',s:'oso',hp:50,k:'a',el:1,d:['abrazo','carga','hiber','zarp']},
  osoB:{n:'Oso polar',s:'osoB',hp:54,k:'a',el:1,d:['abrazo','helado','hiber','carga','zarp']},
- jefe:{n:'Jefe Colmillo Rojo',s:'jefe',hp:82,k:'t',boss:1,d:['jgarr','gritoE','jesc','jdob'],p2:{at:.5,txt:'¡El jefe llama a su tribu!',add:['lanzas','lanzas','gritoE'],env:'tambores'}},
+ jefe:{n:'Jefe Colmillo Rojo',s:'jefe',hp:82,k:'t',boss:1,d:['jgarr','gritoE','jesc','jdob'],p2:{at:.5,txt:'¡El jefe llama a su tribu!',add:['lanzas','gritoE'],env:'tambores'}},
  mamut:{n:'Mamut lanudo',s:'mamut',hp:102,k:'a',boss:1,d:['piso','carga','barr','lana','piso'],p2:{at:.5,txt:'¡El mamut entra en estampida!',add:['piso2','carga'],env:'avalancha'}},
  mamutL:{n:'Mamut de lava',s:'mamutL',hp:120,k:'a',boss:1,d:['piso','lava','carga','lana','barr'],p2:{at:.5,txt:'¡El volcán despierta!',add:['piso2','lava'],env:'erupcion'}}
 };
@@ -135,7 +135,7 @@ const ENV={
  viento:{n:'Viento del bosque',d:'Cada 3 turnos robas 1 carta más'},
  ventisca:{n:'Ventisca',d:'Cada 3 turnos los dos pierden el bloqueo y reciben 2 de daño'},
  ceniza:{n:'Lluvia de ceniza',d:'Cada 3 turnos los dos reciben Quema 3'},
- tambores:{n:'Tambores de guerra',d:'Cada turno el jefe gana 1 Furia'},
+ tambores:{n:'Tambores de guerra',d:'Cada 2 turnos el jefe gana 1 Furia'},
  avalancha:{n:'Avalancha',d:'Cada turno los dos reciben 3 de daño'},
  erupcion:{n:'Erupción',d:'Cada turno los dos reciben Quema 2'}
 };
@@ -418,12 +418,28 @@ const tribal=()=>Number(run?.balance)>=6;
 // V18: cada mentor cambia una regla de la pelea (antes daban +1 a la primera carta).
 const MENTORS={
  rastreadora:{n:'Rastreadora',ic:'eye',d:'La primera carta guardada que juegas cada turno cuesta 1 menos.',deck:'Pedrada + Esquivar'},
- forjador:{n:'Forjador',ic:'escudo',d:'Tu Bloqueo no se pierde al empezar el turno: baja a la mitad.',deck:'Hacha + Embestida'},
+ forjador:{n:'Forjador',ic:'escudo',d:'Tu Bloqueo no se pierde al empezar el turno.',deck:'Hacha + Embestida'},
  chaman:{n:'Chamán',ic:'flame',d:'La Quema del rival no baja al final del turno.',deck:'Antorcha + Incendio'}
+};
+// V18 · Balance: todos los números de dificultad en un solo sitio (los mide tests/sim.js; ver docs/DECISIONS.md).
+const BAL={
+ biome:[1.02,1.22,1.38], // vida de los rivales por territorio
+ normHp:1.75,normMin:32,  // rivales normales del Bosque: vida extra y mínimo (V18: 1.35 y 26)
+ eliteHp:1.13,eliteE:2,   // élites: vida y energía base (V18: energía 3)
+ stepE:{fight:99,el:99},  // desde qué paso (0 = primero) el rival tiene +1 energía (V18: 4; 99 = nunca, sin salto)
+ stepHp:.04,stepDm:.08,   // cuánto sube la vida y el daño rival en cada paso (V18: daño .05)
+ forjKeep:1,              // Forjador: parte del Bloqueo que conserva al empezar el turno (V18: la mitad)
+ bossHp:[1.25,.94,.94],   // jefes: vida (Bosque, Tundra, Volcán)
+ normDm:[1.4,1,1],eliteDm:[1,1,1],bossDm:[.7,1,1], // daño de las cartas rivales por territorio
+ clanFury:1,              // Ley del clan: Furia que gana el jefe si juegas 3+ cartas (V18: 2)
+ drums:2,                 // Tambores de guerra: el jefe gana 1 Furia cada N turnos (V18: 1)
+ winHeal:3,               // vida que recuperas al ganar cualquier pelea (V18: 0)
+ remate:6,                // ¡Remate!: daño de sobra para +1 hueso (V18: 4)
+ fast:{fight:2,el:3,boss:3} // Caza rápida: ganar en estos turnos o menos
 };
 // V18: cada jefe tiene una ley que te limita a ti y deja dos salidas.
 const BOSS_RULES={
- jefe:{n:'Ley del clan',ic:'furia',d:'Si juegas 3 cartas o más en un turno, el jefe gana 2 de Furia. Juega menos cartas y más fuertes, o frénalo con Débil y Bloqueo.',short:'3+ cartas por turno: +2 Furia'},
+ jefe:{n:'Ley del clan',ic:'furia',d:'Si juegas 3 cartas o más en un turno, el jefe gana 1 de Furia. Juega menos cartas y más fuertes, o frénalo con Débil y Bloqueo.',short:'3+ cartas por turno: +1 Furia'},
  mamut:{n:'Lana gruesa',ic:'pelt',d:'Tus golpes de menos de 6 le hacen 0. Junta Furia y Racha para golpes grandes, o usa Quema y Espinas, que sí entran.',short:'Golpes de menos de 6: 0'},
  mamutL:{n:'Sangre de lava',ic:'quema',d:'Cada Quema que le pones te quema a ti la mitad. Pégale con golpes directos o cúrate a tiempo.',short:'Tu Quema también te quema'}
 };
@@ -1117,21 +1133,22 @@ function endRun(won,fall){
 let F=null,busy=false,L={};
 const foe=()=>F&&F.foes[F.cur];
 function dmgOut(base,id,follow=false){if(!F)return base;return Math.max(0,Math.floor((base+F.fury+(modern()?Math.min(3,F.racha):F.racha)+(id==='garrote'?F.sharp:0)+iv('hueso')+(iv('hacha')?1+iv('hacha'):0)+(iv('lanza')&&!follow&&!F.hitT?2+2*iv('lanza'):0))*(F.weak?0.75:1)))}
-const foeDmg=(f,v)=>Math.floor((Math.round(v*(f.d.boss?1:TERR[run.t].dm*(1+.05*run.step)*(modern()?1.02:1))*AM())+f.fury)*(f.weak?.75:1)*(f.charge?2:1));
-const forecastDmg=(f,c)=>foeDmg(!F.enemyTurn&&F.env==='tambores'?{...f,fury:f.fury+1}:f,c.a)*(c.x||1);
+const foeDmg=(f,v)=>Math.floor((Math.round(v*(f.d.boss?(tribal()?BAL.bossDm[run.t]:1):TERR[run.t].dm*(1+(tribal()?BAL.stepDm:.05)*run.step)*(modern()?1.02:1)*(tribal()?(f.d.el?BAL.eliteDm:BAL.normDm)[run.t]:1))*AM())+f.fury)*(f.weak?.75:1)*(f.charge?2:1));
+const drumsNow=()=>F.env==='tambores'&&F.turn%BAL.drums===0;
+const forecastDmg=(f,c)=>foeDmg(!F.enemyTurn&&drumsNow()?{...f,fury:f.fury+1}:f,c.a)*(c.x||1);
 function foeMaxHP(d,boss=false){
  if(!quickBalance())return Math.round(d.hp*(boss?1:TERR[run.t].hm*DM()*(modern()?(d.el?1.08:1.26):1))*AM());
- const biome=[1.02,1.22,1.38][run.t];
+ const biome=tribal()?BAL.biome[run.t]:[1.02,1.22,1.38][run.t];
  const normalFactor=d.hp>=22||d.k==='t'?1.12:1.02;
  // V18: los rivales normales del Bosque tienen +35% de vida.
- const toughness=boss?.94:biome*(1+.04*run.step)*(d.el?1.13:normalFactor)*(tribal()&&run.t===0&&!d.el?1.35:1);
+ const toughness=boss?(tribal()?BAL.bossHp[run.t]:.94):biome*(1+(tribal()?BAL.stepHp:.04)*run.step)*(d.el?(tribal()?BAL.eliteHp:1.13):normalFactor)*(tribal()&&run.t===0&&!d.el?BAL.normHp:1);
  const hp=Math.max(1,Math.round(d.hp*toughness*AM()));
  // V18: en el Bosque ningún rival normal baja de 26 de vida (Lanza + Garrotazo ya no lo matan en el turno 1).
- return tribal()&&run.t===0&&!boss&&!d.el?Math.max(26,hp):hp;
+ return tribal()&&run.t===0&&!boss&&!d.el?Math.max(BAL.normMin,hp):hp;
 }
 function enemyBlock(c){return quickBalance()?Math.max(1,Math.round((c.b||0)*.82)):c.b||0}
 function mkFoe(id,i,boss){const d=FOES[id],t=TERR[run.t],hp=foeMaxHP(d,boss);return {id,d,hp,max:hp,en:0,emax:foeE(d)+(boss&&run.asc>=3&&ashGuard()?1:0),block:boss?ashGuard():0,keep:0,fury:0,weak:0,burn:0,charge:0,deck:shuffle([...d.d]),disc:[],next:null,seen:0,i,phase:1}}
-function foeE(d){return (d.boss?2:d.el?3:2)+(!d.boss&&run.step>=4?1:0)+(run.t>=2?1:0)}
+function foeE(d){return (d.boss?2:d.el?(tribal()?BAL.eliteE:3):2)+(!d.boss&&run.step>=(tribal()?BAL.stepE[d.el?'el':'fight']:4)?1:0)+(run.t>=2?1:0)}
 // V18: el rival roba en orden a una cola (f.queue). Al empezar tu turno su plan es la cadena que podrá pagar
 // con la energía de su próximo turno (máximo 3 cartas). La intención enseña el total de esa cadena.
 function foeQ(f){if(!Array.isArray(f.queue))f.queue=f.next?[f.next]:[];return f.queue}
@@ -1148,7 +1165,7 @@ function foePlan(f){
 }
 // Simula la cadena: Furia, Carga y Débil cambian entre carta y carta igual que en foePlay. Nunca se queda corto.
 function foeForecast(f){
- const plan=foePlan(f),s={...f,fury:f.fury+(!F.enemyTurn&&F.env==='tambores'?1:0)};let dmg=0,blk=0,hits=0;
+ const plan=foePlan(f),s={...f,fury:f.fury+(!F.enemyTurn&&drumsNow()?1:0)};let dmg=0,blk=0,hits=0;
  for(const id of plan){const c=EC[id];
   if(c.a){const dm=foeDmg(s,c.a);dmg+=dm*(c.x||1);hits+=c.x||1;s.charge=0}
   if(c.b)blk+=enemyBlock(c);if(c.fu)s.fury+=c.fu;if(c.chg)s.charge=1;if(s.weak)s.weak--;
@@ -1174,7 +1191,7 @@ function prepareFight(){
   clearInterval(window._tick);window._tick=setInterval(tick,250);tick();
 }
 // V18 · Caza rápida: el botín sube ×1.25 si ganas en pocos turnos. El reloj cuenta turnos, que es lo que cuenta.
-const fastLimit=type=>type==='boss'?3:type==='el'?3:2;
+const fastLimit=type=>BAL.fast[type]||2;
 function tick(){if(!F)return;const el=$('timer');
   if(tribal()){const n=fastLimit(F.type),t=Math.max(1,F.turn),ok=t<=n;el.innerHTML=ico('reloj',1.1)+'<span>'+(ok?t+'/'+n:t)+'</span>';el.classList.add('v18turns');el.classList.toggle('late',!ok);el.title=ok?'Caza rápida: gana en '+n+' turnos o menos y el botín sube ×1.25':'Ya no hay bono de caza rápida en esta pelea';el.setAttribute('aria-label',el.title);return}
   const s=(Date.now()-F.t0)/1000;el.textContent=`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;el.classList.toggle('late',modern()?F.turn>3:s>30);el.title=modern()?'Bonificación si ganas en 3 turnos o menos':'Bonificación si ganas en 30 segundos o menos'}
@@ -1380,13 +1397,13 @@ function envTick(who){
   if(who==='p'&&e==='viento'&&every3){deal(1);banner('Viento del bosque','Robas 1 carta más')}
   if(who==='p'&&e==='ventisca'&&every3){F.block=0;f.block=0;run.hp=Math.max(1,run.hp-2);hitFoe(f,2,1);pop(p,'-2','#9ae0ff');banner('Ventisca','Los dos pierden el bloqueo y reciben 2')}
   if(who==='p'&&e==='ceniza'&&every3){F.pburn+=3;f.burn+=3;banner('Lluvia de ceniza','Los dos reciben Quema 3','red')}
-  if(who==='e'&&e==='tambores'){f.fury++;pop(fe,'+1 Furia','#ff8c1a')}
+  if(who==='e'&&drumsNow()){f.fury++;pop(fe,'+1 Furia','#ff8c1a')}
   if(who==='p'&&e==='avalancha'){run.hp=Math.max(1,run.hp-3);hitFoe(f,3,1);pop(p,'-3','#9ae0ff');sparks(p,'#e8f4ff',8)}
   if(who==='p'&&e==='erupcion'){F.pburn+=2;f.burn+=2;sparks(fe,'#ff8c1a',8)}
 }
 async function startTurn(){
   if(!F)return;
-  F.enemyTurn=false;F.turn++;if(tribal()){F.volDiscard=false;F.keptUsed=0;F.hand.forEach(c=>c.kept=mentorIs('rastreadora')?1:0)}F.blinded=rebalanced()&&!!F.mudPending;F.mudPending=0;if(F.turn>1&&!F.keep)F.block=mentorIs('forjador')?Math.floor(F.block/2):0;F.keep=0;F.thornsT=0;F.played=0;F.free=0;
+  F.enemyTurn=false;F.turn++;if(tribal()){F.volDiscard=false;F.keptUsed=0;F.hand.forEach(c=>c.kept=mentorIs('rastreadora')?1:0)}F.blinded=rebalanced()&&!!F.mudPending;F.mudPending=0;if(F.turn>1&&!F.keep)F.block=mentorIs('forjador')?Math.floor(F.block*BAL.forjKeep):0;F.keep=0;F.thornsT=0;F.played=0;F.free=0;
   if(iv('costillas'))F.block+=1+2*iv('costillas');
   const p=$('pl');
   if(F.psn){const d=Math.min(run.hp-1,Math.max(0,F.psn-iv('ambar')));run.hp=Math.max(1,run.hp-d);pop(p,'-'+d,'#7dff4a');sparks(p,'#7dff4a',10);sfx.poison();F.psn=Math.max(0,F.psn-1)}
@@ -1578,11 +1595,11 @@ function rachaAfter(c,f){
   if(up){F.racha++;sfx.combo(F.racha);anim($('racha'),'bump');
     if(tribal()){const n=Math.min(3,F.racha),r=$('racha'),e=document.createElement('div');e.className='v18combo'+(n>=3?' max':'');e.textContent=n>=3?'¡Racha máxima!':'¡Racha +'+n+'!';
       const b=r.getBoundingClientRect();e.style.left=(b.left+b.width/2)+'px';e.style.top=b.top+'px';$('fx').appendChild(e);setTimeout(()=>e.remove(),900);if(n>=3)sparks(r,'#ffd93d',14)}}
-  if(bossLaw('jefe')&&F.played===3&&f.hp>0){f.fury+=2;pop($('foe'),'Ley del clan · +2 Furia','#ff8c1a');sparks($('foe'),'#ff8c1a',12)}
+  if(bossLaw('jefe')&&F.played===3&&f.hp>0){f.fury+=BAL.clanFury;pop($('foe'),'Ley del clan · +'+BAL.clanFury+' Furia','#ff8c1a');sparks($('foe'),'#ff8c1a',12)}
 }
-// V18 · ¡Remate!: matar con 4 o más de sobra da 1 hueso extra al ganar.
+// V18 · ¡Remate!: matar con BAL.remate o más de sobra da 1 hueso extra al ganar.
 function remate(over){
-  if(!tribal()||over<4||!F)return;F.remate=over;
+  if(!tribal()||over<BAL.remate||!F)return;F.remate=over;
   const el=$('foe'),b=el.getBoundingClientRect(),e=document.createElement('div');e.className='v18remate';e.innerHTML='¡Remate!<small>+1 hueso</small>';
   e.style.left=(b.left+b.width/2)+'px';e.style.top=(b.top+b.height*.35)+'px';$('fx').appendChild(e);setTimeout(()=>e.remove(),1100);sfx.combo(6);sparks(el,'#ffd93d',18);
 }
@@ -1705,7 +1722,7 @@ function winFight(){
   const stash=F.type==='el'&&!huntedElite();
   if(stash){l.m+=CACHE;l.p+=CACHE}
   l.h+=rem;
-  addLoot(l);const heal=Math.min(run.max-run.hp,(S.lv.choza>=2?6:0)+(iv('ambar')?3+2*iv('ambar'):0)+(TP('su2')?4:0));if(heal)run.hp=Math.min(run.max,run.hp+heal);
+  addLoot(l);const heal=Math.min(run.max-run.hp,(tribal()?BAL.winHeal:0)+(S.lv.choza>=2?6:0)+(iv('ambar')?3+2*iv('ambar'):0)+(TP('su2')?4:0));if(heal)run.hp=Math.min(run.max,run.hp+heal);
   const turns=F.turn, type=F.type;const it=type==='el'?((rebalanced()?Math.random()<.5:modern()||Math.random()<.5)?dropItem(rebalanced()?run.t:Math.min(2,run.t+1)):null):type==='boss'?dropItem(rebalanced()?run.t:2):null;
   vfxSpark($('foe'),'reward');F.hand.forEach(c=>c._el&&c._el.remove());clearTimeout(F._auto);F=null;sfx.win();
   const head=`<div class="rewardEyebrow">CACERÍA · ETAPA ${run.step+1}</div>${themedTitle(type==='boss'?'jefe':'victoria')}<p class="fightStats">${turns} ${turns===1?'turno':'turnos'} · ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</p><div class="v14p-stage">Etapa ${run.step+1} · ${turns} ${turns===1?'turno':'turnos'} · ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</div>${fast?'<p class="tag">'+(tribal()?'¡Caza rápida! '+turns+' de '+fastLimit(type)+' turnos · Botín ×1.25':stash?"Botín de pelea ×"+(rebalanced()?"1.25":"1.5"):"¡Caza eficiente! Botín ×"+(rebalanced()?"1.25":"1.5"))+'</p>':''}${rem?'<p class="tag v18remateTag">¡Remate! +1 hueso</p>':''}<div class="lootLabel">BOTÍN RECOGIDO</div><div class="loot earned">${earnedLine(l)}</div>${stash?'<p class="stashNote">Reserva fija · +'+CACHE+' madera y +'+CACHE+' piedra</p>':''}${heal?`<p style="color:#4ee07a">Curas ${heal} de vida</p>`:''}`;
@@ -1719,7 +1736,9 @@ function loseFight(){if(window.__tribuStats)window.__tribuStats.push({k:'fight',
 window.__tribu={CARDS,EC,FOES,get S(){return S},get run(){return run},get F(){return F},get busy(){return busy},foe:()=>foe(),costOf:c=>costOf(c),
  play:i=>F&&F.hand[i]&&F.hand[i]._el?playHandCard(F.hand[i]._el):null,forecast:()=>F&&foe()&&typeof foeForecast==='function'?foeForecast(foe()):null,
  startRun:r=>startRun(r),drawMap:()=>{show('map');drawMap()},startFight:(ids,type)=>startFight(ids,type),bossLawText:t=>bossLawText(t),
- outlook:c=>outlook(c),dmgOut:(b,id)=>dmgOut(b,id),attackBase:(c,v)=>attackBase(c,v),cardValues:c=>cardValues(c),attackHits:(c,v)=>attackHits(c,v)};
+ outlook:c=>outlook(c),dmgOut:(b,id)=>dmgOut(b,id),attackBase:(c,v)=>attackBase(c,v),cardValues:c=>cardValues(c),attackHits:(c,v)=>attackHits(c,v),
+ // V18 balance: tablas y fórmulas para tests/sim.js y tests/analitico.js (solo lectura, no cambia el juego).
+ TERR,MENTORS,BOSS_RULES,START,BAL,ecCost:c=>ecCost(c),enemyBlock:c=>enemyBlock(c),foeMaxHP:(d,b)=>foeMaxHP(d,b),foeE:d=>foeE(d),openingDeck:(q,r)=>openingDeck(q,r),mkCard:id=>mkCard(id),fastLimit:t=>fastLimit(t)};
 
 /* ---------- boot ---------- */
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();if($('village').classList.contains('on'))drawVillage();if(F)land($('fland'),TERR[run.t],'fight');if(run&&$('map').classList.contains('on'))drawMap()},120)});
