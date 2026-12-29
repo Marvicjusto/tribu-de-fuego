@@ -4,8 +4,8 @@ uso: python3 tools/build.py   (desde la raíz del repo)
 
 - src/game.css    -> primer bloque <style> del index.html
 - src/game.js     -> último bloque <script> sin atributos (el juego)
-- src/premium.css -> <style id="premium-v18"> antes de </head>
-- src/premium.js  -> <script id="premium-v18-js"> justo después del script del juego
+- src/v18-*.css   -> juntos, en orden alfabético, en <style id="premium-v18"> antes de </head>
+- src/v18-*.js    -> juntos, en orden alfabético, en <script id="premium-v18-js"> después del script del juego
 - lib/*.min.js    -> se cargan con <script src> antes del juego (GSAP, Flip, CustomEase)
 Desde la V18 src/ es la fuente de verdad: nunca edites index.html a mano.
 """
@@ -15,7 +15,9 @@ P = lambda *a: os.path.join(R, *a)
 read = lambda f: open(P(f), encoding='utf-8').read() if os.path.exists(P(f)) else ''
 s = read('index.html')
 css, js = read('src/game.css'), read('src/game.js')
-pcss, pjs = read('src/premium.css'), read('src/premium.js')
+import glob
+V18 = lambda ext: '\n'.join('/* ==== %s ==== */\n' % os.path.basename(f) + open(f, encoding='utf-8').read() for f in sorted(glob.glob(P('src', 'v18-*.' + ext))))
+pcss, pjs = V18('css'), V18('js')
 
 a = s.index('<style>') + 7; b = s.index('</style>'); s = s[:a] + '\n' + css + '\n' + s[b:]
 a = s.rindex('<script>') + 8; b = s.index('</script>', a); s = s[:a] + '\n' + js + '\n' + s[b:]

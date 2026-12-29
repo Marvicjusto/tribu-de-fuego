@@ -2,11 +2,13 @@ const {JSDOM}=require('jsdom');const fs=require('fs');
 const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8');
 const P=process.argv[2],RUNS=+(process.argv[3]||3);
 const errs=[],viol={};const V=(k)=>viol[k]=(viol[k]||0)+1;
-const dom=new JSDOM(html,{url:'https://x.test/',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
+const dom=new JSDOM(html,{url:'https://x.test/?intro=0',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){
   const ctx=new Proxy({},{get:(t,k)=>k==='createRadialGradient'?()=>({addColorStop(){}}):()=>{},set:()=>true});
   w.HTMLCanvasElement.prototype.getContext=()=>ctx;
   const st=w.setTimeout.bind(w);w.setTimeout=(f,ms,...a)=>st(f,Math.max(0,(ms||0)/12),...a);
   w.innerWidth=390;w.innerHeight=844;
+  w.HTMLMediaElement.prototype.play=function(){return Promise.resolve()};w.HTMLMediaElement.prototype.pause=function(){};w.HTMLMediaElement.prototype.load=function(){};
+  w.localStorage.setItem('tribu_intro_seen','1');
   w.addEventListener('error',e=>errs.push(e.message));
   if(process.env.T)w.localStorage.setItem('tribu_fuego_v1',JSON.stringify({un:3,terr:+process.env.T,lv:{hoguera:4,muro:2,taller:2,totem:1,despensa:2,choza:1}}));
 }});
