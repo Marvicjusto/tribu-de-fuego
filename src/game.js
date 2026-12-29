@@ -1244,15 +1244,24 @@ function tick(){if(!F)return;const el=$('timer');
 function drawEnv(){const e=F.env&&ENV[F.env];$('env').innerHTML=e?`<b>${e.n}</b> ${e.d}`:'';$('env').style.display=e?'':'none'}
 function layout(){
   const W=innerWidth,H=innerHeight,lnd=W>H*1.05;document.body.classList.toggle('land',lnd);
-  const cw=Math.round(lnd?Math.max(78,Math.min(152,H*.27,W*.13)):Math.max(98,Math.min(138,W*.295,H*.155)));
-  const handH=cw*1.5+(lnd&&H<481?40:54),hb=lnd?handH+8:Math.max(handH+80,Math.round(H*.40));
+  // V18 · En celular vertical la barra de mando y la mano miden lo justo (antes la zona de mano era el 40 % de la pantalla y usaba vh, que en Android con barra del navegador no cuadra con innerHeight).
+  const cw=Math.round(lnd?Math.max(78,Math.min(152,H*.27,W*.13)):Math.max(100,Math.min(136,W*.335,H*.178)));
+  const ctl=lnd?0:Math.round(Math.max(58,Math.min(70,H*.084))),hx=lnd?0:Math.round(cw*.28),hpad=lnd?0:Math.max(6,Math.round(H*.01));
+  const handH=lnd?cw*1.5+(H<481?40:54):Math.round(cw*1.5+hx),hb=lnd?handH+8:ctl+4+handH+hpad;
   const ds=document.documentElement.style;ds.setProperty('--cw',cw+'px');ds.setProperty('--hb',hb+'px');
+  if(!lnd){ds.setProperty('--v18ctl',ctl+'px');ds.setProperty('--v18handh',handH+'px');ds.setProperty('--v18hpad',hpad+'px')}
   const free=H-hb;let pp=Math.max(2,Math.min(9,Math.floor(Math.min(lnd?W*.22:W*.42,free*(lnd?.72:.48))/44)));
   if(lnd&&H<510){const arma=S?.eq?.arma;const ha=DS(arma&&ART['hero_'+arma]?'hero_'+arma:'hero');pp=Math.max(1.5,Math.min(pp,Math.floor((free-68)/ha[1]*2)/2));}
-  L={W,H,lnd,cw,handH,hb,free,pp};
+  L={W,H,lnd,cw,handH,hb,free,pp,hx};
   if(F){drawPl();drawFoe();layHand()}
 }
-function foeScale(f){const a=DS(f.d.s);const maxW=L.lnd?L.W*.24:L.W*.44,maxH=L.lnd?(L.H<510?Math.max(60,L.free-68):L.free*.68):L.free*.36;return Math.max(1.5,Math.min(9,Math.floor(Math.min(maxW/a[0],maxH/a[1])*2)/2))}
+// V18 · En celular los jefes se ven imponentes (hasta ~1,5× un rival normal) y las élites algo más grandes; el tope de alto deja sitio a la vida y la intención encima.
+// Contra un jefe la cámara se aleja un poco: el suelo baja hacia la barra y el héroe se ve medio punto más pequeño.
+const v18bossCam=()=>!L.lnd&&!!(F&&foe()?.d.boss);
+const v18pp=()=>v18bossCam()&&L.pp>=3?L.pp-.5:L.pp;
+const v18gap=()=>v18bossCam()?Math.max(12,L.free*.035):Math.max(28,L.free*.10);
+function foeScale(f){const a=DS(f.d.s),big=!L.lnd&&(f.d.boss?2:f.d.el?1:0),room=L.free-v18gap()-(L.H<720?214:226),
+ hw=DS(S.eq.arma&&ART['hero_'+S.eq.arma]?'hero_'+S.eq.arma:'hero')[0]*v18pp(),maxW=L.lnd?L.W*.24:Math.min(L.W*[.44,.5,.6][big],L.W-Math.max(12,L.W*.075)-hw-10),maxH=L.lnd?(L.H<510?Math.max(60,L.free-68):L.free*.68):big?Math.min(L.free*(big>1?.55:.44),room):L.free*.36;return Math.max(1.5,Math.min(9,Math.floor(Math.min(maxW/a[0],maxH/a[1])*2)/2))}
 function ecText(c){const p=[];if(c.a)p.push(`Daño ${c.a}${c.x?' ×'+c.x:''}`);if(c.b)p.push(`Bloqueo ${enemyBlock(c)}${c.keep?' que se queda':''}`);if(c.psn)p.push(`Veneno ${c.psn}`);if(c.brn)p.push(`Quema ${c.brn}`);if(c.wk)p.push(`Débil ${c.wk}`);if(c.fu)p.push(`+${c.fu} Furia`);if(c.heal)p.push(`Cura ${c.heal}`);if(c.chg)p.push('Su próximo ataque hace el doble');if(c.sap)p.push('Te quita 1 energía');if(c.thief)p.push(rebalanced()?'Robas 1 carta menos y baraja tu pila':'Te roba 1 carta');if(rebalanced()&&run.t>=1&&c===EC.fruta)p.push('Cubre la mano de lodo durante un turno');if(c.curse)p.push('Mete una Maldición en tu mazo');if(c.drain)p.push('Se cura lo que te quita');return p.join('. ')}
 const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 function burst(at,icon,style){
@@ -1332,19 +1341,22 @@ function drawFoe(enter){
   if(f.d.boss)$('fterr').textContent=TERR[run.t].n+' · Fase '+f.phase+'/2';
   const sc=foeScale(f),a=DS(f.d.s),w=a[0]*sc,h=a[1]*sc;
   const el=$('foe'),gr=$('fground');el.classList.remove('die');
-  const cx=L.W*(L.lnd?.72:.74),base=L.lnd?L.free-9:L.free-Math.max(28,L.free*.10);
+  const cx=L.lnd?L.W*.72:Math.min(L.W*.74,L.W-w/2-4),base=L.lnd?L.free-9:L.free-v18gap();
   el.style.left=(cx-w/2)+'px';el.style.top=(base-h)+'px';el.style.width=w+'px';
   gr.style.width=w*.94+'px';gr.style.height=Math.max(14,w*.18)+'px';gr.style.left=(cx-w*.47)+'px';gr.style.top=(base-Math.max(7,w*.09)-1)+'px';
   const tel=intentHTML(f);
-  el.innerHTML=(f.hp>0?tel:'')+img(f.d.s,sc,'spr');
+  if(enter)v18resetFx();
+  el.innerHTML=(f.hp>0?tel:'')+img(v18sprite(f),sc,'spr');v18applyFx();
   if(enter)anim(el,'enter');
   const rest=F.foes.slice(F.cur+1).filter(x=>x.hp>0);
   const fi=$('foeinfo');
   fi.innerHTML=`<div class="nm">${f.d.n}</div>${hpHTML(f,f.block,0)}<div class="fen">${Array.from({length:f.emax+2},(_,i)=>img('i_energiaR',1,i>=Math.min(f.emax+2,f.en+(F.enemyTurn?0:f.emax))?'off':'')).join('')}</div>${stHTML(f)}`;
   const queue=$('foeQueue');if(queue){queue.hidden=!rest.length;queue.innerHTML=rest.length?'Próximos '+rest.map(x=>img(x.d.s,.75,'queuedFoe')).join(''):''}alignHealth();
 }
-function hpHTML(o,blk,g){const hp=o===run?run.hp:o.hp,max=o===run?run.max:o.max;const pct=Math.max(0,hp/max*100);const lag=o._lag??pct;o._lag=pct;
-  return `<div class="hpb ${g?'g':''}"><em>${Math.max(0,hp)}/${max}</em><u><s style="width:${lag}%"></s><i style="width:${pct}%"></i></u>${blk?`<span class="blk">${blk}</span>`:''}</div>`}
+function hpHTML(o,blk,g){const hp=o===run?run.hp:o.hp,max=o===run?run.max:o.max;const pct=Math.max(0,hp/max*100);
+  // V18: con GSAP la barra sigue un estado propio (trozo claro que se vacía, curación en verde) que sobrevive a los redibujos.
+  const st=GS()&&F?v18hpState(o,pct):null,now=v18now(),main=st?v18hpMain(st,now):pct,lag=st?Math.max(main,v18hpLag(st,now)):(o._lag??pct);if(!st)o._lag=pct;
+  return `<div class="hpb ${g?'g':''}"><em>${Math.max(0,hp)}/${max}</em><u><s style="width:${lag}%"></s>${st?`<span class="v18heal" style="width:${main<st.mt-.1?st.mt:0}%"></span>`:''}<i style="width:${main}%"></i></u>${blk?`<span class="blk">${blk}</span>`:''}</div>`}
 function stHTML(o){const t=[];
   if(o.fury)t.push(`<span style="color:#ff8c1a">${ico('furia',1)}Furia ${o.fury}</span>`);if(o.weak)t.push(`<span style="color:#c45aff">${ico('debil',1)}Débil ${o.weak}</span>`);
   if(o.burn)t.push(`<span style="color:#ffd93d">${ico('quema',1)}Quema ${o.burn}</span>`);if(o.psn)t.push(`<span style="color:#7dff4a">${ico('veneno',1)}Veneno ${o.psn}</span>`);
@@ -1352,11 +1364,11 @@ function stHTML(o){const t=[];
   if(o.trap)t.push(`<span style="color:#3ab0ff">${ico('trap',1)}Trampa</span>`);if(o.sharp)t.push(`<span style="color:#ffd93d">${ico('axe',1)}Afilado +${o.sharp}</span>`);
   return `<div class="st">${t.join('')}</div>`}
 function drawPl(){
-  const a=DS(S.eq.arma&&ART['hero_'+S.eq.arma]?'hero_'+S.eq.arma:'hero'),w=a[0]*L.pp,h=a[1]*L.pp,el=$('pl'),gr=$('pground');
-  const left=L.lnd?Math.max(12,L.W*.13):Math.max(12,L.W*.075),bottom=L.hb+(L.lnd?9:Math.max(28,L.free*.10));
+  const pp=v18pp(),a=DS(S.eq.arma&&ART['hero_'+S.eq.arma]?'hero_'+S.eq.arma:'hero'),w=a[0]*pp,h=a[1]*pp,el=$('pl'),gr=$('pground');
+  const left=L.lnd?Math.max(12,L.W*.13):Math.max(12,L.W*.075),bottom=L.hb+(L.lnd?9:v18gap());
   el.style.left=left+'px';el.style.bottom=bottom+'px';
   gr.style.width=w*.92+'px';gr.style.height=w*.17+'px';gr.style.left=(left+w*.04)+'px';gr.style.bottom=(bottom-w*.085)+'px';
-  el.innerHTML=heroHTML(L.pp,'spr');
+  el.innerHTML=heroHTML(pp,'spr');v18applyFx();
   const pi=$('plinfo');
   pi.innerHTML=`<div class="nm">Tú</div>${hpHTML(run,F?F.block:0,1)}${F?stHTML({fury:F.fury,weak:F.weak,burn:F.pburn,psn:F.psn,th:F.thorns+F.thornsT,trap:F.trap,sharp:F.sharp}):''}`;alignHealth();
 }
@@ -1367,9 +1379,11 @@ function alignHealth(){
  const stable=el=>({top:el.offsetTop,left:el.offsetLeft,width:el.offsetWidth,height:el.offsetHeight});
  // V18: también en horizontal se mide la caja quieta; con la animación de entrada la vida del rival quedaba bajo el reloj.
  const vh=stable($('pl')),vf=stable($('foe'));
- const maxInfo=Math.max(ph.offsetHeight,fh.offsetHeight,52);
+ // V18: en celular la Racha va fija bajo tu vida; se le guarda su línea para que no pise al héroe ni salte al aparecer.
+ const rl=!L.lnd&&tribal()?18:0,maxInfo=Math.max(ph.offsetHeight+rl,fh.offsetHeight,52);
  const y=L.lnd?(L.H<510?Math.max(28,Math.min(vh.top,vf.top)-65):Math.max(62,Math.min(vh.top,vf.top)-81)):Math.max(76,Math.min(vh.top,vf.top)-maxInfo-8);
  for(const [id,r] of [['plinfo',vh],['foeinfo',vf]]){const el=$(id),w=el.offsetWidth||Math.min(168,L.W*.43);el.style.bottom='auto';el.style.top=y+'px';el.style.left=Math.max(7,Math.min(L.W-w-7,r.left+r.width/2-w/2))+'px'}
+ if(rl){const ds=$('fight').style;ds.setProperty('--v18ry',(y+ph.offsetHeight+2)+'px');ds.setProperty('--v18rx',(ph.offsetLeft+ph.offsetWidth/2)+'px')}
  // Purely visual positions: status rows are measured, life bars remain aligned.
  const tl=$('foe').querySelector('.tel'),env=$('env');
  if(L.lnd){if(tl){tl.style.top='';tl.style.left='';tl.style.removeProperty('--w')}env.style.top=''}
@@ -1415,6 +1429,20 @@ function refresh(){
 // V18 · Abanico arqueado en PC y celular. Calcula el ancho que cabe para que ninguna carta (ni rotada ni elevada) se salga.
 function handMetrics(n,W){
  const port=!L.lnd,mid=(n-1)/2;
+ if(port){
+  // V18 · Celular: abanico curvo de verdad. Las cartas van sobre un arco (radio ~3 cartas de ancho), giran hasta ±17°
+  // y con 6-8 cartas encogen solo un poco (hasta 90 %) para que se vea el coste, el arte y el borde de color de cada una.
+  const cw=mid>0?Math.round(Math.max(L.cw*.9,Math.min(L.cw,W/2/(.72+.62*mid)))):L.cw,ch=cw*1.5;
+  const rotK=n<2?0:Math.min(5.5,34/(n-1)),edge=mid*rotK*Math.PI/180;
+  const reach=cw/2*Math.cos(edge)+ch*.62*Math.sin(edge),pad=Math.max(5,cw*.05);
+  const ideal=cw*.78,fit=mid>0?(W/2-pad-reach)/mid:0,sp=n>1?Math.max(8,Math.min(ideal,fit)):0;
+  // Caída del arco: la carta i baja R(1-cos θ); la esquina de abajo de la última, al girar, baja algo más.
+  const R=cw*3.2,drop=mid?R*(1-Math.cos(edge)):0,dip=mid?Math.max(0,cw/2*Math.sin(edge)+ch*.38*Math.cos(edge)-ch*.38):0;
+  // Las cartas se anclan abajo de #hand: el arco sube lo que baja la última, así ninguna esquina se sale de la pantalla.
+  // El abanico queda centrado en su franja: con pocas cartas no se pega a la barra ni deja un hueco abajo.
+  const hx=L.hx||0,base=-(hx-4)+Math.max(0,(hx-7-drop-dip)/2);
+  return {cw,sp,open:false,rotK,mid,drop,R,base,arc:true};
+ }
  // En vertical la carta encoge un poco (hasta 88 %) para que con 4-5 cartas se lea más de cada una.
  const cw=port&&mid>0?Math.round(Math.max(L.cw*.88,Math.min(L.cw,W/2/(.7+.78*mid)))):L.cw,ch=cw*1.5;
  const arc=n<2?0:Math.min(port?16:L.H<510?14:16,(port?4:3.6)*(n-1)),rotK=n>1?arc/(n-1):0,edge=mid*rotK*Math.PI/180;
@@ -1426,10 +1454,134 @@ function handMetrics(n,W){
  return {cw,sp,open:false,rotK,mid,drop};
 }
 function layHand(){
-  if(!F)return;const hand=$('hand'),W=hand.clientWidth||L.W,n=F.hand.length,{cw,sp,rotK,mid,drop}=handMetrics(n,W);
+  if(!F)return;const hand=$('hand'),W=hand.clientWidth||L.W,n=F.hand.length,{cw,sp,rotK,mid,drop,R,base,arc}=handMetrics(n,W);
   hand.style.setProperty('--cw',cw+'px');L.handCW=cw;
-  F.hand.forEach((c,i)=>{const el=c._el;if(!el)return;const o=i-mid,x=W/2-cw/2+o*sp,y=mid?drop*(o/mid)**2:0;el.style.zIndex=10+i;el._t=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(o*rotK).toFixed(2)}deg)`;el.style.transform=el._t+(el.classList.contains('sel')?' scale(1.13)':'')});
+  F.hand.forEach((c,i)=>{const el=c._el;if(!el)return;const o=i-mid,x=W/2-cw/2+o*sp,y=arc?base+R*(1-Math.cos(o*rotK*Math.PI/180)):mid?drop*(o/mid)**2:0;el.style.zIndex=10+i;el._t=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(o*rotK).toFixed(2)}deg)`;el.style.transform=el._t+(el.classList.contains('sel')?' scale(1.13)':'')});
 }
+// ==== V18 pelea en celular ====
+// Gancho de pruebas: repartir N cartas (Playwright / QA).
+window.__tribuQA={deal:n=>{if(F){deal(n);refresh()}},fx:()=>V18P,act:k=>v18heroAct(k),hit:(n,b)=>v18foeHit(n,b),heroHit:(n,b)=>v18heroHit(n,b),fin:(l,s)=>{v18finisher(l,s)},shuffle:()=>v18shuffle(),blocked:(w,b,br)=>v18blocked(w,b,br),hurt:(who,n)=>{if(who==='pl')run.hp=Math.max(1,run.hp-n);else foe().hp=Math.max(0,foe().hp-n);drawPl();drawFoe()},heal:n=>{run.hp=Math.min(run.max,run.hp+n);drawPl()}};
+// Estado de las animaciones de la pelea. Los luchadores y las barras se redibujan a menudo (refresh), así que cada
+// animación vuelve a buscar su elemento en cada cuadro en vez de guardar uno que pronto deja de existir.
+// Reloj de la pelea: el de GSAP (así la cámara lenta del golpe final también frena las barras y los destellos).
+const v18now=()=>{const g=GS();return g?g.globalTimeline.time()*1000:performance.now()};
+const V18P={hp:new WeakMap(),loop:0,foe:{x:0,r:0,sx:1,sy:1,y:0,o:1,white:0,frame:'',t:null},pl:{x:0,y:0,r:0,sx:1,sy:1,glow:'',t:null}};
+// Ganchos para arte nuevo: si existen en ART, se usan como cuadro de golpe o de ataque (p. ej. 'lobo_golpe', 'lobo_ataque', 'hero_golpe').
+// Los sprites alternos que ya hay (loboB, jabaliF, osoB...) son rivales distintos (otro color y otro bicho), no cuadros del mismo: no se mezclan.
+const V18FRAME={hit:'_golpe',atk:'_ataque'};
+function v18sprite(f){const k=V18P.foe.frame,n=k&&f.d.s+V18FRAME[k];return n&&ART[n]?n:f.d.s}
+// Aplica el estado de animación a los sprites que estén en pantalla ahora mismo.
+function v18applyFx(){
+ const fs=$('foe')?.querySelector('.spr'),f=V18P.foe;
+ if(fs){fs.style.translate=f.x||f.y?f.x.toFixed(1)+'px '+f.y.toFixed(1)+'px':'';fs.style.rotate=f.r?f.r.toFixed(2)+'deg':'';fs.style.scale=f.sx!==1||f.sy!==1?f.sx.toFixed(3)+' '+f.sy.toFixed(3):'';fs.style.opacity=f.o<1?String(f.o):'';fs.classList.toggle('v18white',f.white>v18now());
+  fs.style.transformOrigin='50% 100%';if(f.gray)fs.style.filter='grayscale('+f.gray.toFixed(2)+') brightness('+(1-f.gray*.4).toFixed(2)+')';else if(fs.style.filter)fs.style.filter=''}
+ const ph=$('pl'),p=V18P.pl;
+ if(ph){ph.style.translate=p.x||p.y?p.x.toFixed(1)+'px '+p.y.toFixed(1)+'px':'';ph.style.rotate=p.r?p.r.toFixed(2)+'deg':'';ph.style.scale=p.sx!==1||p.sy!==1?p.sx.toFixed(3)+' '+p.sy.toFixed(3):'';ph.style.transformOrigin='50% 100%';ph.style.filter=p.glow||''}
+}
+function v18resetFx(){const g=GS();if(g){g.killTweensOf(V18P.foe);g.killTweensOf(V18P.pl)}Object.assign(V18P.foe,{x:0,r:0,sx:1,sy:1,y:0,o:1,white:0,frame:'',gray:0});Object.assign(V18P.pl,{x:0,y:0,r:0,sx:1,sy:1,glow:'',frame:''});v18applyFx()}
+// --- Acciones del héroe al jugar una carta (con transformaciones del sprite que ya hay).
+function v18heroAct(kind){
+ const g=GS();if(!g||!$('pl'))return;const p=V18P.pl,u=v18applyFx,dist=Math.min(70,L.W*.13);g.killTweensOf(p);Object.assign(p,{x:0,y:0,r:0,sx:1,sy:1,glow:''});
+ const tl=g.timeline({onUpdate:u,onComplete:()=>{Object.assign(p,{x:0,y:0,r:0,sx:1,sy:1,glow:'',frame:''});u()}});
+ if(kind==='atk'){// Se lanza: se echa atrás, embiste justo cuando la carta llega y vuelve a su sitio.
+  tl.to(p,{x:-9,r:-7,sx:.96,sy:1.03,duration:.11,ease:'power2.out'})
+   .to(p,{x:dist,r:9,sx:1.06,sy:.96,duration:.11,ease:'power3.in',onStart:()=>{p.frame='atk'}})
+   .to(p,{x:dist*.92,duration:.06})
+   .to(p,{x:0,r:0,sx:1,sy:1,duration:.32,ease:'power2.out',onStart:()=>{p.frame=''}});
+ }else if(kind==='throw'){// Lanza: carga el brazo hacia atrás y suelta con un latigazo.
+  tl.to(p,{x:-12,r:-13,sx:.97,duration:.13,ease:'power2.out'})
+   .to(p,{x:14,r:11,sx:1.04,sy:.97,duration:.09,ease:'power3.in'})
+   .to(p,{x:0,r:0,sx:1,sy:1,duration:.34,ease:'back.out(2)'});
+ }else if(kind==='guard'){// Se cubre: se agacha y aguanta con un brillo azul.
+  tl.to(p,{sy:.9,sx:1.06,x:-4,duration:.12,ease:'power2.out',onStart:()=>{p.glow='drop-shadow(0 0 7px #3ab0ff) brightness(1.08)'}})
+   .to(p,{duration:.26})
+   .to(p,{sy:1,sx:1,x:0,duration:.3,ease:'back.out(2.2)',onComplete:()=>{p.glow=''}});
+ }else if(kind==='heal'){// Se recupera: se estira con brillo verde y suben chispas.
+  tl.to(p,{sy:1.06,sx:.97,y:-3,duration:.18,ease:'power2.out',onStart:()=>{p.glow='drop-shadow(0 0 8px #7dff4a) brightness(1.12)';v18leaves($('pl'))}})
+   .to(p,{duration:.22})
+   .to(p,{sy:1,sx:1,y:0,duration:.34,ease:'power2.inOut',onComplete:()=>{p.glow=''}});
+ }else{// Técnica: un salto corto.
+  tl.to(p,{y:-14,sy:1.05,sx:.96,duration:.14,ease:'power2.out'}).to(p,{y:0,sy:.95,sx:1.04,duration:.12,ease:'power2.in'}).to(p,{sy:1,sx:1,duration:.2,ease:'back.out(3)'});
+ }
+}
+function v18cardAct(c){const d=CARDS[c.id];if(d.t==='atk')return ['antorcha','lanza','lanza_ignea','piedra','boleadora'].includes(c.id)?'throw':'atk';
+ if(['asado','hierbas'].includes(c.id))return 'heal';if(d.t==='def')return 'guard';return 'cast'}
+function v18leaves(host){const g=GS();if(!g||!host)return;const r=host.getBoundingClientRect();
+ for(let i=0;i<12;i++){const e=document.createElement('i');e.className='v18leaf';e.style.left=(r.left+r.width*(.2+Math.random()*.6))+'px';e.style.top=(r.top+r.height*(.55+Math.random()*.4))+'px';$('fx').appendChild(e);
+  g.to(e,{y:-(40+Math.random()*50),x:(Math.random()-.5)*20,opacity:0,scale:.4,duration:.7+Math.random()*.4,delay:i*.03,ease:'power1.out',onComplete:()=>e.remove()})}}
+// --- El rival golpeado: retrocede, se aplasta, sale en blanco un instante y tiembla. Usa el cuadro «_golpe» si existe.
+function v18foeHit(n,blocked){
+ const g=GS();if(!g)return;const f=V18P.foe,k=blocked?.3:Math.min(1,.4+n/14),now=v18now();g.killTweensOf(f);
+ const hold=Math.max(0,v18.stopUntil-performance.now())/1000;
+ Object.assign(f,{x:10+16*k,sx:1+.1*k,sy:1-.13*k,r:4*k});if(!blocked){f.white=now+75+hold*1000;f.frame='hit'}v18applyFx();
+ const t0=now,amp=blocked?1.5:3+4*k;
+ g.to(f,{x:0,sx:1,sy:1,r:0,duration:.55,delay:hold,ease:'elastic.out(1,.45)',onUpdate:()=>{const t=(v18now()-t0)/1000;if(t<.22)f.x+=Math.sin(t*90)*amp*(1-t/.22);v18applyFx()},
+  onComplete:()=>{f.frame='';v18applyFx()}});
+ if(!blocked)setTimeout(()=>{if(f.frame==='hit'){f.frame='';if(F&&ART[(foe()?.d.s||'')+V18FRAME.hit])drawFoe()}},240);
+}
+// El héroe golpeado: retrocede (o se cubre si su Bloqueo aguantó el golpe).
+function v18heroHit(n,blocked){
+ const g=GS();if(!g)return;const p=V18P.pl,k=Math.min(1,.4+n/14);g.killTweensOf(p);
+ if(blocked&&!n){Object.assign(p,{sy:.9,sx:1.06,x:-5,glow:'drop-shadow(0 0 7px #3ab0ff)'})}else Object.assign(p,{x:-(10+14*k),sx:1+.08*k,sy:1-.1*k,r:-4*k,glow:'brightness(1.6) saturate(.5)'});
+ v18applyFx();g.delayedCall(.07,()=>{if(!blocked||n)p.glow=''});
+ g.to(p,{x:0,sx:1,sy:1,r:0,duration:.5,ease:'elastic.out(1,.45)',onUpdate:v18applyFx,onComplete:()=>{p.glow='';v18applyFx()}});
+}
+// --- «Bloqueado»: lo que tu Bloqueo (o el del rival) paró, junto a su barra de vida. Si el Bloqueo se rompe, salta en astillas.
+function v18blocked(who,b,broke){
+ const g=GS(),info=$(who==='pl'?'plinfo':'foeinfo'),bar=info?.querySelector('.hpb');if(!g||!bar||!b)return;
+ const r=bar.getBoundingClientRect(),blk=bar.querySelector('.blk')?.getBoundingClientRect()||{left:r.left,top:r.top,width:30,height:30};
+ // Va a los pies del luchador (nunca a la cara ni sobre la barra); las astillas salen del escudo de la barra.
+ const sp=$(who)?.querySelector('.spr')?.getBoundingClientRect()||r;
+ const e=document.createElement('div');e.className='v18blocked';e.innerHTML=ico('escudo',1)+'<span>'+b+' bloqueado</span>';$('fx').appendChild(e);
+ const w=e.offsetWidth,h=e.offsetHeight,pos=v18place(sp.left+sp.width/2,sp.bottom-h/2-2,w,h,6,4);e.style.left=(pos.x-w/2)+'px';e.style.top=(pos.y-h/2)+'px';
+ g.timeline({onComplete:()=>e.remove()}).fromTo(e,{opacity:0,y:-6,scale:.7},{opacity:1,y:0,scale:1,duration:.14,ease:'back.out(3)'}).to(e,{duration:.55}).to(e,{opacity:0,y:-8,duration:.25});
+ if(broke)v18shards(blk.left+blk.width/2,blk.top+blk.height/2);
+}
+function v18shards(x,y){const g=GS();if(!g)return;sfx.block?.();
+ for(let i=0;i<14;i++){const e=document.createElement('i');e.className='v18shard';e.style.left=x+'px';e.style.top=y+'px';$('fx').appendChild(e);const a=Math.random()*6.28,d=26+Math.random()*46;
+  g.timeline({onComplete:()=>e.remove()}).to(e,{x:Math.cos(a)*d,y:Math.sin(a)*d*.7-10,rotation:(Math.random()-.5)*540,duration:.32,ease:'power2.out'}).to(e,{y:'+=34',opacity:0,duration:.4,ease:'power1.in'})}}
+// --- Barras de vida estilo juego de pelea. Daño: la barra baja al instante y un trozo claro se vacía después.
+// Curación: aparece en verde claro hasta el valor nuevo y la barra sube detrás.
+function v18hpState(o,pct){const now=v18now(),m=V18P.hp;let st=m.get(o);
+ if(!st){st={p:pct,lf:pct,lt:pct,lt0:0,mf:pct,mt:pct,mt0:0};m.set(o,st);return st}
+ if(Math.abs(pct-st.p)<.01)return st;
+ if(pct<st.p){st.lf=v18hpLag(st,now);st.lt=pct;st.lt0=now+330;st.mf=st.mt=pct;st.hurt=now}
+ else{st.mf=v18hpMain(st,now);st.mt=pct;st.mt0=now+120;st.lf=st.lt=pct;st.heal=now}
+ st.p=pct;v18hpLoop();return st}
+const v18ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3);
+function v18hpLag(st,now){return v18lerp(st.lf,st.lt,v18ease((now-st.lt0)/460))}
+function v18hpMain(st,now){return v18lerp(st.mf,st.mt,v18ease((now-st.mt0)/520))}
+function v18hpLoop(){if(V18P.loop||!GS())return;const step=()=>{const now=v18now();let busy=false;
+ for(const [sel,o] of [['#plinfo .hpb',run],['#foeinfo .hpb',F&&foe()]]){const bar=document.querySelector(sel),st=o&&V18P.hp.get(o);if(!bar||!st)continue;
+  const lag=v18hpLag(st,now),main=v18hpMain(st,now),s=bar.querySelector('s'),i=bar.querySelector('i'),h=bar.querySelector('.v18heal');
+  if(s)s.style.width=Math.max(main,lag)+'%';if(i)i.style.width=main+'%';if(h)h.style.width=(main<st.mt-.1?st.mt:0)+'%';
+  bar.classList.toggle('v18hurt',now-(st.hurt||0)<260);bar.classList.toggle('v18glow',now-(st.heal||0)<640);
+  if(now<st.lt0+470||now<st.mt0+530||now-(st.hurt||0)<270||now-(st.heal||0)<650)busy=true}
+ V18P.loop=busy?requestAnimationFrame(step):0};V18P.loop=requestAnimationFrame(step)}
+// --- Golpe final: destello, cámara lenta breve y el rival cae con peso y se desvanece.
+async function v18finisher(last,slow=true){
+ const g=GS(),el=$('foe'),spr=el?.querySelector('.spr');if(!g||!spr){return wait(310)}
+ const r=spr.getBoundingClientRect(),f=V18P.foe;g.killTweensOf(f);
+ let fl=$('v18kflash');if(!fl){fl=document.createElement('div');fl.id='v18kflash';document.body.appendChild(fl)}
+ fl.style.setProperty('--kx',(r.left+r.width/2)+'px');fl.style.setProperty('--ky',(r.top+r.height*.45)+'px');
+ g.fromTo(fl,{opacity:last?1:.7},{opacity:0,duration:last?.5:.3,ease:'power2.out'});
+ sparks(el,'#ff3d4a',18);sparks(el,'#ffd93d',12);sfx.big();
+ // Cámara lenta: todo lo de GSAP va a un cuarto de velocidad un instante (las reglas no esperan por esto).
+ if(last&&slow){const tl=g.globalTimeline,k0=tl.timeScale()||1;tl.timeScale(k0*.22);setTimeout(()=>{tl.timeScale(k0*.55);setTimeout(()=>tl.timeScale(k0),140)},300)}
+ f.white=v18now()+(last?180:90);f.frame='hit';
+ const side=1;
+ await v18cap(new Promise(res=>g.timeline({onUpdate:v18applyFx,onComplete:res})
+  .to(f,{x:18,sx:1.12,sy:.86,r:6*side,duration:last?.05:.08,ease:'power2.out'})
+  .to(f,{r:-4,x:10,sx:1,sy:1,duration:last?.05:.12,ease:'power1.out'})
+  .to(f,{r:20*side,x:34,y:8,duration:.24,ease:'power2.in',onStart:()=>{f.gray=.2}})
+  .add(()=>{v18dust(r);v18shake(9)})
+  .to(f,{y:16,sy:.8,sx:1.08,gray:1,duration:.12,ease:'power2.out'})
+  .to(f,{o:0,y:26,duration:.3,ease:'power1.in'})),last?1300:900);
+ v18applyFx();
+}
+function v18dust(r){const g=GS();if(!g)return;const y=r.bottom-6;
+ for(let i=0;i<10;i++){const e=document.createElement('i'),s=8+Math.random()*12;e.className='v18dust';Object.assign(e.style,{width:s+'px',height:s+'px',left:(r.left+r.width*(.15+Math.random()*.7))+'px',top:y+'px'});$('fx').appendChild(e);
+  g.to(e,{x:(Math.random()-.5)*70,y:-(6+Math.random()*18),scale:2.2,opacity:0,duration:.55+Math.random()*.3,ease:'power2.out',onComplete:()=>e.remove()})}}
 function drawOne(){
   if(!F.draw.length){if(!F.disc.length)return null;F.tired++;const loss=Math.min(F.tired,Math.max(0,run.hp-1));run.hp=Math.max(1,run.hp-loss);banner('Cansancio',`Se acabó tu mazo: barajas el descarte y pierdes ${loss} de vida`,'red');F.draw=shuffle(F.disc);F.disc=[]}
   return F.draw.pop();
@@ -1438,7 +1590,7 @@ function deal(n){
   let k=0,extra=0;const g=GS(),fresh=[];
   for(let i=0;i<n;i++){
     if(F.hand.length>=(quickBalance()?8:10))break;const tired=F.tired,c=drawOne();if(!c)break;F.hand.push(c);
-    if(g&&F.tired>tired){shuffleVisual($('pdraw'));extra=.42}
+    if(g&&F.tired>tired){shuffleVisual($('pdraw'));extra=.9}
     const w=document.createElement('div');w.innerHTML=cardHTML(c,1);const el=w.firstChild;c._el=el;el.tabIndex=0;el.setAttribute('role','button');el.remove=v18cardRemove;
     el.style.opacity='0';$('hand').appendChild(el);if(g){fresh.push({el,extra});continue}const hand=$('hand').getBoundingClientRect(),pile=$('pdraw')?.getBoundingClientRect()||{left:L.W*.12,top:L.H-L.handH,width:36,height:36};
     el.style.transform=`translate(${pile.left+pile.width/2-hand.left-L.cw/2}px,${pile.top-hand.bottom+L.cw*1.1}px) rotate(-21deg) scale(.42)`;
@@ -1529,26 +1681,37 @@ const v18center=r=>({x:r.left+r.width/2,y:r.top+r.height/2});
 function v18deal(list){
  const g=GS();if(!g||!list.length)return;layHand();
  const hand=$('hand').getBoundingClientRect(),pile=$('pdraw')?.getBoundingClientRect(),pc=pile&&pile.width?v18center(pile):{x:hand.left+40,y:hand.top-20};
+ // V18 pelea: el mazo cuenta hacia atrás y late con cada carta que sale; en celular van más espaciadas para que se lean una por una.
+ const gap=v18phone()?.14:.1,cnt=()=>$('pdraw')?.querySelector('i');let left=list.length;
+ requestAnimationFrame(()=>{const c=cnt();if(c&&F)c.textContent=F.draw.length+left});
  list.forEach(({el,extra},i)=>{
   const w=el.offsetWidth||L.cw,h=el.offsetHeight||L.cw*1.5,cx0=hand.left+el.offsetLeft+w/2,cy0=hand.top+el.offsetTop+h/2;
   const sx=pc.x-cx0,sy=pc.y-cy0,p={u:0};el.style.transition='none';el.style.opacity='0';
   const end0=v18parseT(el._t)||{x:0,y:0,r:0},dist=Math.hypot(end0.x-sx,end0.y-sy),arc=Math.min(v18phone()?30:42,18+dist*.08);
   const kill=()=>{el.style.transition='';el.style.opacity='';if(!el.classList.contains('sel')&&el._t)el.style.transform=el._t};
-  g.to(p,{u:1,duration:.5,delay:i*.085+(extra||0),ease:'power3.out',
-   onStart:()=>{if(el.isConnected)sfx.deal()},
+  g.to(p,{u:1,duration:.5,delay:i*gap+(extra||0),ease:'power3.out',
+   onStart:()=>{if(el.isConnected)sfx.deal();left--;const c=cnt(),d=$('pdraw');if(c&&F)c.textContent=F.draw.length+left;if(d){d.classList.add('v18pulse');v18indep(d,{s:1.18,y:-3},{s:1,y:0},{d:.22,ease:'power2.out',done:()=>d.classList.remove('v18pulse')})}},
    onUpdate(){if(!el.isConnected||el.classList.contains('sel')||el.classList.contains('origin')){this.kill();kill();return}
     const e=v18parseT(el._t)||end0,u=p.u,s=u<.8?v18lerp(.34,1.08,u/.8):v18lerp(1.08,1,(u-.8)/.2);
     el.style.opacity=String(Math.min(1,u*4));
     el.style.transform=`translate(${v18lerp(sx,e.x,u)}px,${v18lerp(sy,e.y,u)-arc*4*u*(1-u)}px) rotate(${v18lerp(-32,e.r,u)}deg) scale(${s})`},
    onComplete:kill})});
 }
-// Barajar: unos reversos saltan del descarte al mazo.
+// Barajar: los reversos salen del descarte, dan una vuelta en remolino sobre las pilas y entran al mazo.
 function v18shuffle(delay=0){
  const g=GS(),a=$('pdisc'),b=$('pdraw');if(!g||!a||!b)return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();if(!ra.width||!rb.width)return;
- const A=v18center(ra),B=v18center(rb),w=Math.max(22,ra.width*.62);
- for(let i=0;i<6;i++){const c=document.createElement('i');c.className='v18back';c.style.width=w+'px';c.style.height=w*1.45+'px';c.style.left=(A.x-w/2)+'px';c.style.top=(A.y-w*.72)+'px';$('fx').appendChild(c);const p={u:0},dx=B.x-A.x,dy=B.y-A.y,sp=(i%2?1:-1)*(16+i*5);
-  g.to(p,{u:1,duration:.34,delay:delay+i*.05,ease:'power2.inOut',onUpdate:()=>{c.style.opacity=String(Math.min(1,p.u*5,(1-p.u)*5+.2));c.style.transform=`translate(${dx*p.u}px,${dy*p.u-60*4*p.u*(1-p.u)}px) rotate(${sp*Math.sin(p.u*Math.PI)}deg)`},onComplete:()=>c.remove()})}
- g.delayedCall(delay+.3,()=>{const r=$('pdraw');if(r)v18indep(r,{s:1.25},{s:1},{d:.35,ease:'back.out(3)'})});
+ const A=v18center(ra),B=v18center(rb),w=Math.max(24,ra.width*.62),M={x:(A.x+B.x)/2,y:Math.min(A.y,B.y)-Math.max(48,w*1.9)},R=Math.max(26,w*1.15),n=8;
+ const t=document.createElement('div');t.className='v18shufT';t.textContent='Barajas';Object.assign(t.style,{left:M.x+'px',top:(M.y-R*.55-30)+'px'});$('fx').appendChild(t);
+ g.timeline({delay,onComplete:()=>t.remove()}).fromTo(t,{opacity:0,y:8},{opacity:1,y:0,duration:.15}).to(t,{duration:.45}).to(t,{opacity:0,y:-8,duration:.2});
+ for(let i=0;i<n;i++){const c=document.createElement('i');c.className='v18back v18swirl';c.style.width=w+'px';c.style.height=w*1.45+'px';c.style.left=(-w/2)+'px';c.style.top=(-w*.72)+'px';$('fx').appendChild(c);
+  const p={u:0},a0=i/n*6.283,put=()=>{const u=p.u;let x,y,r;
+   // 0-0,3: sube del descarte; 0,3-0,75: gira alrededor del centro; 0,75-1: baja al mazo.
+   if(u<.3){const k=v18ease(u/.3),ex=M.x+Math.cos(a0)*R,ey=M.y+Math.sin(a0)*R*.55;x=v18lerp(A.x,ex,k);y=v18lerp(A.y,ey,k)-30*Math.sin(k*Math.PI);r=k*180}
+   else if(u<.75){const k=(u-.3)/.45,an=a0+k*6.283;x=M.x+Math.cos(an)*R;y=M.y+Math.sin(an)*R*.55;r=180+k*360}
+   else{const k=v18ease((u-.75)/.25),an=a0+6.283,sx=M.x+Math.cos(an)*R,sy=M.y+Math.sin(an)*R*.55;x=v18lerp(sx,B.x,k);y=v18lerp(sy,B.y,k);r=540+k*180}
+   c.style.opacity=String(Math.min(1,u*6,(1-u)*6+.15));c.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${u>.75?v18lerp(1,.7,(u-.75)/.25):1})`};
+  put();g.to(p,{u:1,duration:.78,delay:delay+i*.035,ease:'none',onUpdate:put,onComplete:()=>c.remove()})}
+ g.delayedCall(delay+.78,()=>{const r=$('pdraw');if(r)v18indep(r,{s:1.3},{s:1},{d:.35,ease:'back.out(3)'})});
 }
 // Una carta que sale de la mano sin jugarse (descarte voluntario o fin de turno) vuela al descarte.
 function v18toDiscard(el,delay=0){
@@ -1587,6 +1750,8 @@ function v18fly(el,to,o){
 // --- Golpe: el sprite se aplasta, retrocede y vuelve con elástico (después de que drawFoe/drawPl lo redibujen).
 function v18recoil(host,n,guard){
  const g=GS();if(!g||!host)return;
+ // V18 pelea: los luchadores usan su estado propio (sobrevive a los redibujos); el resto, el retroceso de siempre.
+ if(host.id==='foe')return v18foeHit(n,guard);if(host.id==='pl')return v18heroHit(n,guard);
  requestAnimationFrame(()=>{const spr=host.querySelector('.spr');if(!spr)return;
   const k=guard?.25:Math.min(1,.38+n/16),dir=host.id==='pl'?-1:1,hold=Math.max(0,v18.stopUntil-performance.now())/1000;
   if(!guard)anim(spr,'hit');
@@ -1675,6 +1840,8 @@ async function v18enemyCard(c,f){
  // Primero cabe sobre la barra de abajo; si así queda muy pequeña (celular acostado), puede bajar sobre la mano, que en el turno rival no se usa.
  let lim=bot&&bot.height?bot.top-6:innerHeight-6;if((lim-box().t)/er.height<.72)lim=innerHeight-8;
  if(box().b>lim){const t0=box().t;rs=Math.max(.55,(lim-t0)/er.height);ry=t0+er.height*rs/2-E.y}
+ // V18 · Celular vertical: en el turno rival la mano no se usa, así que su carta se lee sobre la mano y nunca tapa a los luchadores ni sus vidas.
+ if(!L.lnd&&bot&&bot.height){const t0=bot.top+4,b0=innerHeight-6;rs=Math.min(1.1,(b0-t0)/er.height);ry=(t0+b0)/2-E.y}
  g.set(ec,{x:S0.x-E.x,y:S0.y-E.y,scale:s0,rotation:10,opacity:1,transformOrigin:'50% 50%'});g.set(flip,{rotationY:180,transformPerspective:900});
  sfx.flip();
  // Lectura: más tiempo la primera vez que el jugador ve esa carta en la pelea; las repetidas pasan más rápido.
@@ -1758,8 +1925,8 @@ function v18rewardFly(k){
 function v18cardRemove(){if(GS()&&F&&this.isConnected&&!this._v18done&&!F.hand.some(c=>c._el===this))v18toDiscard(this);Element.prototype.remove.call(this)}
 function vfxSpark(at,key){if(reduced()||!at)return;const r=at.getBoundingClientRect();const p=document.createElement('img');p.className='vfxSpark '+key;p.src=SRC('vfx_'+key);p.alt='';p.setAttribute('aria-hidden','true');p.style.left=(r.left+r.width*.5)+'px';p.style.top=(r.top+r.height*.48)+'px';p.style.setProperty('--vfxSize',Math.min(142,Math.max(68,r.width*.9))+'px');$('fx').appendChild(p);setTimeout(()=>p.remove(),420)}
 function hitFoe(f,amt,pierce){
-  const el=$('foe');let a=amt;if(f.block&&!pierce){const b=Math.min(f.block,a);f.block-=b;a-=b}
-  if(rebalanced())a=Math.min(Math.max(0,f.hp),a);f.hp-=a;vfxSpark(el,a?(amt>=12?'impact':'slash'):'shield');anim(el.querySelector('.spr'),'hit');pop(el,a?'-'+a:'Bloqueó',a?'#ff5a5a':'#3ab0ff');sparks(el,a?'#ffd93d':'#3ab0ff',a>=12?16:9);
+  const el=$('foe');let a=amt,b=0;if(f.block&&!pierce){b=Math.min(f.block,a);f.block-=b;a-=b}
+  if(rebalanced())a=Math.min(Math.max(0,f.hp),a);f.hp-=a;vfxSpark(el,a?(amt>=12?'impact':'slash'):'shield');if(GS())v18blocked('foe',b&&a?b:0,b&&!f.block&&a>0);else anim(el.querySelector('.spr'),'hit');pop(el,a?'-'+a:'Bloqueó',a?'#ff5a5a':'#3ab0ff');sparks(el,a?'#ffd93d':'#3ab0ff',a>=12?16:9);
   if(amt>=14){sfx.big();anim($('fight'),'shake');flash('#fff');hitstop(90)}else{sfx.hit();if(a)hitstop(45)}
   if(f.hp<0)f.hp=0;
 }
@@ -1768,8 +1935,9 @@ async function checkPhase(f){
   f.phase=2;f.emax++;f.deck.push(...p.add);shuffle(f.deck);F.env=p.env;drawEnv();banner(p.txt,ENV[p.env].n+': '+ENV[p.env].d,'red');anim($('fight'),'shake');flash('#ff3d4a');await wait(480);
 }
 async function foeDown(){
-  const el=$('foe');sparks(el,'#ff3d4a',18);sparks(el,'#ffd93d',12);el.classList.add('die');sfx.big();flash('#fff');
-  await wait(310);
+  const el=$('foe');
+  if(GS())await v18finisher(F.cur+1>=F.foes.length);
+  else{sparks(el,'#ff3d4a',18);sparks(el,'#ffd93d',12);el.classList.add('die');sfx.big();flash('#fff');await wait(310)}
   if(F.cur+1<F.foes.length){F.cur++;drawFoe(true);sfx.card();banner('¡Otro más!',foe().d.n);await wait(220);return false}
   return true;
 }
@@ -1914,7 +2082,11 @@ function placePeek(peek,el,touch){
       for(const [o,need] of [[foeR,1],[plR,hero]]){if(!o||!need||o.b<=t||o.t>=y1)continue;if((o.l+o.r)/2>vw/2)r=Math.min(r,o.l-m);else l=Math.max(l,o.r+m)}
       w=Math.min(w,r-l)}
     return {w,l,r,y1}};
-  const hand=band(Math.max(topY,botTop+2),vh-6,0);
+  let hand=band(Math.max(topY,botTop+2),vh-6,0);
+  // V18 · Celular vertical: la carta ampliada sube hasta las piernas de los luchadores (nunca a las caras ni a las vidas) para leerse grande.
+  if(touch&&!L.lnd){const sp=[fo.querySelector('.spr'),pl.querySelector('.spr')].map(e=>e?.getBoundingClientRect()).filter(r=>r&&r.height);
+    const face=Math.max(...sp.map(r=>r.top+r.height*.5),botTop-160),t=Math.min(botTop,Math.max(face,botTop-150));
+    const w=Math.min(wMax,vw*.56,(vh-6-t-extra)/1.5);hand={w,l:m,r:vw-m,y1:vh-6};}
   const list=touch&&!L.lnd?[hand]:[band(topY,botTop-6,1),band(topY,vh-6,1),band(topY,botTop-6,0),hand];
   const good=Math.min(190,wMax*.8);let pick=list.find(o=>o.w>=good);
   if(!pick)pick=list.reduce((a,o)=>o.w>a.w?o:a,hand);
@@ -1964,7 +2136,8 @@ async function playHandCard(el){
   F.hand.splice(i,1);el.style.visibility='hidden';layHand();const before=combatState();
   const tgt=d.t==='atk'||['incendio','brasa','avivar'].includes(c.id)?$('foe'):$('pl');
   const p=$('pl'),gs=GS();el._v18done=1;
-  if(gs&&d.t==='atk')gs.delayedCall(.21,()=>anim(p,'lungeU'));
+  // V18: cada carta con su gesto: ataque (se lanza), lanzamiento, Bloqueo (se cubre), curación (brillo verde), técnica (salto).
+  if(gs){const k=v18cardAct(c);gs.delayedCall(k==='atk'?.08:k==='throw'?0:.2,()=>v18heroAct(k))}
   await flyCard(el,tgt,{atk:d.t==='atk',exh:!!d.ex});el.remove();c._el=null;
   const f=foe();
   if(d.t==='atk'){
@@ -2006,10 +2179,10 @@ async function foePlay(f,cid,c,p,el){
   if(c.a){
     const hits=c.x||1,dm=foeDmg(f,c.a);
     for(let h=0;h<hits;h++){
-      anim(el,'lungeD');await wait(70);
+      anim(el,'lungeD');if(ART[f.d.s+V18FRAME.atk]){V18P.foe.frame='atk';drawFoe();setTimeout(()=>{if(V18P.foe.frame==='atk'){V18P.foe.frame='';F&&drawFoe()}},260)}await wait(70);
       if(F.trap){pop(p,'¡Trampa!','#3ab0ff');hitFoe(f,F.trap,1);F.trap=0;drawFoe();if(f.hp<=0)break;continue}
-      F._took=(F._took||0)+dm;let a=dm;if(F.block){const b=Math.min(F.block,a);F.block-=b;a-=b}vfxSpark(p,a?'impact':'shield');
-      run.hp-=a;anim(p.querySelector('.spr'),'hit');pop(p,a?'-'+a:'Bloqueado',a?'#ff5a5a':'#3ab0ff');sparks(p,a?'#ff3d4a':'#3ab0ff',a?12:8);a?sfx.hurt():sfx.block();
+      F._took=(F._took||0)+dm;let a=dm,b=0;if(F.block){b=Math.min(F.block,a);F.block-=b;a-=b}vfxSpark(p,a?'impact':'shield');
+      run.hp-=a;if(GS()){v18blocked('pl',b,b&&!F.block&&a>0);if(a)pop(p,'-'+a,'#ff5a5a');else v18heroHit(0,1)}else{anim(p.querySelector('.spr'),'hit');pop(p,a?'-'+a:'Bloqueado',a?'#ff5a5a':'#3ab0ff')}sparks(p,a?'#ff3d4a':'#3ab0ff',a?12:8);a?sfx.hurt():sfx.block();
       if(a>=10){anim($('fight'),'shake');flash('#ff3d4a')}
       if(c.drain&&a){f.hp=Math.min(f.max,f.hp+a);pop(el,'+'+a,'#4ee07a')}
       const th=F.thorns+F.thornsT;if(th&&run.hp>0){await wait(50);hitFoe(f,th,1);drawFoe();if(f.hp<=0)break}

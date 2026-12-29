@@ -1,0 +1,33 @@
+/* V18 · Pelea en celular: barra de mando y mano a medida (las medidas las pone layout() en px; nada de vh). */
+body:not(.land) #fight.v13-combat{--v13-ctl:var(--v18ctl,64px)}
+body:not(.land) #fight.v13-combat #hand{height:var(--v18handh,200px);bottom:calc(var(--v18hpad,8px) + env(safe-area-inset-bottom))}
+body:not(.land) #fight.v13-combat #bot .ctl{padding-top:5px;padding-bottom:7px}
+
+/* Racha: un sitio fijo bajo tu vida, solo texto con contorno (sin caja). La coloca alignHealth(). */
+body:not(.land) #fight.v13-combat #racha{top:var(--v18ry,40%);left:var(--v18rx,25%);transform:none;translate:-50% 0;display:flex;align-items:baseline;gap:6px;font:900 15px/1 var(--b);color:#ff9cc8;text-shadow:1px 1px #2a0d1c,-1px 1px #2a0d1c,1px -1px #2a0d1c,-1px -1px #2a0d1c,0 2px #2a0d1c,0 0 10px #ff3d8a99;z-index:3}
+body:not(.land) #fight.v13-combat #racha small{display:inline;margin:0;font:800 11.5px/1 var(--b);color:#ffe2ef}
+body:not(.land) #fight.v13-combat #racha.v18max{color:#ffd257}
+
+/* Vida estilo juego de pelea: el trozo claro se vacía después; la curación sube en verde. */
+#fight .hpb s{transition:none;background:#fff6dd}
+#fight .hpb .v18heal{position:absolute;inset:0 auto 0 0;background:linear-gradient(#d6ffb0,#7dff4a);box-shadow:0 0 6px #7dff4a}
+#fight .hpb.v18glow{filter:drop-shadow(0 0 5px #7dff4a)}
+#fight .hpb.v18hurt{filter:drop-shadow(0 0 4px #ff4a4a)}
+
+/* Astillas del Bloqueo que se rompe y aviso «Bloqueado». */
+.v18shard{position:fixed;width:7px;height:9px;background:linear-gradient(135deg,#d7f0ff,#3ab0ff 60%,#1b5f99);clip-path:polygon(50% 0,100% 40%,70% 100%,0 70%);pointer-events:none;z-index:60}
+.v18blocked{position:fixed;pointer-events:none;z-index:58;font:900 15px/1 var(--b);color:#9fd8ff;text-shadow:1px 1px #0b2238,-1px 1px #0b2238,1px -1px #0b2238,-1px -1px #0b2238,0 2px #0b2238;white-space:nowrap;display:flex;align-items:center;gap:3px}
+.v18blocked img{width:18px;height:18px}
+
+/* Golpeado: silueta blanca un instante. */
+#foe .spr.v18white,#pl .v18white{filter:brightness(0) invert(1) drop-shadow(0 0 6px #fff)!important}
+/* Curación: brillo verde que sube. */
+.v18leaf{position:fixed;width:6px;height:6px;border-radius:50%;background:#9dff6a;box-shadow:0 0 6px #7dff4a;pointer-events:none;z-index:57}
+/* Golpe final: el destello cubre la pantalla y la escena se ralentiza. */
+#v18kflash{position:fixed;inset:0;background:radial-gradient(circle at var(--kx,70%) var(--ky,40%),#fff 0,#fff8 25%,#fff0 60%);pointer-events:none;z-index:70;opacity:0}
+.v18dust{position:fixed;border-radius:50%;background:#d8b98a;pointer-events:none;z-index:4;opacity:.8}
+
+/* Robar del mazo: el mazo late con cada carta. Barajar: remolino de reversos. */
+#fight #pdraw.v18pulse{filter:brightness(1.35) drop-shadow(0 0 6px #ffd27a)}
+.v18swirl{position:fixed;pointer-events:none;z-index:62;border-radius:4px}
+.v18shufT{position:fixed;translate:-50% 0;z-index:63;pointer-events:none;font:900 16px/1 var(--b);color:#ffd27a;white-space:nowrap;text-shadow:1px 1px #2a1606,-1px 1px #2a1606,1px -1px #2a1606,-1px -1px #2a1606,0 2px #2a1606}
