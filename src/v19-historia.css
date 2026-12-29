@@ -1,0 +1,35 @@
+/* V19 Historia y eventos: montajes de relleno, tintes por mundo, resultado bien/mal, intro de facción,
+   la línea de la tribu al volver y el brillo del Fuego Común. */
+.sceneVisual>.storyArt.v19bg,.chapterArt>.storyArt.v19bg{object-position:50% 0}
+.sceneVisual>.v19spr,.chapterArt>.v19spr{position:absolute;z-index:1;left:50%;bottom:7%;width:60%;height:auto;max-height:68%;object-fit:contain;transform:translateX(-50%);image-rendering:pixelated;filter:drop-shadow(0 10px 6px #000b);pointer-events:none;animation:v19sprIn .9s cubic-bezier(.2,.9,.25,1.15) .1s both}
+@keyframes v19sprIn{0%{opacity:0;transform:translate(-50%,10%) scale(.92)}70%{opacity:1;transform:translate(-50%,-2%) scale(1.01)}100%{opacity:1;transform:translate(-50%,0) scale(1)}}
+.storyArt.v19ice{filter:hue-rotate(178deg) saturate(.7) brightness(.92) contrast(1.05)}
+.storyArt.v19ember{filter:hue-rotate(115deg) saturate(1.25) brightness(.92) contrast(1.08)}
+.storyArt.v19dusk{filter:hue-rotate(28deg) saturate(.85) brightness(.8) contrast(1.1)}
+.chapterOutcome.v19good span{color:#6cff9a}.chapterOutcome.v19bad span{color:#ff7a6a}
+.sceneNarration b.v19good{color:#6cff9a}.sceneNarration b.v19bad{color:#ff7a6a}
+#ov.v19fac .v19quote{margin:2px 0 0;font:italic 600 17px/1.3 var(--b);color:var(--fc);text-shadow:0 2px 0 #000a}
+#ov.v19fac .v19law{margin:0;font:500 14px/1.3 var(--b);color:#e8dcc4}
+#ov.v19fac .v19law b{font-weight:800}
+@media(prefers-reduced-motion:reduce){.v19spr{animation:none!important}}
+
+/* La línea de la tribu al volver: retrato del mentor y su frase, sin caja, sobre una sombra suave. */
+#v19say{position:fixed;z-index:9990;left:50%;top:calc(7.65vh + 14px);width:min(94vw,440px);display:flex;align-items:center;gap:12px;padding:14px 16px 18px;transform:translate(-50%,-14px);opacity:0;pointer-events:auto;cursor:pointer;
+ background:radial-gradient(ellipse 62% 60% at 50% 50%,#0b0610e6 0%,#0b0610b0 55%,transparent 100%);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.9,.25,1.1)}
+#v19say.on{opacity:1;transform:translate(-50%,0)}
+#v19say.out{opacity:0;transform:translate(-50%,-8px);transition-duration:.4s}
+#v19say img{flex:none;width:58px;height:58px;object-fit:cover;object-position:50% 12%;border-radius:50%;image-rendering:pixelated;filter:drop-shadow(0 3px 4px #000c)}
+#v19say p{margin:0;display:flex;flex-direction:column;gap:3px;min-width:0}
+#v19say b{font:400 15px/1 var(--t);color:#ffcf66;letter-spacing:.02em;text-shadow:0 2px 0 #000}
+#v19say span{font:600 15.5px/1.32 var(--b);color:#fff3dc;text-shadow:0 2px 0 #000,0 0 10px #000}
+@media(max-width:370px){#v19say img{width:50px;height:50px}#v19say span{font-size:14.5px}}
+
+/* El Fuego Común: más brillo por cada jefe vencido; se aviva al volver. */
+html[data-v19fire="1"] #scene [data-b="hoguera"] .v12-art{filter:drop-shadow(0 0 6px #ff9a3aaa)}
+html[data-v19fire="2"] #scene [data-b="hoguera"] .v12-art{filter:drop-shadow(0 0 9px #ffa040cc) brightness(1.06)}
+html[data-v19fire="3"] #scene [data-b="hoguera"] .v12-art{filter:drop-shadow(0 0 13px #ffb24ae6) drop-shadow(0 0 24px #ff6a1f88) brightness(1.1)}
+#scene [data-b="hoguera"].v19flare .v12-art{animation:v19flare 1.6s ease-out}
+#scene [data-b="hoguera"].v19flareBig .v12-art{animation:v19flareBig 2.4s ease-out}
+@keyframes v19flare{0%,100%{}35%{filter:drop-shadow(0 0 12px #ffb24a) brightness(1.18)}}
+@keyframes v19flareBig{0%,100%{}25%{filter:drop-shadow(0 0 18px #ffd27a) drop-shadow(0 0 36px #ff7a1f) brightness(1.35);transform:scale(1.04)}60%{filter:drop-shadow(0 0 14px #ffb24a) brightness(1.18)}}
+@media(prefers-reduced-motion:reduce){#scene [data-b="hoguera"] .v12-art{animation:none!important}}

@@ -1176,7 +1176,13 @@ const TITLE_ART={victoria:'¡Victoria!',derrota:'¡Derrota!',jefe:'¡Jefe vencid
 function themedTitle(key,tag='h2'){
   const label=TITLE_ART[key];return `<${tag} class="themedTitle title-${key}"><img src="art/title_${key}.webp" alt="" role="presentation" draggable="false"><span class="srTitle">${label}</span></${tag}>`;
 }
-function taleArt(key,alt=''){return '<img class="storyArt" src="'+SRC('story_'+key)+'" alt="'+alt+'">'}
+// V19: si la escena está en V19ART usa su arte de relleno (o el montaje fondo + figura) y deja anotado el archivo que se espera.
+function taleArt(key,alt=''){
+ const a=typeof V19ART!=='undefined'&&V19ART[key];
+ if(!a)return '<img class="storyArt" src="'+SRC('story_'+key)+'" alt="'+alt+'">';
+ if(a.now)return '<img class="storyArt'+(a.cls?' '+a.cls:'')+'" src="'+SRC(a.now)+'" alt="'+alt+'" data-v19art="'+a.file+'">';
+ return '<img class="storyArt v19bg" src="'+SRC(a.bg)+'" alt="'+alt+'" data-v19art="'+a.file+'"><img class="v19spr" src="'+SRC(a.spr)+'" alt="" aria-hidden="true">';
+}
 function storyScene(kicker,title,key,copy,content,alt=''){
   return `<article class="sceneChapter"><div class="chapterArt">${taleArt(key,alt)}<div class="chapterBadge">${kicker}</div></div><div class="chapterBody">${key==='win'?themedTitle('caceria'):key==='lose'?themedTitle('derrota'):'<h2>'+title+'</h2>'}<p class="chapterCopy">${copy}</p>${content}</div></article>`;
 }
@@ -1184,7 +1190,8 @@ function actionTile(id,ic,title,detail,disabled=false,risk=false){
   return `<button id="${id}" class="actionTile ${risk?'risk':''}" ${disabled?'disabled':''}><span class="actionIcon">${ico(ic,1.8)}</span><span><b>${title}</b><small>${detail}</small></span><span class="destArrow">›</span></button>`;
 }
 const SCENE_SPOTS={
- e0:[[73,29],[82,67]],e1:[[26,35],[76,45]],e2:[[74,46],[24,78]],e3:[[76,31],[21,72]],e4:[[65,38],[48,67]],e5:[[52,33],[52,75]],camp:[[33,42],[19,67],[82,69]]
+ e0:[[73,29],[82,67]],e1:[[26,35],[76,45]],e2:[[74,46],[24,78]],e3:[[76,31],[21,72]],e4:[[65,38],[48,67]],e5:[[52,33],[52,75]],camp:[[33,42],[19,67],[82,69],[66,50]],
+ e6:[[48,40],[78,60]],e7:[[30,40],[72,30]],e8:[[52,42],[20,70]],e9:[[72,30],[80,70]],e10:[[50,45],[78,72]],e11:[[50,35],[22,72]]
 };
 function sceneHotspot(id,ic,title,detail,pos,disabled=false,risk=false){
  const attr=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -1197,6 +1204,8 @@ function selectSceneAction(o,e,targets){
  if(e.target.closest('#sceneConfirm'))return o.dataset.chosen||null;
  if(!chosen||chosen.disabled)return null;
  if(o.dataset.chosen===chosen.id)return chosen.id;
+ // V19: la fila de texto ya dice qué ganas y qué arriesgas, así que tocarla decide (2 toques: decidir y Continuar). El destello de la imagen sigue pidiendo confirmar.
+ if(v13proxy)return chosen.id;
  o.dataset.chosen=chosen.id;
  o.querySelectorAll('.sceneHotspot').forEach(b=>{b.classList.toggle('focused',b===chosen);b.setAttribute('aria-pressed',String(b===chosen))});
  o.querySelectorAll('.v13p-scene-actions button').forEach(b=>b.setAttribute('aria-pressed',String(b.id==='v13p-'+chosen.id)));
@@ -1218,17 +1227,181 @@ function immersiveScene(kicker,title,key,copy,spots='',after='',alt=''){
 
  return `<article class="immersiveFrame ${spots?'hasSpots':'sceneResolved'}" data-scene="${key}"><div class="sceneVisual" style="--glowX:${gx}%;--glowY:${gy}%">${taleArt(key,alt)}<div class="sceneLight"></div><div class="sceneVignette"></div>${spots}</div><div class="sceneDialogue"><small class="sceneKicker">${kicker}</small><div class="dialogueTitle"><h2>${title}</h2>${spots?'<span>Toca los destellos para examinar</span>':''}</div><p class="sceneNarration">${copy}</p>${spots?'<div class="v13p-scene-actions">'+v13opts+'</div><div class="sceneChoice" aria-live="polite"></div>':''}${after}</div></article>`;
 }
+// ==== V19 historia ====
+// Facciones, arte de relleno (V19ART), introducción de facción, objetivos de tramo, encuentros por mundo,
+// "el próximo rival" (run.v19n), la línea de la tribu al volver y el brillo del Fuego Común.
+const V19FAC=[
+ {n:'Clan Colmillo',ley:'la fuerza de la manada',c:'#ff7a5c'},
+ {n:'Pueblo del Mamut',ley:'la paciencia',c:'#9fd8ff'},
+ {n:'Culto de la Brasa',ley:'el sacrificio',c:'#ffab3d'}
+];
+// Arte. now = archivo que se usa hoy (art/<now>.webp). file = imagen pedida a Marvic (508×508, en art/).
+// Cuando llegue la imagen, pon now:'<file sin .webp>' y borra bg/spr/cls. bg+spr = montaje de relleno (fondo del mundo + figura).
+const V19ART={
+ // Historia (4 viñetas)
+ hist1:{now:'story_e0',file:'v19/historia_1_bestias.webp'},
+ hist2:{now:'story_lose',file:'v19/historia_2_tribus_perdidas.webp'},
+ hist3:{now:null,file:'v19/historia_3_tres_pueblos.webp'},
+ hist4:{now:'story_win',file:'v19/historia_4_fuego_comun.webp'},
+ // Facciones (primera vez en su mundo)
+ fac0:{bg:'bg_bosque_vertical_nuevo',spr:'jefe',file:'v19/faccion_clan_colmillo.webp'},
+ fac1:{bg:'bg_tundra_vertical_nuevo',spr:'mamut',file:'v19/faccion_pueblo_mamut.webp'},
+ fac2:{bg:'bg_volcan_vertical_nuevo',spr:'guerreroF',file:'v19/faccion_culto_brasa.webp'},
+ // Encuentros por mundo
+ e6:{now:'event_reserve_spear',file:'v19/evento_explorador_clan.webp'},e6a:{now:'story_e2a',file:'v19/evento_explorador_clan_fuego.webp'},e6f:{bg:'bg_bosque_vertical_nuevo',spr:'lobo',file:'v19/evento_explorador_clan_trampa.webp'},e6b:{now:'event_reserve_spear',file:'v19/evento_explorador_clan.webp'},
+ e7:{now:'story_e0',cls:'v19dusk',file:'v19/evento_guarida_manada.webp'},e7a:{now:'story_treasure',cls:'v19dusk',file:'v19/evento_guarida_collar.webp'},e7f:{bg:'bg_bosque_vertical_nuevo',spr:'lobo',file:'v19/evento_guarida_loba.webp'},e7b:{now:'story_e0b',cls:'v19dusk',file:'v19/evento_guarida_manos.webp'},
+ e8:{bg:'bg_tundra_vertical_nuevo',spr:'mamut',file:'v19/evento_anciano_mamut.webp'},e8a:{bg:'bg_tundra_vertical_nuevo',spr:'mamut',file:'v19/evento_anciano_mamut.webp'},e8b:{now:'story_e3a',file:'v19/evento_anciano_paso.webp'},
+ e9:{now:'story_e0',cls:'v19ice',file:'v19/evento_los_que_se_apagaron.webp'},e9a:{now:'story_treasure',cls:'v19ice',file:'v19/evento_apagados_hallazgo.webp'},e9b:{now:'story_camp',cls:'v19ice',file:'v19/evento_apagados_fuego.webp'},
+ e10:{now:'event_reserve_rune',cls:'v19ember',file:'v19/evento_sacerdote_brasa.webp'},e10a:{now:'story_e5a',cls:'v19ember',file:'v19/evento_sacerdote_pacto.webp'},e10b:{now:'event_reserve_rune',cls:'v19ember',file:'v19/evento_sacerdote_brasa.webp'},
+ e11:{now:'story_e5',cls:'v19ember',file:'v19/evento_los_que_tomaron.webp'},e11a:{now:'story_e0b',cls:'v19ember',file:'v19/evento_tomaron_pinturas.webp'},e11b:{now:'story_e5b',cls:'v19ember',file:'v19/evento_tomaron_tizon.webp'},
+ // Objetivos de tramo: fondo del mundo + el rival real de la pelea que viene (spr se pone al abrir)
+ o0:{bg:'bg_bosque_vertical_nuevo',spr:'lobo',file:'v19/objetivo_ofrenda.webp'},
+ o1:{bg:'bg_tundra_vertical_nuevo',spr:'loboB',file:'v19/objetivo_paso.webp'},
+ o2:{bg:'bg_volcan_vertical_nuevo',spr:'guerreroF',file:'v19/objetivo_ritual.webp'}
+};
+function v19S(){if(!S.v19||typeof S.v19!=='object')S.v19={};const v=S.v19;v.fac??={};v.tr??={};v.said??={};return v}
+// Lo que le pasa al próximo rival (sobrevive al guardado porque va en run).
+function v19Next(m){run.v19n??={};for(const k in m)run.v19n[k]=(run.v19n[k]||0)+m[k]}
+function v19NextText(m){const t=[];if(m.weak)t.push('Débil '+m.weak);if(m.fury)t.push('+'+m.fury+' Furia');if(m.burn)t.push('Quema '+m.burn);if(m.block)t.push('+'+m.block+' Bloqueo');return t.join(' · ')}
+function v19ApplyNext(type){
+ if(!F||!run)return;const n=run.v19n,bb=type==='boss'?run.v19boss:0;if(!n&&!bb)return;
+ const all={};if(n){Object.assign(all,n);delete run.v19n}if(bb){all.block=(all.block||0)+bb;delete run.v19boss}
+ F.foes.forEach(f=>{f.weak+=all.weak||0;f.fury+=all.fury||0;f.burn+=all.burn||0;f.block+=all.block||0});
+ try{drawFoe()}catch(e){}
+ setTimeout(()=>F&&uxToast((type==='boss'&&bb?'El ritual se cumplió · ':'Lo que hiciste en el camino · ')+v19NextText(all)),1500);
+}
+// ---- Objetivos de tramo: salen antes de una pelea normal, una vez por cacería ----
+// a/b: [título, una línea con qué ganas y qué arriesgas, efecto]. goal = se decide en la pelea que sigue.
+const V19OBJ=[
+ {t:'La ofrenda de la manada',copy:f=>'Colgaron carne fresca de un hueso marcado con sangre. Es la ofrenda del Clan: si '+f+' llega a comérsela, pelea con más rabia.',
+  a:['Destruir la ofrenda','3 de 4: llega con Débil 2 · 1 de 4: te descubren, −6 vida',r=>{if(Math.random()<.75){v19Next({weak:2});return {ok:true,m:'El rival llega con Débil 2.',s:'Tiras la carne por el barranco. Abajo se oyen gruñidos que se pelean por ella.'}}r.hp=Math.max(1,r.hp-6);return {ok:false,m:'−6 vida · La ofrenda queda.',s:'Un vigía del Clan te ve antes de que llegues. Te tira una piedra y grita para avisar.'}}],
+  b:['Llevártela','+6 carne · El rival llega con +2 Furia',r=>{r.loot.c+=6;v19Next({fury:2});return {m:'+6 carne · El rival llega con +2 Furia.',s:'Te echas la carne al hombro. La manada huele que alguien le robó.'}}]},
+ {t:'Que no cierren el paso',copy:f=>'El Pueblo del Mamut viene a cerrar con piedras el único paso hacia la piedra buena. '+f[0].toUpperCase()+f.slice(1)+' va delante.',
+  a:['Defender el paso','Gana en 3 turnos o menos: +8 piedra y +3 hueso · Si tardas: −4 piedra',r=>{r.v19goal={w:1,turns:3};return {m:'Objetivo: gana esta pelea en 3 turnos o menos.',s:'Te plantas en medio del paso. Si te mueves rápido, no les da tiempo a cerrarlo.'}}],
+  b:['Dejarlos cerrarlo','Pierdes el atajo · Respetan tu calma: el rival llega con Débil 1',r=>{v19Next({weak:1});return {m:'El rival llega con Débil 1.',s:'Te apartas y los dejas trabajar. Uno de los viejos te mira largo rato, sin rabia.'}}]},
+ {t:'El ritual de la grieta',copy:f=>'Abajo, el Culto de la Brasa le da de comer a una grieta de lava. Cuando el canto termine, su jefe saldrá con piel de piedra. '+f[0].toUpperCase()+f.slice(1)+' cuida la entrada.',
+  a:['Interrumpir el ritual','Gana en 3 turnos o menos: +5 hueso · Si tardas: el jefe empieza con +10 Bloqueo',r=>{r.v19goal={w:2,turns:3};return {m:'Objetivo: gana esta pelea en 3 turnos o menos.',s:'Bajas corriendo hacia el canto. Tienes poco tiempo antes de que termine.'}}],
+  b:['Dejarlos cantar','+8 vida ahora · El jefe empieza con +10 Bloqueo',r=>{const got=Math.min(8,r.max-r.hp);r.hp+=got;r.v19boss=(r.v19boss||0)+10;return {m:(got?'+'+got+' vida':'Vida al máximo')+' · El jefe empieza con +10 Bloqueo.',s:'Te sientas en la piedra caliente y recuperas el aire. El canto sigue subiendo.'}}]}
+];
+function v19Goal(won){
+ const g=run&&run.v19goal;if(!g||!F)return;delete run.v19goal;const ok=won&&F.turn<=g.turns;let msg;
+ if(g.w===1){if(ok){run.loot.p+=8;run.loot.h+=3;msg='¡Paso defendido! +8 piedra y +3 hueso'}else{run.loot.p=Math.max(0,run.loot.p-4);msg='Cerraron el paso · −4 piedra del botín'}}
+ if(g.w===2){if(ok){run.loot.h+=5;msg='¡Ritual roto! +5 hueso · El jefe no tendrá piel de piedra'}else{run.v19boss=(run.v19boss||0)+10;msg='El canto terminó · El jefe empezará con +10 Bloqueo'}}
+ if(msg)setTimeout(()=>uxToast(msg),700);
+}
+function v19Objective(ids,type){
+ const t=run.t,o=V19OBJ[t],fac=V19FAC[t],fn=foeNames(ids),who=(ids.length>1?'la cuadrilla de ':'el ')+fn;
+ V19ART['o'+t].spr=FOES[ids[0]].s;
+ const spots=sceneHotspot('e1',['flame','reloj','flame'][t],o.a[0],o.a[1],[28,52],false,true)+sceneHotspot('e2',['meat','stone','heart'][t],o.b[0],o.b[1],[74,40],false,true);
+ const box=ov(immersiveScene('OBJETIVO DEL TRAMO · '+fac.n.toUpperCase(),o.t,'o'+t,o.copy(who),spots,'',o.t),'storyView immersiveStory v19obj');
+ box.onclick=e=>{const ch=selectSceneAction(box,e,'#e1,#e2');if(!ch)return;const r=(ch==='e1'?o.a:o.b)[2](run);sfx.card();
+  const b2=ov(immersiveScene('OBJETIVO DEL TRAMO',o.t,'o'+t,r.s,'','<div class="chapterOutcome'+(r.ok===false?' v19bad':r.ok===true?' v19good':'')+'"><span>'+(r.ok===true?'SALIÓ BIEN':r.ok===false?'SALIÓ MAL':'ANTES DE LA PELEA')+'</span><b>'+r.m+'</b></div><button class="big sceneContinue" id="ok">¡A pelear!</button>'),'storyView immersiveStory v19obj');
+  b2.onclick=e2=>{if(!e2.target.closest('#ok'))return;closeOv();v19StartFight(ids,type);v19ApplyNext(type);if(run.v19goal)setTimeout(()=>F&&uxToast('Objetivo: gana en '+run.v19goal.turns+' turnos o menos'),1600)}};
+}
+const v19StartFight=startFight;
+startFight=function(ids,type){
+ const o=run&&run.v19o;
+ if(o&&!o.done&&type==='fight'&&run.step>=o.at&&V19OBJ[run.t]&&!$('ov').classList.contains('on')){o.done=1;return v19Objective(ids,type)}
+ v19StartFight(ids,type);v19ApplyNext(type);
+};
+const v19WinFight=winFight;
+winFight=function(){v19Goal(true);return v19WinFight.apply(this,arguments)};
+// Cada mundo pone primero sus propios encuentros en las cuevas del mapa. Mismo azar con la misma semilla.
+const v19GenMap=genMap;
+genMap=function(){
+ v19GenMap.apply(this,arguments);if(!run?.map)return;
+ let st=(run.seed^0x5bd1e995)>>>0;const rnd=n=>{st=(Math.imul(st,1664525)+1013904223)>>>0;return Math.floor(st*n/4294967296)};
+ const mix=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+ const own=mix(EVENTS.map((e,i)=>e.w===run.t?i:-1).filter(i=>i>=0)),gen=mix(EVENTS.map((e,i)=>e.w==null?i:-1).filter(i=>i>=0));
+ let k=0;run.map.forEach(row=>row.forEach(n=>{if(n.type!=='cave')return;const first=k++%2===0?own:gen,src=first.length?first:(first===own?gen:own);if(src.length)n.ev=src.shift()}));
+ run.v19o={at:2+rnd(2),done:0};
+};
+// ---- Introducción de facción: la primera vez que sales a su mundo ----
+const V19FAC_INTRO=[
+ ['Eran gente de fuego, como tú. Colmillo Rojo los convenció de apagarlo y correr con los lobos. Ahora cazan en manada y el débil no come.','«Tu fuego te hace débil. La manada no comparte».'],
+ ['Son viejos y se acuerdan de todo. Llevan amuletos y entierran a sus muertos bajo la nieve. No odian a los humanos: solo quieren que se vayan.','«Esperamos más de lo que dura tu fuego».'],
+ ['No adoran al fuego: lo quieren solo para ellos. Queman lo que no pueden tener, y se queman a sí mismos para probar que lo merecen.','«Un fuego que se reparte se apaga».']
+];
+function v19FacIntro(t,then){
+ const f=V19FAC[t],[copy,quote]=V19FAC_INTRO[t];
+ const o=ov(immersiveScene('TERRITORIO DEL '+f.n.toUpperCase(),f.n,'fac'+t,copy,'','<p class="v19quote" style="--fc:'+f.c+'">'+quote+'</p><p class="v19law">Su ley: <b style="color:'+f.c+'">'+f.ley+'</b></p><button class="big sceneContinue" id="ok">Entrar al territorio</button>',f.n),'storyView immersiveStory v19fac');
+ o.onclick=e=>{if(!e.target.closest('#ok'))return;v19S().fac[t]=1;save();closeOv();then()};
+}
+const v19StartRun=startRun;
+startRun=function(role){
+ if(MENTORS[role]&&!S.initiationPending&&V19FAC[S.terr]&&!v19S().fac[S.terr])return v19FacIntro(S.terr,()=>v19StartRun(role));
+ return v19StartRun(role);
+};
+// ---- Al volver a la aldea: una línea de la tribu según lo que pasó (como en Hades) ----
+// Cada caso tiene varias; nunca se repite la última de ese caso. [quién habla (null = otro mentor), texto]
+const V19SAY={
+ boss0:[['chaman','Colmillo Rojo era uno de nosotros. Que no se nos olvide por qué se fue.'],[null,'El fuego subió solo cuando entraste, como si supiera lo que hiciste.']],
+ boss1:[['rastreadora','El viejo mamut no se fue por miedo. Se fue porque esperaste más que él.'],[null,'Dicen que el Pueblo del Mamut te va a recordar. Ellos no olvidan nada.']],
+ boss2:[['forjador','Le quitaste al Culto lo que nos quería quitar. Ahora cuídalo, que el fuego no escoge dueño.'],[null,'Hueles a ceniza y a victoria. La hoguera ya no cabe en el círculo de piedras.']],
+ bossAgain:[[null,'Otra vez el jefe en el suelo. Los niños quieren que lo cuentes despacio.'],[null,'Trajiste el fuego de vuelta más grande. Eso es lo único que importa.'],['chaman','Cada vez que vuelves así, el fuego dura una noche más.']],
+ bossDeath:[[null,'Llegaste hasta el jefe. Eso ya es más lejos que ayer.'],['chaman','No te ganó él: te ganó su ley. Piénsala antes de volver.'],[null,'Te vimos venir cojeando desde lejos. Siéntate, que el fuego no se va para ningún lado.']],
+ elite:[[null,'Volviste con trofeo de una bestia grande. Esta noche la gente duerme tranquila.'],['rastreadora','Tumbaste a uno de los fuertes. La manada va a hablar de ti.'],['forjador','Ese trofeo va en la entrada. Que lo vean los que pasen.']],
+ bones:[['forjador','Tanto hueso... con esto no duermo esta noche.'],[null,'Hueso para herramientas y para acordarnos. Trajiste de los dos.'],['chaman','Con esos huesos se pueden hacer muchas cosas. Algunas buenas.']],
+ first1:[['rastreadora','¿Viste a los mamuts? Dicen que se acuerdan de todo. De nosotros también.']],
+ first2:[['chaman','Allá arriba nadie comparte nada, ¿verdad? Se te nota en la cara.']],
+ first0:[[null,'Volviste. La primera vez es la que más cuesta.']],
+ early:[[null,'Volviste temprano. Mejor eso que no volver.'],['rastreadora','El bosque no se acaba hoy. Come algo y sal otra vez.'],[null,'Tropezar al principio también enseña. ¿Qué te tumbó?']],
+ mid:[[null,'Lo que trajiste alcanza para mañana. Mañana sales otra vez.'],['rastreadora','Cada vez llegas más lejos. Las bestias también lo notan.'],['forjador','Siéntate. Mientras comes, te arreglo eso.']]
+};
+const V19WHO={rastreadora:'Rastreadora',forjador:'Forjador',chaman:'Chamán'};
+function v19ReturnCase(c){
+ const v=v19S();v.tr[c.t]=(v.tr[c.t]||0)+1;
+ if(c.won){const again=v.tr['b'+c.t]>0;v.tr['b'+c.t]=(v.tr['b'+c.t]||0)+1;return again?'bossAgain':'boss'+c.t}
+ if(c.atBoss)return 'bossDeath';
+ if(c.elite)return 'elite';
+ if(c.bones>=8)return 'bones';
+ if(v.tr[c.t]===1)return 'first'+c.t;
+ return c.step<=2?'early':'mid';
+}
+function v19Say(c){
+ const key=v19ReturnCase(c),list=V19SAY[key],v=v19S();
+ let i=R(list.length);if(list.length>1&&i===v.said[key])i=(i+1)%list.length;v.said[key]=i;save();
+ const [who0,text]=list[i],others=Object.keys(V19WHO).filter(k=>k!==c.mentor),who=who0||pick(others);
+ $('v19say')?.remove();
+ const el=document.createElement('div');el.id='v19say';el.setAttribute('role','status');
+ el.innerHTML='<img alt="" src="'+SRC('mentor_'+who)+'"><p><b>'+V19WHO[who]+'</b><span>'+text+'</span></p>';
+ document.body.append(el);requestAnimationFrame(()=>el.classList.add('on'));
+ const bye=()=>{el.classList.remove('on');el.classList.add('out');setTimeout(()=>el.remove(),500)};
+ const tm=setTimeout(bye,reduced()?6000:5600+text.length*25);
+ el.onclick=()=>{clearTimeout(tm);bye()};
+ document.addEventListener('pointerdown',function off(e){if(!el.isConnected)return document.removeEventListener('pointerdown',off,true);if(!el.contains(e.target)){clearTimeout(tm);bye();document.removeEventListener('pointerdown',off,true)}},true);
+}
+// El Fuego Común: brilla más por cada jefe vencido (S.wins) y se aviva cada vez que vuelves.
+function v19Fire(flare){
+ document.documentElement.dataset.v19fire=String(Math.min(3,S.wins||0));
+ if(!flare)return;const h=$('scene')?.querySelector('[data-b="hoguera"]');if(!h)return;
+ h.classList.remove('v19flare','v19flareBig');void h.offsetWidth;h.classList.add(flare==='big'?'v19flareBig':'v19flare');setTimeout(()=>h.classList.remove('v19flare','v19flareBig'),2600);
+}
+function v19Home(c){v19Fire(c.won?'big':'small');setTimeout(()=>v19Say(c),c.won?900:500)}
+// Gancho de pruebas propio (no toca window.__tribu).
+// La aldea marca el brillo del fuego cada vez que se dibuja (solo pone un atributo; no cambia drawVillage).
+const v19DrawVillage=drawVillage;
+drawVillage=function(){const r=v19DrawVillage.apply(this,arguments);try{v19Fire()}catch(e){}return r};
+window.__tribuV19={camp:()=>camp(),cave:i=>cave(i),objective:(ids,type)=>v19Objective(ids,type),facIntro:t=>v19FacIntro(t,()=>closeOv()),say:c=>v19Say(c),fire:f=>v19Fire(f),story:()=>v18Story()};
 function campResult(key,msg){nextStep();const o=ov(immersiveScene('FOGATA · DECISIÓN','Antes del amanecer',key,msg,'','<button id="campDone" class="big sceneContinue">Continuar</button>'),'storyView immersiveStory');o.onclick=e=>{if(e.target.closest('#campDone'))closeOv()}}
 function camp(){
  const heal=Math.min(run.max-run.hp,Math.round(run.max*.3)),pos=SCENE_SPOTS.camp;
  const boss=run.step===lengthOfRun()-2?'<div class="chapterNotice"><b>El jefe está cerca.</b> '+bossHint()+(run.asc?'<br>'+moonHint():'')+'</div>':'';
- const spots=sceneHotspot('c1','heart','Descansar',heal?'+'+heal+' vida':'Vida al máximo',pos[0],!heal)+sceneHotspot('c2','club','Afilar','Mejora una carta',pos[1],!run.deck.some(c=>!c.up&&c.id!=='maldicion'))+sceneHotspot('c3','flame','Quemar','Quita una carta',pos[2]);
- const o=ov(immersiveScene('REFUGIO · ETAPA '+(run.step+1),'Un fuego en la noche','camp','Encuentras refugio entre las rocas. Las brasas durarán hasta el amanecer. Solo hay tiempo para una decisión.',spots,`<div class="chapterVitals">${ico('heart',1.5)} <b>${run.hp}/${run.max}</b> Vida actual</div>${boss}`,'Cazador frente a las brasas'),'storyView immersiveStory');
+ const can=run.deck.some(c=>!c.up&&c.id!=='maldicion');
+ // V19: echar una carta al fuego. Mitad y mitad: sale afilada y afila otra, o se quema. Lo que dice la línea es lo que pasa.
+ const spots=sceneHotspot('c1','heart','Descansar',heal?'+'+heal+' vida · Sin riesgo':'Vida al máximo',pos[0],!heal)+sceneHotspot('c2','club','Afilar','Mejora una carta · Sin riesgo',pos[1],!can)+sceneHotspot('c3','flame','Quemar','Quita una carta de tu mazo',pos[2])+sceneHotspot('c4','quema','Echar al fuego','Mitad y mitad: afilas 2 cartas o la pierdes',pos[3],!can,true);
+ const o=ov(immersiveScene('REFUGIO · ETAPA '+(run.step+1),'Un fuego en la noche','camp','Las brasas durarán hasta el amanecer. Solo hay tiempo para una cosa.',spots,`<div class="chapterVitals">${ico('heart',1.5)} <b>${run.hp}/${run.max}</b> Vida actual</div>${boss}`,'Cazador frente a las brasas'),'storyView immersiveStory');
   o.onclick=e=>{
-    const chosen=selectSceneAction(o,e,'#c1,#c2,#c3');if(!chosen)return;
+    const chosen=selectSceneAction(o,e,'#c1,#c2,#c3,#c4');if(!chosen)return;
     if(chosen==='c1'&&heal){run.hp=Math.min(run.max,run.hp+heal);sfx.heal();closeOv();campResult('camp','El fuego te devuelve '+heal+' de vida. Estás listo para seguir.')}
     if(chosen==='c2'){const up=run.deck.filter(c=>!c.up&&c.id!=='maldicion');if(!up.length){closeOv();return nextStep()}showDeck('Afilar una carta',k=>{if(k<0)return camp();up[k].up=true;sfx.buy();campResult('sharp',CARDS[up[k].id].n+' queda afilada para el resto de esta cacería.')},up)}
     if(chosen==='c3'){showDeck('Quemar una carta',k=>{if(k<0)return camp();const removed=run.deck.splice(k,1)[0];sfx.hit();campResult('burn','Dejas atrás '+CARDS[removed.id].n+'. Tu mazo es más corto y preciso.')})}
+    if(chosen==='c4'){const up=run.deck.filter(c=>!c.up&&c.id!=='maldicion');if(!up.length){closeOv();return nextStep()}
+     showDeck('Echar al fuego · mitad y mitad',k=>{if(k<0)return camp();const c=up[k],n=CARDS[c.id].n;
+      if(Math.random()<.5){c.up=true;const rest=run.deck.filter(x=>!x.up&&x.id!=='maldicion'),o2=rest.length?pick(rest):null;if(o2)o2.up=true;sfx.buy();
+       campResult('sharp','<b class="v19good">Salió bien.</b> '+n+' sale del fuego más dura'+(o2?', y el calor también afiló '+CARDS[o2.id].n:'')+'.')}
+      else{run.deck.splice(run.deck.indexOf(c),1);sfx.hit();campResult('burn','<b class="v19bad">Salió mal.</b> El fuego se come '+n+' entera. Lo que se le da al fuego no siempre vuelve.')}
+     },up)}
   };
 }
 function lootPool(minR=0){const r=rebalanced()?Math.max(Math.min(2,S.lv.taller),run.step>=6?2:run.step>=2?1:0):S.lv.taller;return Object.keys(CARDS).filter(k=>{const cr=CARDS[k].r||0;return allowedCard(k)&&cr<=Math.max(r,minR)&&cr>=minR&&cr<9})}
@@ -1278,31 +1451,66 @@ function treasure(){
   const next=()=>cardChoice(`<div class="rewardEyebrow">HALLAZGO · ETAPA ${run.step+1}</div>${themedTitle('tesoro')}<div class="lootLabel">BOTÍN RECOGIDO</div><div class="loot earned">${earnedLine(l)}</div>`,'win',nextStep);
   if(it)checkpoint('reward');it?itemPop(it,next):next();
 }
+// V19: cada evento dice en una línea qué ganas y qué arriesgas. Una función puede devolver texto o
+// {m:resultado, s:narración, k:arte, ok:true|false} cuando el azar decide (ok pinta "Salió bien / Salió mal").
+// w = mundo (0 Bosque · Clan Colmillo, 1 Tundra · Pueblo del Mamut, 2 Volcán · Culto de la Brasa). Sin w sale en cualquier mundo.
 const EVENTS=[
- {t:'Pinturas en la cueva',d:'Las paredes muestran cazadores y bestias.',a:['Estudiarlas: mejora una carta al azar',r=>{const c=r.deck.filter(c=>!c.up&&c.id!=='maldicion');if(!c.length)return 'No tienes cartas pendientes de afilar.';const chosen=pick(c);chosen.up=true;return CARDS[chosen.id].n+' quedó afilada.'}],b:['Raspar el pigmento: +3 hueso',r=>{r.loot.h+=3;return '+3 hueso.'}]},
- {t:'Hongos brillantes',d:'Huelen raro pero se ven sabrosos.',a:['Comerlos',r=>{if(Math.random()<.5){r.max+=6;r.hp+=6;return '¡+6 vida máxima en esta cacería!'}r.hp=Math.max(1,r.hp-8);return 'Te cayeron mal: -8 vida.'}],b:['Guardarlos: +5 carne',r=>{r.loot.c+=5;return '+5 carne.'}]},
- {t:'Cazador herido',d:'Un cazador de otra tribu pide ayuda.',a:['Ayudarlo: -6 vida, te enseña una carta rara',r=>{r.hp=Math.max(1,r.hp-6);const k=pick(Object.keys(CARDS).filter(k=>allowedCard(k)&&CARDS[k].r===2));r.deck.push(mkCard(k));return `Aprendiste ${CARDS[k].n}.`}],b:['Seguir de largo',()=>'Sigues tu camino.']},
- {t:'Río helado',d:'Al otro lado hay madera y piedra buena.',a:['Cruzar nadando: -5 vida, +6 madera y +6 piedra',r=>{r.hp=Math.max(1,r.hp-5);r.loot.m+=6;r.loot.p+=6;return '¡Lo lograste!'}],b:['Rodear',()=>'Rodeas sin problema.']},
- {t:'Nido abandonado',d:'Algo brilla entre las ramas.',a:['Trepar a buscarlo: -4 vida',r=>{r.hp=Math.max(1,r.hp-4);const k=dropItem(Math.min(2,r.t+1));r.gotItem=k;return k?`Encontraste ${ITEMS[k].n}.`:'Solo había plumas viejas.'}],b:['Tomar los huevos: cura 10',r=>{const got=Math.min(10,r.max-r.hp);r.hp+=got;return got?'Recuperas '+got+' de vida.':'Ya tienes toda tu vida.'}]},
- {t:'Altar maldito',d:'Un tótem negro susurra.',a:['Rezar: +1 carta rara, pero una Maldición entra a tu mazo',r=>{const k=pick(Object.keys(CARDS).filter(k=>allowedCard(k)&&CARDS[k].r===2));r.deck.push(mkCard(k),mkCard('maldicion'));return `Recibes ${CARDS[k].n} y una Maldición.`}],b:['Romperlo: +4 piedra',r=>{r.loot.p+=4;return '+4 piedra.'}]}
+ {t:'Pinturas en la cueva',d:'Las paredes muestran cazadores alrededor de un fuego.',a:['Estudiarlas: mejora una carta al azar',r=>{const c=r.deck.filter(c=>!c.up&&c.id!=='maldicion');if(!c.length)return 'No tienes cartas pendientes de afilar.';const chosen=pick(c);chosen.up=true;return CARDS[chosen.id].n+' quedó afilada.'}],b:['Raspar el pigmento: +3 hueso',r=>{r.loot.h+=3;return '+3 hueso.'}]},
+ {t:'Hongos brillantes',d:'Huelen raro pero se ven sabrosos.',a:['Comerlos',r=>{if(Math.random()<.5){r.max+=6;r.hp+=6;return {ok:true,m:'+6 vida máxima en esta cacería.',s:'Un calor raro te sube por el pecho. Te sientes más grande que esta mañana.'}}r.hp=Math.max(1,r.hp-8);return {ok:false,m:'−8 vida.',s:'El estómago se te vira al revés. Pasas un buen rato doblado entre las raíces.'}}],b:['Guardarlos: +5 carne',r=>{r.loot.c+=5;return '+5 carne.'}]},
+ {t:'Cazador herido',d:'Un hombre sin tribu pide ayuda.',a:['Ayudarlo: -6 vida, te enseña una carta rara',r=>{r.hp=Math.max(1,r.hp-6);const k=pick(Object.keys(CARDS).filter(k=>allowedCard(k)&&CARDS[k].r===2));r.deck.push(mkCard(k));return `−6 vida. Aprendiste ${CARDS[k].n}.`}],b:['Seguir de largo',()=>'Sigues tu camino.']},
+ {t:'Río helado',d:'Al otro lado hay madera y piedra buena.',a:['Cruzar nadando',r=>{if(Math.random()<2/3){r.hp=Math.max(1,r.hp-5);r.loot.m+=6;r.loot.p+=6;return {ok:true,m:'−5 vida · +6 madera y +6 piedra.'}}r.hp=Math.max(1,r.hp-9);r.loot.m+=3;r.loot.p+=3;return {ok:false,m:'−9 vida · +3 madera y +3 piedra.',s:'La corriente te arrastra río abajo. Sales a la orilla con la mitad de lo que buscabas.'}}],b:['Rodear',()=>'Rodeas sin problema.']},
+ {t:'Nido abandonado',d:'Algo brilla entre las ramas.',a:['Trepar a buscarlo: -4 vida',r=>{r.hp=Math.max(1,r.hp-4);const k=dropItem(Math.min(2,r.t+1));r.gotItem=k;return k?{ok:true,m:`−4 vida · Encontraste ${ITEMS[k].n}.`}:{ok:false,m:'−4 vida · Solo había plumas viejas.'}}],b:['Tomar los huevos: cura 10',r=>{const got=Math.min(10,r.max-r.hp);r.hp+=got;return got?'Recuperas '+got+' de vida.':'Ya tienes toda tu vida.'}]},
+ {t:'Altar maldito',d:'Un tótem negro susurra.',a:['Rezar: +1 carta rara, pero una Maldición entra a tu mazo',r=>{const k=pick(Object.keys(CARDS).filter(k=>allowedCard(k)&&CARDS[k].r===2));r.deck.push(mkCard(k),mkCard('maldicion'));return `Recibes ${CARDS[k].n} y una Maldición.`}],b:['Romperlo: +4 piedra',r=>{r.loot.p+=4;return '+4 piedra.'}]},
+ // ---- Bosque · Clan Colmillo ----
+ {w:0,t:'Explorador del Clan',d:'Un hombre con piel de lobo baja la lanza.',
+  a:['Invitarlo al fuego',r=>{if(Math.random()<2/3){v19Next({weak:2});return {ok:true,m:'El próximo rival empieza Débil 2 turnos.',s:'Se sienta lejos de las brasas, como si quemaran. Antes de irse te dice por dónde viene la manada.'}}r.hp=Math.max(1,r.hp-7);return {ok:false,m:'−7 vida.',s:'Silba. Dos lobos salen de los helechos y te muerden antes de que él los llame. Se va sin mirarte.'}}],
+  b:['Quitarle la lanza',r=>{r.loot.h+=4;v19Next({fury:1});return '+4 hueso · El próximo rival empieza con +1 Furia.'}]},
+ {w:0,t:'Guarida de la manada',d:'Huele a lobo y a humo viejo.',
+  a:['Entrar entre los huesos',r=>{if(Math.random()<.5){r.loot.h+=7;return {ok:true,m:'+7 hueso.',s:'Entre los huesos roídos hay un collar con una brasa tallada. Alguien del Clan lo guardó, aunque ya no use fuego.'}}r.hp=Math.max(1,r.hp-9);return {ok:false,m:'−9 vida.',s:'La loba no dormía. Sales arrastrándote, con sus dientes marcados en la pierna.'}}],
+  b:['Mirar las manos pintadas',r=>{const c=r.deck.filter(c=>!c.up&&c.id!=='maldicion');if(!c.length)return 'Ya no tienes cartas por afilar.';const x=pick(c);x.up=true;return CARDS[x.id].n+' quedó afilada.'}]},
+ // ---- Tundra · Pueblo del Mamut ----
+ {w:1,t:'El anciano del Pueblo',d:'Un mamut viejo te cierra el paso. No embiste.',
+  a:['Bajar la cabeza y esperar',r=>{if(Math.random()<2/3){r.max+=8;r.hp+=8;return {ok:true,m:'+8 vida máxima en esta cacería.',s:'Esperas hasta que la nieve te cubre los hombros. El viejo te cuelga un amuleto: «Tú sí sabes esperar. Las otras tribus no supieron».'}}r.hp=Math.max(1,r.hp-6);return {ok:false,m:'−6 vida.',s:'El frío te entra en los huesos antes de que él se mueva. Cuando por fin se aparta, ya no sientes los dedos.'}}],
+  b:['Pasar a la fuerza',r=>{if(Math.random()<.5){r.loot.p+=6;return {ok:true,m:'+6 piedra.',s:'Te le cuelas por el lado ciego. Detrás de él hay piedra buena que nadie ha tocado.'}}r.hp=Math.max(1,r.hp-10);return {ok:false,m:'−10 vida.',s:'No es tan lento como parece. Te tira contra la nieve y te deja ir, como quien espanta una mosca.'}}]},
+ {w:1,t:'Los que se apagaron',d:'Huesos humanos sentados alrededor de un fuego muerto.',
+  a:['Buscar entre sus cosas',r=>{if(Math.random()<2/3){const k=dropItem(Math.min(2,r.t+1));r.gotItem=k;if(k)return {ok:true,m:'Encontraste '+ITEMS[k].n+'.',s:'Entre las pieles congeladas hay algo que todavía sirve. Ellos ya no lo van a usar.'};r.loot.h+=5;return {ok:true,m:'+5 hueso.',s:'No queda nada que sirva, pero sus huesos son buenos para herramientas.'}}r.hp=Math.max(1,r.hp-7);return {ok:false,m:'−7 vida.',s:'El hielo del suelo cede y caes a una grieta. Sales con la piel abierta.'}}],
+  b:['Encender su fuego otra vez',r=>{const got=Math.min(12,r.max-r.hp);r.hp+=got;return {m:got?'Curas '+got+' de vida.':'Ya tienes toda tu vida.',s:'Las llamas alumbran la pared: pintaron su fuego dentro de un círculo cerrado, sin nadie afuera. Lo guardaron tanto que se quedaron solos.'}}]},
+ // ---- Volcán · Culto de la Brasa ----
+ {w:2,t:'El sacerdote de la Brasa',d:'Te ofrece una brasa en un cuenco de hueso.',
+  a:['Aceptar el pacto',r=>{const cut=Math.min(8,r.max-10);r.max-=cut;r.hp=Math.min(r.hp,r.max);const pool=['lanza_ignea','incendio','avivar','antorcha'].filter(k=>CARDS[k]&&allowedCard(k));const k=pick(pool.length?pool:['antorcha']);r.deck.push(mkCard(k,true));return {m:'−'+cut+' vida máxima · '+CARDS[k].n+' afilada entra a tu mazo.',s:'La brasa no te quema la mano: te quema más adentro. Cuando la sueltas, ya es parte de ti.'}}],
+  b:['Volcarle el cuenco',r=>{if(Math.random()<.5){r.loot.h+=6;return {ok:true,m:'+6 hueso.',s:'La brasa se apaga en la ceniza. El sacerdote grita como si le hubieras quitado un hijo. Recoges los huesos de su altar.'}}r.hp=Math.max(1,r.hp-8);return {ok:false,m:'−8 vida.',s:'La brasa salta y se te pega en el brazo. Él ni se mueve: «¿Ves? El fuego escoge».'}}]},
+ {w:2,t:'Los que tomaron el fuego',d:'Pinturas quemadas a medias en una cueva de ceniza.',
+  a:['Raspar la ceniza',r=>{if(Math.random()<.5){const c=r.deck.filter(c=>!c.up&&c.id!=='maldicion');const ups=[];for(let n=0;n<2&&c.length;n++){const x=c.splice(R(c.length),1)[0];x.up=true;ups.push(CARDS[x.id].n)}return {ok:true,m:ups.length?ups.join(' y ')+' quedan afiladas.':'Ya no tienes cartas por afilar.',s:'Debajo está el final de la historia: muchas tribus, muchos fuegos. Luego una sola tribu con todos los fuegos juntos. El Culto nació de esa tribu.'}}r.hp=Math.max(1,r.hp-9);return {ok:false,m:'−9 vida.',s:'Rascas demasiado. El techo suelta piedra y ceniza caliente encima de ti.'}}],
+  b:['Llevarte un tizón',r=>{r.loot.m+=5;v19Next({burn:3});return '+5 madera · El próximo rival empieza con 3 de Quema.'}]}
 ];
 const EVENT_STORIES=[
- ['A la luz de tu antorcha, las figuras de la pared parecen cobrar vida. Un cazador antiguo te muestra cómo abatir a una bestia.','Descifrar las pinturas','Mejora una carta al azar','Recoger el pigmento','Ganas 3 de hueso','Te quedas contemplando las figuras. La técnica de tus antepasados vuelve a tu memoria.','Raspas con cuidado la pared y guardas los fragmentos en tu bolsa.'],
- ['Bajo las raíces crece un anillo de hongos luminosos. Su aroma despierta tu hambre, pero jamás habías visto algo así.','Probar los hongos','Posible +6 vida máxima o −8 vida','Guardarlos','Ganas 5 de carne','Pruebas uno y esperas a sentir su efecto.','Decides no arriesgarte. Los empacas para el camino.'],
- ['Un desconocido sangra junto a la entrada. Al verte levanta la mano y te promete enseñarte un secreto de su tribu.','Ayudar al cazador','Pierdes hasta 6 vida · Aprendes una carta rara','Continuar solo','Sin coste ni recompensa','Compartes tus fuerzas con el desconocido. Cumple su promesa antes de despedirse.','Das media vuelta. Sus ojos te siguen hasta que desapareces entre las sombras.'],
- ['El agua golpea contra el hielo. En la otra orilla descubres madera seca y piedras intactas.','Cruzar a nado','Pierdes hasta 5 vida · +6 madera y +6 piedra','Buscar otra ruta','Sin coste ni recompensa','La corriente intenta arrastrarte. Alcanzas la orilla con el botín.','Caminas aguas arriba hasta hallar un paso seguro.'],
- ['Un nido se balancea en lo alto. Algo brilla entre sus ramas, mientras unos huevos descansan al alcance de tu mano.','Escalar el árbol','Pierdes hasta 4 vida · Posible objeto','Recoger los huevos','Recupera hasta 10 vida','Te aferras a las ramas hasta alcanzar el nido.','Recoges los huevos y recuperas fuerzas.'],
- ['Un ídolo oscuro se alza entre las piedras. Oyes una voz que ofrece poder, pero exige un precio.','Aceptar el pacto','Carta rara + Maldición en tu mazo','Romper el altar','Ganas 4 de piedra','La voz calla. Notas un poder extraño y una presencia que te acompaña.','Golpeas el ídolo; el eco se extingue y recoges las piedras.']
+ ['A la luz de tu antorcha, la pared se llena de cazadores alrededor de un fuego. En la última pintura el fuego ya no está, y la gente tampoco.','Descifrar las pinturas','Mejora una carta al azar · Sin riesgo','Recoger el pigmento','+3 hueso · Sin riesgo','Repites con la mano los movimientos de esos cazadores. Tu cuerpo los aprende antes que tu cabeza.','Raspas con cuidado la pared y guardas los fragmentos en tu bolsa.'],
+ ['Bajo las raíces crece un anillo de hongos que alumbran solos. Te despiertan el hambre, pero nunca habías visto algo así.','Probar los hongos','Mitad y mitad: +6 vida máxima o −8 vida','Guardarlos','+5 carne · Sin riesgo','Pruebas uno y esperas a sentir su efecto.','Decides no arriesgarte. Los empacas para el camino.'],
+ ['Un hombre con pieles de lobo sangra junto a la entrada. Ya no es de ninguna tribu. Te ofrece un secreto a cambio de ayuda.','Ayudar al cazador','−6 vida · Aprendes una carta rara','Seguir de largo','Sin coste ni premio','Le cierras la herida con tus propias manos. Antes de irse te enseña lo que sabe.','Das media vuelta. Sus ojos te siguen hasta que desapareces entre las sombras.'],
+ ['El agua golpea contra el hielo. En la otra orilla hay madera seca y piedras que nadie ha tocado.','Cruzar a nado','2 de 3: −5 vida y +6 madera y piedra · 1 de 3: −9 vida y la mitad','Buscar otra ruta','Sin coste ni premio','La corriente intenta arrastrarte. Llegas a la orilla con el botín.','Caminas aguas arriba hasta hallar un paso seguro.'],
+ ['Un nido se mece en lo alto. Algo brilla entre las ramas, y unos huevos quedan al alcance de la mano.','Escalar el árbol','−4 vida · Un objeto nuevo, si queda alguno','Recoger los huevos','Curas hasta 10 vida · Sin riesgo','Te agarras de las ramas hasta alcanzar el nido.','Recoges los huevos y recuperas fuerzas.'],
+ ['Lo levantó una tribu que ya no existe. El ídolo todavía habla: ofrece poder, pero cobra.','Aceptar el pacto','Carta rara, pero entra una Maldición','Romper el altar','+4 piedra · Sin riesgo','La voz se calla. Sientes un poder nuevo, y algo que ahora camina contigo.','Golpeas el ídolo. El eco se apaga y recoges las piedras.'],
+ ['El explorador te apunta y no tira. Lleva piel de lobo, pero habla como gente: «Colmillo Rojo dice que el fuego nos ablandó. Yo todavía me acuerdo del calor».','Invitarlo al fuego','2 de 3: el próximo rival llega Débil · 1 de 3: era trampa, −7 vida','Quitarle la lanza','+4 hueso · El próximo rival llega con +1 Furia','','Se la arrancas y sale corriendo. Al rato oyes aullidos: ya saben que estás aquí.'],
+ ['Huesos roídos, lobeznos dormidos y, en la pared, manos humanas pintadas con ceniza. Antes de ser Clan, esta gente tuvo fuego.','Entrar entre los huesos','Mitad y mitad: +7 hueso o la madre despierta, −9 vida','Mirar las manos pintadas','Mejora una carta al azar · Sin riesgo','','Pones tu mano sobre una de las pintadas. Es del mismo tamaño que la tuya.'],
+ ['Lleva amuletos de piedra en los colmillos y no te mira con odio, solo con cansancio: «Esta nieve guarda a nuestros muertos. Si vas a cruzar, aprende a esperar».','Bajar la cabeza y esperar','2 de 3: +8 vida máxima · 1 de 3: el frío te muerde, −6 vida','Pasar a la fuerza','Mitad y mitad: +6 piedra o −10 vida','',''],
+ ['Una cueva de hielo. Adentro, huesos humanos sentados en círculo alrededor de un fuego que se apagó hace mucho. Nadie los mató.','Buscar entre sus cosas','2 de 3: un objeto o hueso · 1 de 3: el hielo cede, −7 vida','Encender su fuego otra vez','Curas hasta 12 vida · Sin riesgo','',''],
+ ['Tiene la piel marcada de quemaduras viejas. Te extiende el cuenco: «Un fuego que se reparte se gasta. Dame un poco de ti y este no se apaga nunca».','Aceptar el pacto','−8 vida máxima · Una carta de fuego afilada','Volcarle el cuenco','Mitad y mitad: +6 hueso o −8 vida','',''],
+ ['Las paredes están negras de humo. Debajo de la ceniza se adivinan pinturas: muchas tribus, muchos fuegos. El resto está tapado.','Raspar la ceniza','Mitad y mitad: afilas 2 cartas o −9 vida','Llevarte un tizón','+5 madera · El próximo rival llega con 3 de Quema','','Envuelves un tizón en cuero. Calienta como algo vivo.']
 ];
+// Arte de cada evento: [hotspot A, hotspot B] iconos.
+const EVENT_ICONS=[['eye','bone'],['heart','meat'],['heart','mazo'],['log','escudo'],['chest','heart'],['mazo','stone'],['flame','spear'],['bone','paint'],['reloj','stone'],['chest','flame'],['flame','skull'],['paint','log']];
 function cave(i){
   const ev=EVENTS[i], story=EVENT_STORIES[i];
-  const icons=[['eye','bone'],['heart','meat'],['heart','mazo'],['log','escudo'],['chest','heart'],['mazo','stone']][i];
-  const pos=SCENE_SPOTS['e'+i];
-  const actions=sceneHotspot('e1',icons[0],story[1],story[2],pos[0],false,i!==0)+sceneHotspot('e2',icons[1],story[3],story[4],pos[1]);
-  const o=ov(immersiveScene('ENCUENTRO · ETAPA '+(run.step+1),ev.t,'e'+i,story[0],actions,'',ev.t),'storyView immersiveStory');
-  o.onclick=e=>{const chosen=selectSceneAction(o,e,'#e1,#e2');const f=chosen==='e1'?ev.a[1]:chosen==='e2'?ev.b[1]:null;if(!f)return;run.gotItem=null;const msg=f(run);sfx.card();
+  const icons=EVENT_ICONS[i]||['chest','chest'];
+  const pos=SCENE_SPOTS['e'+i]||[[34,48],[70,62]];
+  const fac=ev.w!=null?V19FAC[ev.w]:null;
+  const actions=sceneHotspot('e1',icons[0],story[1],story[2],pos[0],false,i!==0)+sceneHotspot('e2',icons[1],story[3],story[4],pos[1],false,/[−-]\d|Mitad|de 3|Furia|Maldición/.test(story[4]));
+  const o=ov(immersiveScene((fac?fac.n.toUpperCase()+' · ':'ENCUENTRO · ')+'ETAPA '+(run.step+1),ev.t,'e'+i,story[0],actions,'',ev.t),'storyView immersiveStory');
+  o.onclick=e=>{const chosen=selectSceneAction(o,e,'#e1,#e2');const f=chosen==='e1'?ev.a[1]:chosen==='e2'?ev.b[1]:null;if(!f)return;run.gotItem=null;const res=f(run),r=typeof res==='string'?{m:res}:res;sfx.card();
     checkpoint('reward');
-    const o2=ov(immersiveScene('CONSECUENCIA',ev.t,'e'+i+(chosen==='e1'?'a':'b'),story[chosen==='e1'?5:6],'','<div class="chapterOutcome"><span>RESULTADO</span><b>'+msg+'</b></div><button class="big sceneContinue" id="ok">Seguir</button>'),'storyView immersiveStory');
+    const side=chosen==='e1'?'a':'b',narr=r.s||story[chosen==='e1'?5:6]||'';
+    const head=r.ok===true?'SALIÓ BIEN':r.ok===false?'SALIÓ MAL':'RESULTADO';
+    const o2=ov(immersiveScene('CONSECUENCIA',ev.t,r.k||'e'+i+side,narr.trim(),'','<div class="chapterOutcome'+(r.ok===false?' v19bad':r.ok===true?' v19good':'')+'"><span>'+head+'</span><b>'+r.m+'</b></div><button class="big sceneContinue" id="ok">Seguir</button>'),'storyView immersiveStory');
     o2.onclick=e2=>{if(!e2.target.closest('#ok'))return;closeOv();const nx=()=>cardChoice('<h2>Sigues avanzando</h2>','',nextStep);run.gotItem?itemPop(run.gotItem,nx):nx()}};
 }
 function endRun(won,fall){
@@ -1319,8 +1527,12 @@ function endRun(won,fall){
   const opened=newCardsUnlocked().filter(k=>!cardsBefore.includes(k));
   const cardsNotice=opened.length?'<div class="chapterNotice"><b>Cartas desbloqueadas</b> · '+opened.map(k=>CARDS[k].n).join(', ')+'</div>':'';
   const recap=`<div class="runStats"><span><b>${victories}</b> Victorias</span><span><b>${won?run.map.length:run.step}</b> Etapas</span><span><b>${run.deck.length}</b> Cartas</span></div>${unlock}${hint}${cardsNotice}<div class="lootLabel">BOTÍN QUE LLEVAS A LA ALDEA</div><div class="loot earned">${earnedLine(l)}</div>${fall?'<div class="chapterNotice">'+fall.n+' · Turno '+fall.turn+' · Vida rival restante '+fall.hp+'</div>':''}${trailGoal(false)}<button class="primaryAction" id="home">Volver a la aldea <span>›</span></button>`;
-  const o=ov(storyScene(won?'CACERÍA COMPLETADA':'FIN DE LA CACERÍA',won?'¡La tribu celebra!':'Caíste en la cacería',won?'win':'lose',won?'Derrotaste al jefe de '+TERR[run.t].n+'. Tu tribu te espera con los brazos abiertos.':'No lograste regresar ileso. Conservas tus objetos y la mitad del botín.',recap),(won?'win':'lose')+' chapterView runSummary');
-  o.onclick=e=>{if(e.target.closest('#home')){closeOv();run=null;show('village');drawVillage();if(S.initiationPending)initiation(drawVillage)}};
+  // V19: el regreso cuenta lo que pasó y la tribu lo comenta al llegar (v19Home).
+  const back={won,t:run.t,mentor:run.mentor,step:run.step,atBoss:!won&&!!fall&&run.step>=lengthOfRun()-1,elite:huntedElite(),bones:l.h};
+  const wonCopy=['Colmillo Rojo cae y la manada se dispersa. El Fuego Común va a arder más alto esta noche.','El viejo mamut se retira hacia la nieve. Te dejó pasar, y eso en su pueblo es respeto. El Fuego Común crece.','El Culto pierde su brasa. Vuelves con el fuego que querían para ellos solos, y lo vas a repartir.'][run.t]||'Derrotaste al jefe. Tu tribu te espera.';
+  const loseCopy=back.atBoss?'Llegaste hasta el jefe y su ley te ganó. Conservas tus objetos y la mitad del botín.':'No lograste volver ileso. Conservas tus objetos y la mitad del botín.';
+  const o=ov(storyScene(won?'CACERÍA COMPLETADA':'FIN DE LA CACERÍA',won?'¡La tribu celebra!':'Caíste en la cacería',won?'win':'lose',won?wonCopy:loseCopy,recap),(won?'win':'lose')+' chapterView runSummary');
+  o.onclick=e=>{if(e.target.closest('#home')){closeOv();run=null;show('village');drawVillage();if(S.initiationPending)initiation(()=>{drawVillage();v19Home(back)});else v19Home(back)}};
 }
 
 /* ---------- fight ---------- */
@@ -2513,16 +2725,17 @@ const playHint=()=>coarse()?TUTO_PLAY.touch:TUTO_PLAY.mouse;
 const words=(txt,step,start=0)=>txt.split(' ').map((w,i)=>'<span class="v18w" style="--d:'+(start+i*step)+'ms">'+w+'</span>').join(' ');
 
 /* ---- Historia: 4 viñetas con el arte del juego ---- */
+// V19: la última tribu que comparte el Fuego Común. El arte sale de V19ART (hist1..hist4) para cambiarlo cuando llegue el nuevo.
 const STORY=[
- {art:'story_e0',t:'Tribu de Fuego',s:'Eres su cazador. Lo que traes de la cacería es lo que come tu gente.',pace:95,kb:'a'},
- {art:'story_lose',t:'El fuego se apaga',s:'Llega el frío, falta la carne y las bestias rondan la aldea.',pace:105,kb:'b'},
- {bosses:1,t:'Tres bestias mandan',s:'Colmillo Rojo en el Bosque, el Mamut lanudo en la Tundra y el Mamut de lava en el Volcán.',pace:80,kb:'c'},
- {art:'story_win',t:'Tu meta',s:'Sal de cacería, vuelve con carne, madera, piedra y huesos, mejora la aldea y vence a los tres jefes.',pace:75,kb:'d'}
+ {art:V19ART.hist1.now,t:'Las bestias aprendieron',s:'Los lobos cazan con plan. Los mamuts entierran a sus viejos. Cada especie quiere la tierra para ella sola.',pace:95,kb:'a'},
+ {art:V19ART.hist2.now,t:'Hubo otras tribus',s:'Tenían fuego, como la tuya. De unas quedan pinturas en las cuevas. De otras, ni el nombre.',pace:105,kb:'b'},
+ {bosses:1,t:'Tres pueblos quieren tu fuego',s:'El Clan Colmillo lo cambió por la manada. El Pueblo del Mamut quiere que te vayas. El Culto de la Brasa lo quiere para quemar.',pace:80,kb:'c'},
+ {art:V19ART.hist4.now,t:'El Fuego Común',s:'Tu tribu es la última que lo comparte. Sal a cazar, vuelve y hazlo crecer. Las otras tribus también tuvieron que elegir.',pace:85,kb:'d'}
 ];
 function v18Story(done=()=>{}){
  if($('v18story'))return;
  const box=document.createElement('div');box.id='v18story';box.setAttribute('role','dialog');box.setAttribute('aria-label','Historia');
- const bossArt=()=>'<div class="v18bosses">'+[['jefe','Bosque','b'],['mamut','Tundra','t'],['mamutL','Volcán','v']].map(([id,n,k],i)=>'<figure class="v18boss '+k+'" style="--i:'+i+'"><img src="'+SRC(id)+'" alt=""><figcaption>'+n+'</figcaption></figure>').join('')+'</div>';
+ const bossArt=()=>'<div class="v18bosses">'+[['jefe','Clan Colmillo','b'],['mamut','Pueblo del Mamut','t'],['guerreroF','Culto de la Brasa','v']].map(([id,n,k],i)=>'<figure class="v18boss '+k+'" style="--i:'+i+'"><img src="'+SRC(id)+'" alt=""><figcaption>'+n+'</figcaption></figure>').join('')+'</div>';
  box.innerHTML='<div class="v18storyBg"></div>'+STORY.map((p,i)=>'<section class="v18panel kb'+p.kb+'" data-i="'+i+'"><div class="v18art">'+(p.bosses?bossArt():'<img src="'+SRC(p.art)+'" alt="">')+'</div><div class="v18copy"><h2>'+words(p.t,60)+'</h2><p>'+words(p.s,p.pace,p.t.split(' ').length*60+260)+'</p></div></section>').join('')+
   '<div class="v18storyDots">'+STORY.map(()=>'<i></i>').join('')+'</div><button type="button" class="v18storySkip">Saltar</button><button type="button" class="big v18storyGo">¡A cazar!</button><span class="v18storyTap" aria-hidden="true">Toca para seguir</span>';
  document.body.append(box);
