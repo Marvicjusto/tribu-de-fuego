@@ -29,7 +29,7 @@
   - Racha: sube 1 solo si juegas una carta de otro tipo que la anterior (ataque, defensa, habilidad/poder). Debajo dice "Otro tipo: +1"; las cartas que la suben brillan en rosa; al subir sale "¡Racha +N!".
   - Rivales normales del Bosque: +35% de vida y mínimo 26.
   - Cartas: siempre enseñan su número real ("Daño 8"); el efecto del Bloqueo rival solo sale en la vista previa. Mismo texto en premio y en mano. Tambor ya no pone 0 en toda la mano: aviso "Próxima carta: gratis". Un solo término: Bloqueo (Rompe escudos → Martillo de esquirlas, Escudo de mamut → Muralla de mamut, Escudo de púas → Coraza de púas; rivales: Guardia de cuero, Guardia del jefe).
-  - Mentores con regla: Rastreadora (la primera carta guardada que juegas cada turno cuesta 1 menos), Forjador (tu Bloqueo baja a la mitad en vez de perderse; mazo Hacha + Embestida), Chamán (la Quema del rival no baja).
+  - Mentores con regla: Rastreadora (la primera carta guardada que juegas cada turno cuesta 1 menos), Forjador (tu Bloqueo no se pierde al empezar el turno; antes bajaba a la mitad en vez de perderse; mazo Hacha + Embestida), Chamán (la Quema del rival no baja).
   - Jefes con ley: Colmillo Rojo (3+ cartas en un turno: +2 Furia), Mamut lanudo (golpes de menos de 6 hacen 0), Mamut de lava (tu Quema te quema la mitad). Se lee en el mapa, la fogata, el banner de la pelea y el chip de reglas. Quitadas Coraza tribal, Estampida y Ritual. El jefe deja trofeo completo (los 3 materiales ×4 y 6 huesos).
   - Caza rápida ×1.25: ganar en 2 turnos (normal), 3 (élite) o 3 (jefe). El reloj ahora cuenta turnos (⌛ 1/2).
   - ¡Remate!: matar con 4 o más de sobra da +1 hueso.

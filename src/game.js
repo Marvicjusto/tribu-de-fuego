@@ -426,7 +426,7 @@ const tribal=()=>Number(run?.balance)>=6;
 // V18: cada mentor cambia una regla de la pelea (antes daban +1 a la primera carta).
 const MENTORS={
  rastreadora:{n:'Rastreadora',ic:'eye',d:'La primera carta guardada que juegas cada turno cuesta 1 menos.',deck:'Pedrada + Esquivar'},
- forjador:{n:'Forjador',ic:'escudo',d:'Tu Bloqueo no se pierde al empezar el turno: baja a la mitad.',deck:'Hacha + Embestida'},
+ forjador:{n:'Forjador',ic:'escudo',d:'Tu Bloqueo no se pierde al empezar el turno.',deck:'Hacha + Embestida'},
  chaman:{n:'Chamán',ic:'flame',d:'La Quema del rival no baja al final del turno.',deck:'Antorcha + Incendio'}
 };
 // V18: cada jefe tiene una ley que te limita a ti y deja dos salidas.
@@ -1179,11 +1179,12 @@ function endRun(won,fall){
 let F=null,busy=false,L={};
 const foe=()=>F&&F.foes[F.cur];
 function dmgOut(base,id,follow=false){if(!F)return base;return Math.max(0,Math.floor((base+F.fury+(modern()?Math.min(3,F.racha):F.racha)+(id==='garrote'?F.sharp:0)+iv('hueso')+(iv('hacha')?1+iv('hacha'):0)+(iv('lanza')&&!follow&&!F.hitT?2+2*iv('lanza'):0))*(F.weak?0.75:1)))}
-const foeDmg=(f,v)=>Math.floor((Math.round(v*(f.d.boss?1:TERR[run.t].dm*(1+.05*run.step)*(modern()?1.02:1))*AM())+f.fury)*(f.weak?.75:1)*(f.charge?2:1));
+const foeDmg=(f,v)=>Math.floor((Math.round(v*(f.d.boss?1:TERR[run.t].dm*(1+.05*run.step)*(modern()?1.02:1)*(tribal()&&run.t===2?.9:1))*AM())+f.fury)*(f.weak?.75:1)*(f.charge?2:1));
 const forecastDmg=(f,c)=>foeDmg(!F.enemyTurn&&F.env==='tambores'?{...f,fury:f.fury+1}:f,c.a)*(c.x||1);
 function foeMaxHP(d,boss=false){
  if(!quickBalance())return Math.round(d.hp*(boss?1:TERR[run.t].hm*DM()*(modern()?(d.el?1.08:1.26):1))*AM());
- const biome=[1.02,1.22,1.38][run.t];
+ // V18: el Volcán baja de 1.38 a 1.26 de vida y su daño normal un 10%.
+ const biome=[1.02,1.22,tribal()?1.26:1.38][run.t];
  const normalFactor=d.hp>=22||d.k==='t'?1.12:1.02;
  // V18: los rivales normales del Bosque tienen +35% de vida.
  const toughness=boss?.94:biome*(1+.04*run.step)*(d.el?1.13:normalFactor)*(tribal()&&run.t===0&&!d.el?1.35:1);
@@ -1458,7 +1459,7 @@ function envTick(who){
 }
 async function startTurn(){
   if(!F)return;
-  F.enemyTurn=false;F.turn++;if(tribal()){F.volDiscard=false;F.keptUsed=0;F.hand.forEach(c=>c.kept=mentorIs('rastreadora')?1:0)}F.blinded=rebalanced()&&!!F.mudPending;F.mudPending=0;if(F.turn>1&&!F.keep)F.block=mentorIs('forjador')?Math.floor(F.block/2):0;F.keep=0;F.thornsT=0;F.played=0;F.free=0;
+  F.enemyTurn=false;F.turn++;if(tribal()){F.volDiscard=false;F.keptUsed=0;F.hand.forEach(c=>c.kept=mentorIs('rastreadora')?1:0)}F.blinded=rebalanced()&&!!F.mudPending;F.mudPending=0;if(F.turn>1&&!F.keep)F.block=mentorIs('forjador')?F.block:0;F.keep=0;F.thornsT=0;F.played=0;F.free=0;
   if(iv('costillas'))F.block+=1+2*iv('costillas');
   const p=$('pl');
   if(F.psn){const d=Math.min(run.hp-1,Math.max(0,F.psn-iv('ambar')));run.hp=Math.max(1,run.hp-d);pop(p,'-'+d,'#7dff4a');sparks(p,'#7dff4a',10);sfx.poison();F.psn=Math.max(0,F.psn-1)}
