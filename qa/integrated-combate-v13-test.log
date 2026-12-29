@@ -1,0 +1,21 @@
+aligned HP / statuses / controls / hand OK
+capture 01-Bosque-real
+aligned HP / statuses / controls / hand OK
+capture 02-Mockup-real
+capture 03-Inspeccion
+tap inspect / single drag exact energy OK
+capture 04-Golpe
+turno real 1 -> 2
+aligned HP / statuses / controls / hand OK
+capture 05-Estados-y-controles
+Mano accesible con habilidad y carne activas
+aligned HP / statuses / controls / hand OK
+capture 06-Tundra
+aligned HP / statuses / controls / hand OK
+capture 07-Tundra-cola
+aligned HP / statuses / controls / hand OK
+capture 06-Volcan
+aligned HP / statuses / controls / hand OK
+capture 07-Volcan-cola
+page errors= [] bad assets= []
+PASS combate V13: 3 biomas, estado, tap, drag, turno, cola, geometría.

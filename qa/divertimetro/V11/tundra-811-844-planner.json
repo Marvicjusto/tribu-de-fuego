@@ -1,0 +1,770 @@
+{
+  "profile": "tundra",
+  "seed": 811,
+  "viewport": [
+    844,
+    390
+  ],
+  "version": "visual-v11",
+  "policy": "planner",
+  "fights": [
+    {
+      "stage": 1,
+      "type": "fight",
+      "foes": [
+        "loboB"
+      ],
+      "cards": [
+        {
+          "card": "hierbas",
+          "turn": 1,
+          "why": "curar",
+          "cost": 1,
+          "score": 1,
+          "loss": 0,
+          "choices": 2,
+          "uniquePlans": 2,
+          "affordable": 5,
+          "hand": 5
+        },
+        {
+          "card": "contra",
+          "turn": 1,
+          "why": "sin beneficio inmediato",
+          "cost": 1,
+          "score": 1,
+          "loss": 0,
+          "choices": 2,
+          "uniquePlans": 2,
+          "affordable": 4,
+          "hand": 4
+        },
+        {
+          "card": "grito",
+          "turn": 1,
+          "why": "furia antes de atacar",
+          "cost": 0,
+          "score": 6.6,
+          "loss": 0,
+          "choices": 2,
+          "uniquePlans": 2,
+          "affordable": 3,
+          "hand": 3
+        },
+        {
+          "card": "antorcha",
+          "turn": 1,
+          "why": "daño + quema",
+          "cost": 1,
+          "score": 11.06,
+          "loss": 10,
+          "choices": 1,
+          "uniquePlans": 1,
+          "affordable": 2,
+          "hand": 2
+        },
+        {
+          "card": "cuero",
+          "turn": 1,
+          "why": "sin beneficio inmediato",
+          "cost": 1,
+          "score": 1,
+          "loss": 0,
+          "choices": 0,
+          "uniquePlans": 0,
+          "affordable": 1,
+          "hand": 1
+        },
+        {
+          "card": "contra",
+          "turn": 2,
+          "why": "proteger",
+          "cost": 1,
+          "score": 5.02,
+          "loss": 0,
+          "choices": 5,
+          "uniquePlans": 2,
+          "affordable": 5,
+          "hand": 5
+        },
+        {
+          "card": "antorcha",
+          "turn": 2,
+          "why": "letal",
+          "cost": 1,
+          "score": 100,
+          "loss": null,
+          "choices": 4,
+          "uniquePlans": 1,
+          "affordable": 4,
+          "hand": 4
+        }
+      ],
+      "turns": [
+        1,
+        2
+      ],
+      "duration": 5.12,
+      "enemyWait": [
+        1.132
+      ],
+      "actionWait": [
+        0.169,
+        0.158,
+        0.167,
+        0.246,
+        0.141,
+        0.155,
+        0.573
+      ],
+      "hands": [
+        5,
+        5
+      ],
+      "choiceCounts": [
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        5,
+        4
+      ],
+      "uniquePlans": [
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        2,
+        1
+      ],
+      "turnPlans": [
+        {
+          "turn": 1,
+          "forced": null,
+          "categories": 1,
+          "paretoVectors": 1,
+          "plans": [
+            {
+              "seq": [
+                0,
+                2,
+                4,
+                1
+              ],
+              "outcome": [
+                10,
+                0,
+                0,
+                9.6,
+                0
+              ],
+              "score": 16.43,
+              "lethal": false,
+              "category": "ataque"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "forced": "remate",
+          "categories": 1,
+          "paretoVectors": 2,
+          "plans": [
+            {
+              "seq": [
+                2,
+                4
+              ],
+              "outcome": [
+                6,
+                9,
+                0,
+                7.6,
+                0
+              ],
+              "score": 117.08,
+              "lethal": true,
+              "category": "remate"
+            },
+            {
+              "seq": [
+                2,
+                1
+              ],
+              "outcome": [
+                6,
+                9,
+                0,
+                4.0,
+                1
+              ],
+              "score": 115.69,
+              "lethal": true,
+              "category": "remate"
+            }
+          ]
+        }
+      ],
+      "zeroDecision": 1,
+      "outcome": "won",
+      "hpStart": 62,
+      "hpEnd": 62
+    },
+    {
+      "stage": 3,
+      "type": "fight",
+      "foes": [
+        "mono"
+      ],
+      "cards": [
+        {
+          "card": "lanza",
+          "turn": 1,
+          "why": "daño",
+          "cost": 2,
+          "score": 12.12,
+          "loss": 16,
+          "choices": 1,
+          "uniquePlans": 1,
+          "affordable": 5,
+          "hand": 5
+        },
+        {
+          "card": "piedra",
+          "turn": 1,
+          "why": "letal",
+          "cost": 1,
+          "score": 100,
+          "loss": null,
+          "choices": 1,
+          "uniquePlans": 1,
+          "affordable": 4,
+          "hand": 4
+        }
+      ],
+      "turns": [
+        1
+      ],
+      "duration": 1.89,
+      "enemyWait": [],
+      "actionWait": [
+        0.21,
+        0.531
+      ],
+      "hands": [
+        5
+      ],
+      "choiceCounts": [
+        1,
+        1
+      ],
+      "uniquePlans": [
+        1,
+        1
+      ],
+      "turnPlans": [
+        {
+          "turn": 1,
+          "forced": null,
+          "categories": 1,
+          "paretoVectors": 1,
+          "plans": [
+            {
+              "seq": [
+                0,
+                1,
+                2,
+                4
+              ],
+              "outcome": [
+                22,
+                4,
+                0,
+                3.8,
+                1
+              ],
+              "score": 122.46,
+              "lethal": true,
+              "category": "remate"
+            }
+          ]
+        }
+      ],
+      "zeroDecision": 0,
+      "outcome": "won",
+      "hpStart": 62,
+      "hpEnd": 62
+    },
+    {
+      "stage": 9,
+      "type": "boss",
+      "foes": [
+        "mamut"
+      ],
+      "cards": [
+        {
+          "card": "brasa",
+          "turn": 1,
+          "why": "quema",
+          "cost": 0,
+          "score": 4.24,
+          "loss": 0,
+          "choices": 4,
+          "uniquePlans": 3,
+          "affordable": 5,
+          "hand": 5
+        },
+        {
+          "card": "pintura",
+          "turn": 1,
+          "why": "robar",
+          "cost": 1,
+          "score": 1,
+          "loss": 0,
+          "choices": 3,
+          "uniquePlans": 2,
+          "affordable": 4,
+          "hand": 4
+        },
+        {
+          "card": "colmillo",
+          "turn": 1,
+          "why": "daño",
+          "cost": 0,
+          "score": 8.56,
+          "loss": 8,
+          "choices": 4,
+          "uniquePlans": 2,
+          "affordable": 4,
+          "hand": 4
+        },
+        {
+          "card": "lanza",
+          "turn": 1,
+          "why": "daño",
+          "cost": 2,
+          "score": 14.58,
+          "loss": 19,
+          "choices": 2,
+          "uniquePlans": 1,
+          "affordable": 3,
+          "hand": 3
+        },
+        {
+          "card": "doble",
+          "turn": 1,
+          "why": "daño",
+          "cost": 1,
+          "score": 14.26,
+          "loss": 18,
+          "choices": 1,
+          "uniquePlans": 1,
+          "affordable": 2,
+          "hand": 2
+        },
+        {
+          "card": "cuero",
+          "turn": 2,
+          "why": "proteger",
+          "cost": 1,
+          "score": 5.02,
+          "loss": 0,
+          "choices": 4,
+          "uniquePlans": 3,
+          "affordable": 5,
+          "hand": 5
+        },
+        {
+          "card": "grito",
+          "turn": 2,
+          "why": "furia antes de atacar",
+          "cost": 0,
+          "score": 8.8,
+          "loss": 0,
+          "choices": 3,
+          "uniquePlans": 2,
+          "affordable": 4,
+          "hand": 4
+        },
+        {
+          "card": "antorcha",
+          "turn": 2,
+          "why": "daño + quema",
+          "cost": 1,
+          "score": 11.88,
+          "loss": 11,
+          "choices": 2,
+          "uniquePlans": 1,
+          "affordable": 3,
+          "hand": 3
+        },
+        {
+          "card": "antorcha",
+          "turn": 2,
+          "why": "daño + quema",
+          "cost": 1,
+          "score": 11.88,
+          "loss": 11,
+          "choices": 1,
+          "uniquePlans": 1,
+          "affordable": 2,
+          "hand": 2
+        },
+        {
+          "card": "contra",
+          "turn": 3,
+          "why": "proteger",
+          "cost": 1,
+          "score": 5.02,
+          "loss": 0,
+          "choices": 5,
+          "uniquePlans": 3,
+          "affordable": 5,
+          "hand": 5
+        },
+        {
+          "card": "lanza",
+          "turn": 3,
+          "why": "letal",
+          "cost": 2,
+          "score": 100,
+          "loss": null,
+          "choices": 1,
+          "uniquePlans": 1,
+          "affordable": 4,
+          "hand": 4
+        }
+      ],
+      "turns": [
+        1,
+        2,
+        3
+      ],
+      "duration": 9.27,
+      "enemyWait": [
+        1.142,
+        1.678
+      ],
+      "actionWait": [
+        0.186,
+        0.175,
+        0.214,
+        0.224,
+        0.389,
+        0.16,
+        0.175,
+        0.711,
+        0.224,
+        0.163,
+        0.547
+      ],
+      "hands": [
+        5,
+        5,
+        5
+      ],
+      "choiceCounts": [
+        4,
+        3,
+        4,
+        2,
+        1,
+        0,
+        4,
+        3,
+        2,
+        1,
+        0,
+        5,
+        1
+      ],
+      "uniquePlans": [
+        3,
+        2,
+        2,
+        1,
+        1,
+        0,
+        3,
+        2,
+        1,
+        1,
+        0,
+        3,
+        1
+      ],
+      "turnPlans": [
+        {
+          "turn": 1,
+          "forced": null,
+          "categories": 1,
+          "paretoVectors": 1,
+          "plans": [
+            {
+              "seq": [
+                1,
+                4,
+                0,
+                2,
+                3
+              ],
+              "outcome": [
+                37,
+                0,
+                0,
+                1.8,
+                2
+              ],
+              "score": 38.5,
+              "lethal": false,
+              "category": "ataque"
+            }
+          ]
+        },
+        {
+          "turn": 2,
+          "forced": null,
+          "categories": 1,
+          "paretoVectors": 1,
+          "plans": [
+            {
+              "seq": [
+                1,
+                4,
+                0,
+                2
+              ],
+              "outcome": [
+                22,
+                9,
+                0,
+                13.0,
+                0
+              ],
+              "score": 40.33,
+              "lethal": false,
+              "category": "ataque/protección"
+            }
+          ]
+        },
+        {
+          "turn": 3,
+          "forced": "remate",
+          "categories": 2,
+          "paretoVectors": 2,
+          "plans": [
+            {
+              "seq": [
+                1,
+                3,
+                4
+              ],
+              "outcome": [
+                13,
+                36,
+                0,
+                4.0,
+                2
+              ],
+              "score": 148.72,
+              "lethal": true,
+              "category": "remate"
+            },
+            {
+              "seq": [
+                0,
+                1,
+                3
+              ],
+              "outcome": [
+                0,
+                21,
+                0,
+                8.0,
+                2
+              ],
+              "score": 28.25,
+              "lethal": false,
+              "category": "protección"
+            }
+          ]
+        }
+      ],
+      "zeroDecision": 2,
+      "outcome": "won",
+      "hpStart": 62,
+      "hpEnd": 40
+    }
+  ],
+  "routes": [
+    {
+      "step": 1,
+      "hp": 62,
+      "options": [
+        "fight",
+        "fight"
+      ],
+      "chosen": "fight",
+      "foes": [
+        "loboB"
+      ]
+    },
+    {
+      "step": 2,
+      "hp": 62,
+      "options": [
+        "fight",
+        "cave"
+      ],
+      "chosen": "cave",
+      "foes": null
+    },
+    {
+      "step": 3,
+      "hp": 62,
+      "options": [
+        "fight",
+        "fight"
+      ],
+      "chosen": "fight",
+      "foes": [
+        "mono"
+      ]
+    },
+    {
+      "step": 4,
+      "hp": 62,
+      "options": [
+        "fight",
+        "cave"
+      ],
+      "chosen": "cave",
+      "foes": null
+    },
+    {
+      "step": 5,
+      "hp": 62,
+      "options": [
+        "fight",
+        "treasure"
+      ],
+      "chosen": "treasure",
+      "foes": null
+    },
+    {
+      "step": 6,
+      "hp": 62,
+      "options": [
+        "camp",
+        "fight"
+      ],
+      "chosen": "camp",
+      "foes": null
+    },
+    {
+      "step": 7,
+      "hp": 62,
+      "options": [
+        "treasure",
+        "el"
+      ],
+      "chosen": "treasure",
+      "foes": null
+    },
+    {
+      "step": 8,
+      "hp": 62,
+      "options": [
+        "camp",
+        "el"
+      ],
+      "chosen": "camp",
+      "foes": null
+    },
+    {
+      "step": 9,
+      "hp": 62,
+      "options": [
+        "boss"
+      ],
+      "chosen": "boss",
+      "foes": [
+        "mamut"
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "step": 1,
+      "offers": [
+        "brasa",
+        "guardia",
+        "hierbas",
+        "grito"
+      ],
+      "taken": "brasa"
+    },
+    {
+      "step": 2,
+      "offers": [
+        "garrote",
+        "colmillo",
+        "grito",
+        "lanza"
+      ],
+      "taken": "lanza"
+    },
+    {
+      "step": 3,
+      "offers": [
+        "tambor",
+        "hacha",
+        "colmillo",
+        "afilar"
+      ],
+      "taken": "colmillo"
+    },
+    {
+      "step": 4,
+      "offers": [
+        "danza",
+        "muralla",
+        "tambor",
+        "trampa"
+      ],
+      "taken": "danza"
+    },
+    {
+      "step": 5,
+      "offers": [
+        "muralla",
+        "frenesi",
+        "afilar",
+        "lluvia"
+      ],
+      "taken": "muralla"
+    },
+    {
+      "step": 7,
+      "offers": [
+        "totem",
+        "cardo",
+        "antorcha",
+        "pintura"
+      ],
+      "taken": "pintura"
+    }
+  ],
+  "result": "won",
+  "errors": [],
+  "initial": {
+    "hp": 62,
+    "deck": 10
+  },
+  "final": "CACERÍA COMPLETADA\n¡Cacería completada!\n\nDerrotaste al jefe de Tundra Helada. Tu tribu te espera con los brazos abiertos.\n\n3\nVictorias\n9\nEtapas\n16\nCartas\nTERRITORIO DESBLOQUEADO\nVolcán Rugiente\nBOTÍN QUE LLEVAS A LA ALDEA\n+43\nCarne\n+11\nMadera\n+9\nPiedra\n+10\nHueso\n\nChoza del chamán · Nv. 2\nFalta reunir 1 de huesos\n\nVolver a la aldea\n›",
+  "wallSeconds": 28.88
+}

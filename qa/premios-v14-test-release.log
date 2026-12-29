@@ -1,0 +1,16 @@
+01-victoria-eleccion
+02-carta-seleccionada
+03-carta-detalle
+04-cueva
+05-cueva-eleccion
+06-cueva-resultado
+07-fogata
+08-fogata-eleccion
+09-fogata-resultado
+10-tesoro
+11-objeto-nuevo
+12-objeto-equipado
+13-jefe-vencido
+14-caceria-completada
+15-derrota
+PASS: elección sin compromiso, confirmación única, detalle/volver, cueva/fogata/tesoro, equipar y guardar objeto, jefe y victoria desbloquea, derrota; estado y assets reales sin errores.

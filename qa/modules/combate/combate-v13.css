@@ -1,0 +1,80 @@
+/* V13 COMBATE: capas de arte separadas de la referencia aprobada, sin reglas nuevas. */
+body:not(.land) #fight.v13-combat{
+ --v13-ctl:clamp(67px,10vh,86px);
+ --v13-wood:#3f241e;
+ --t:"Lilita One",V12Nunito,"Arial Black",sans-serif;
+ --b:"Fredoka",V12Nunito,"Trebuchet MS",sans-serif;
+ background:#20151c;
+}
+body:not(.land) #fight.v13-combat[data-v13-zone="bosque"]::before{content:"";position:absolute;inset:0 0 auto;height:calc(100% - var(--hb) + 4px);background:url(art/v13_combat/arena_bosque.webp) center/100% 100% no-repeat;pointer-events:none}
+body:not(.land) #fight.v13-combat[data-v13-zone="bosque"] #fland{visibility:hidden}
+body:not(.land) #fight.v13-combat .ftop{top:max(2px,env(safe-area-inset-top));left:5px;right:5px;height:58px;align-items:center;gap:1px;padding:0;background:none}
+body:not(.land) #fight.v13-combat #fterr{display:flex;align-items:center;justify-content:center;background:url(art/v13_combat/header.webp) center/100% 100% no-repeat;flex:1;min-width:0;max-width:none;height:58px;padding:0 13% 6px;color:#fff0cc;text-shadow:0 1px 2px #150b0a,1px 1px #241008,-1px -1px #241008;font:900 clamp(12px,3.8vw,16px)/1.05 var(--b);text-align:center;white-space:normal}
+body:not(.land) #fight.v13-combat .clock{gap:0;height:54px;flex:none}
+body:not(.land) #fight.v13-combat #timer{background:url(art/v13_combat/timer.webp) center/100% 100% no-repeat;height:45px;width:57px;display:grid;place-items:center;font:900 16px/1 var(--b);color:#ffdf66;text-shadow:1px 2px #3d190d,-1px -1px #3d190d}
+body:not(.land) #fight.v13-combat #timer.late{color:#d5bbaa}
+body:not(.land) #fight.v13-combat #pauseFight{background:url(art/v13_combat/pause.webp) center/100% 100% no-repeat;border:0;box-shadow:none;border-radius:0;min-width:44px;width:46px;height:47px;font-size:0;touch-action:manipulation}
+body:not(.land) #fight.v13-combat #env[role=button]{left:9px;right:auto;bottom:auto;width:43vw;max-width:43vw;min-width:0;transform:none;color:#ffebc7;background:none;border:2px solid transparent;border-image:url(art/ui_intent_n.webp) 26 43 fill/12px 18px stretch;padding:9px 12px;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:650 11.5px/1.18 var(--b);z-index:4}
+body:not(.land) #fight.v13-combat #env[role=button] b{font:900 14px/1.1 var(--b);color:#ffdb9e;margin:0}
+body:not(.land) #fight.v13-combat #env[role=button] span{max-width:100%;font-weight:750}
+body:not(.land) #fight.v13-combat #foeQueue{top:65px;right:9px;background:url(art/v12/level_idle.webp) center/100% 100%;border:0;padding:4px 8px;font-weight:800}
+body:not(.land) #fight.v13-combat #foe .tel{left:50%;bottom:auto;margin:0;--w:54px;animation:none}
+body:not(.land) #fight.v13-combat #foe .tel.seen{--w:60px}
+body:not(.land) #fight.v13-combat #foe .tel.seen .card{--cw:var(--w)}
+body:not(.land) #fight.v13-combat .tel .bk span{background:url(art/v12/level_idle.webp) center/100% 100%;font:800 11px/1 var(--b);min-width:34px;padding:4px 7px;border-radius:0}
+body:not(.land) #fight.v13-combat .tel .bk u{font:900 17px/1 var(--b)}
+/* Health clusters use flow and a measured height. Conditions and their true levels
+   appear on their own rows; nothing overlays life values. */
+body:not(.land) #fight.v13-combat #plinfo,body:not(.land) #fight.v13-combat #foeinfo{position:absolute;width:calc(50vw - 17px);max-width:none;bottom:auto!important;display:flex;flex-direction:column;align-items:center;gap:2px;z-index:3;pointer-events:none}
+body:not(.land) #fight.v13-combat .info .nm{height:20px;line-height:20px;font:900 15px/20px var(--b);color:#fff1d7;max-width:100%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;text-align:center;text-shadow:0 2px #140d14,-1px 0 #140d14,1px 0 #140d14}
+body:not(.land) #fight.v13-combat #plinfo .hpb,body:not(.land) #fight.v13-combat #foeinfo .hpb{width:100%;height:31px;flex:none}
+body:not(.land) #fight.v13-combat .hpb u{left:39px;right:13px;top:30%;height:41%}
+body:not(.land) #fight.v13-combat .hpb em{left:39px;right:13px;top:50%;font:900 15px/1 var(--b);color:white;text-shadow:1px 1px #141016,-1px 1px #141016,1px -1px #141016,-1px -1px #141016,0 2px #141016;z-index:2}
+body:not(.land) #fight.v13-combat .hpb .blk{left:-3px;bottom:0;width:31px;height:31px;font:900 13px/1 var(--b);z-index:3}
+body:not(.land) #fight.v13-combat .hpb .blk:empty{display:none}
+body:not(.land) #fight.v13-combat .info .st{width:100%;max-width:none!important;display:flex;align-content:center;align-items:center;justify-content:center;gap:2px;line-height:1;flex-wrap:wrap}
+body:not(.land) #fight.v13-combat .info .st:empty{display:none}
+body:not(.land) #fight.v13-combat .info .st>span{background:url(art/v12/level_idle.webp) center/100% 100%;min-height:18px;padding:2px 5px;gap:2px;font:800 10px/1.05 var(--b);white-space:nowrap;text-shadow:0 1px 1px #160b17}
+body:not(.land) #fight.v13-combat .info .st>span img{width:14px;height:14px}
+body:not(.land) #fight.v13-combat .info .fen{display:flex;justify-content:center;gap:1px;height:14px}
+body:not(.land) #fight.v13-combat .info .fen img{width:14px;height:14px}
+body:not(.land) #fight.v13-combat #racha{top:40%;font-size:17px}
+body:not(.land) #fight.v13-combat #feedback{top:47%;left:50%;max-width:55vw;padding:7px 12px;border:1px solid transparent;border-image:url(art/ui_intent_n.webp) 26 43 fill/11px 17px stretch;border-radius:0;background:none;font:850 13px/1.1 var(--b)}
+body:not(.land) #fight.v13-combat .ground{background:radial-gradient(closest-side,#2d1715ac,#241a1550 68%,transparent)}
+/* A physical wooden command strip, individual buttons, a separate leather playmat. */
+body:not(.land) #fight.v13-combat #bot{background:#251618}
+body:not(.land) #fight.v13-combat #bot::after{display:none}
+body:not(.land) #fight.v13-combat #bot::before{inset:calc(var(--v13-ctl) - 2px) 0 0;height:auto;border:0;border-image:none;background:url(art/v13_combat/mat_cuero.webp) center/100% 100% no-repeat;border-radius:0;box-shadow:none;filter:none;z-index:0}
+body:not(.land) #fight.v13-combat #bot[data-mat="hueso"]::before,body:not(.land) #fight.v13-combat #bot[data-mat="obsidiana"]::before{border:12px solid transparent;border-image:var(--mat) 37 63 fill/21px 26px stretch;background:none}
+body:not(.land) #fight.v13-combat #bot .ctl{top:0;left:0;right:0;height:var(--v13-ctl);min-height:0;padding:7px 12px 10px;align-items:center;justify-content:space-between;gap:4px;z-index:5;background:url(art/v13_combat/command.webp) center/100% 100% no-repeat;border:0;border-radius:0;box-shadow:none}
+body:not(.land) #fight.v13-combat #bot .ctl .cl,body:not(.land) #fight.v13-combat #bot .ctl .cr,body:not(.land) #fight.v13-combat #bot #piles{display:flex;align-items:center;gap:5px;flex:none}
+body:not(.land) #fight.v13-combat #bot .ctl .cr{justify-content:flex-end;min-width:0;flex:1}
+body:not(.land) #fight.v13-combat #bot #energy{width:48px;height:56px;font:900 30px/1 var(--b);filter:drop-shadow(0 2px 2px #1d0e13)}
+body:not(.land) #fight.v13-combat #bot #piles .rb,body:not(.land) #fight.v13-combat #bot #viewHand{width:45px;height:48px;min-height:0;flex:none;position:relative!important;inset:auto!important;margin:0;box-shadow:none;border:0;border-radius:0;font-size:0;display:grid;place-items:center;background-size:100% 100%;background-position:center;background-repeat:no-repeat}
+body:not(.land) #fight.v13-combat #bot #pdraw{background-image:url(art/v13_combat/draw.webp)!important}
+body:not(.land) #fight.v13-combat #bot #pdisc{background-image:url(art/v13_combat/discard.webp)!important}
+body:not(.land) #fight.v13-combat #bot #viewHand{background-image:url(art/v13_combat/hand.webp)!important;width:47px;height:51px;color:transparent;text-shadow:none}
+body:not(.land) #fight.v13-combat #bot #piles .rb>img,body:not(.land) #fight.v13-combat #bot #viewHand img{visibility:hidden;display:none}
+body:not(.land) #fight.v13-combat #bot #piles .rb>i,body:not(.land) #fight.v13-combat #bot #eat>i,body:not(.land) #fight.v13-combat #bot #skill>i{right:-3px;bottom:-5px;min-width:20px;height:20px;border:2px solid #edc58b;border-radius:50%;background:#26191c;box-shadow:none;color:#fff2d6;font:900 12px/1 var(--b)}
+body:not(.land) #fight.v13-combat #bot #endt,body:not(.land) #fight.v13-combat #bot #endt:not(.glow),body:not(.land) #fight.v13-combat #bot #endt.ready{width:92px;min-width:0;max-width:none;min-height:0;height:55px;background:url(art/v13_combat/turn.webp) center/100% 100% no-repeat;border:0;border-image:none;color:transparent;padding:0;flex:none;text-shadow:none;box-shadow:none;font-size:0;filter:none}
+body:not(.land) #fight.v13-combat #bot #endt.ready{filter:brightness(1.15) drop-shadow(0 0 5px #ffbd47)}
+body:not(.land) #fight.v13-combat #bot #endt .turnShort,body:not(.land) #fight.v13-combat #bot #endt .turnLong{font-size:0!important;visibility:hidden}
+body:not(.land) #fight.v13-combat #bot #skill:not([style*="display: none"]),body:not(.land) #fight.v13-combat #bot #eat:enabled{width:39px;height:43px;flex:none;margin:0}
+body:not(.land) #fight.v13-combat #bot .ctl:has(#skill:not([style*="display: none"])),body:not(.land) #fight.v13-combat #bot .ctl:has(#eat:enabled){padding-inline:9px}
+body:not(.land) #fight.v13-combat #bot .ctl:has(#skill:not([style*="display: none"])) .cl,body:not(.land) #fight.v13-combat #bot .ctl:has(#eat:enabled) .cl{gap:3px}
+body:not(.land) #fight.v13-combat #bot .ctl:has(#skill:not([style*="display: none"])) #energy,body:not(.land) #fight.v13-combat #bot .ctl:has(#eat:enabled) #energy{width:43px;font-size:26px}
+body:not(.land) #fight.v13-combat #bot .ctl:has(#skill:not([style*="display: none"])):has(#eat:enabled){padding-inline:7px;gap:2px}
+body:not(.land) #fight.v13-combat #bot .ctl:has(#skill:not([style*="display: none"])):has(#eat:enabled) :is(.cl,.cr,#piles){gap:2px}
+body:not(.land) #fight.v13-combat #bot .ctl:has(#skill:not([style*="display: none"])):has(#eat:enabled) :is(#pdraw,#pdisc,#skill,#eat,#viewHand){width:36px;height:40px}
+body:not(.land) #fight.v13-combat #bot .ctl:has(#skill:not([style*="display: none"])):has(#eat:enabled) #endt{width:71px;height:46px}
+body:not(.land) #fight.v13-combat #hand{left:0;right:0;bottom:max(clamp(50px,9vh,79px),calc(env(safe-area-inset-bottom) + 45px));z-index:3}
+body:not(.land) #fight.v13-combat #hand .card{filter:drop-shadow(0 4px 2px #170e10aa)}
+body:not(.land) #fight.v13-combat #hand .card.ok{filter:drop-shadow(0 0 3px var(--tc)) drop-shadow(0 4px 3px #1a0d17b0)}
+body:not(.land) #fight.v13-combat #hand .card.no{filter:brightness(.54) saturate(.7)}
+body:not(.land) #fight.v13-combat #hand .card.sel{filter:drop-shadow(0 0 6px #ffdd91) drop-shadow(0 4px 3px #1a0d17b0)}
+body:not(.land) #fight.v13-combat #hand .card b{font-weight:900;font-size:calc(var(--cw)*var(--nf,.13));font-family:var(--b)}
+body:not(.land) #fight.v13-combat #hand .card small{font-family:var(--b);font-weight:850;font-size:max(10.5px,calc(var(--cw)*.12));line-height:1.05}
+body:not(.land) #fight.v13-combat #hand .card.long small{font-size:max(10px,calc(var(--cw)*.105))}
+@media(max-width:360px){body:not(.land) #fight.v13-combat #bot .ctl{padding-inline:8px;gap:3px}body:not(.land) #fight.v13-combat #bot .ctl .cl,body:not(.land) #fight.v13-combat #bot .ctl .cr,body:not(.land) #fight.v13-combat #bot #piles{gap:4px}body:not(.land) #fight.v13-combat #bot #energy{width:41px;height:49px}body:not(.land) #fight.v13-combat #bot #piles .rb{width:43px;height:46px}body:not(.land) #fight.v13-combat #bot #endt{width:83px;height:50px}}
+
+body:not(.land) #fight.v13-combat #bot .ctl .cr #viewHand{position:relative!important;inset:auto!important;background:url(art/v13_combat/hand.webp) center/100% 100% no-repeat!important}

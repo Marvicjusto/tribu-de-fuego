@@ -1,0 +1,147 @@
+/* V13 MAPA — atlas de tres biomas, marcos recortados del mockup aprobado y rutas genuinas. */
+@media (orientation:portrait){
+ body:not(.land) #map.v13-map{
+   --mapfont:"Lilita One",V12Nunito,"Arial Black",sans-serif;
+   --mapbody:"Fredoka",V12Nunito,sans-serif;
+   --v13-top:clamp(94px,12vh,112px);--v13-bottom:clamp(47px,6.4vh,58px);
+   --v13-choices:clamp(116px,16.3vh,150px);
+   background:#263d24;color:#ffe6b1;
+ }
+ body:not(.land) #map.v13-map #mland,body:not(.land) #map.v13-map>.mapv{display:none}
+ body:not(.land) #map.v13-map .top{
+   display:grid;grid-template-columns:1fr clamp(60px,16vw,79px);grid-template-rows:58% 42%;gap:0;align-items:center;
+   width:100%;height:var(--v13-top);padding:0 max(4px,env(safe-area-inset-right)) 0 max(4px,env(safe-area-inset-left));background:linear-gradient(#151120ea,#211c23da);z-index:12
+ }
+ body:not(.land) #map.v13-map .top::before{display:none}
+ body:not(.land) #map.v13-map #mterr{
+   position:relative;grid-column:1;grid-row:1;margin:1px 3px 0 25px;height:95%;display:flex;align-items:center;justify-content:center;gap:3px;padding:6px 10px 4px;
+   border:1px solid transparent;border-image:url(art/v13map/stage_frame.webp) 42 57 19 56/18px 17px 9px 17px stretch;
+   background:#522d26 url(art/v12/panel_wood.webp) center/100% 100% no-repeat;background-clip:padding-box;
+   color:#ffe8b4;text-shadow:0 1px #2c1413,1px 1px #2c1413;isolation:isolate;
+ }
+ body:not(.land) #map.v13-map #mterr::before{content:"";position:absolute;left:-31px;top:0;width:40px;height:96%;background:url(art/v13map/banner.webp) center/contain no-repeat;z-index:-1}
+ body:not(.land) #map.v13-map .uxStageTitle{font:700 clamp(13px,4.15vw,23px)/1.04 var(--mapfont);-webkit-text-stroke:.35px currentColor;white-space:nowrap;letter-spacing:-.45px}
+ body:not(.land) #map.v13-map .uxMapProgress{width:min(160px,75%);height:7px;margin-top:1px;gap:3px;flex:none}
+ body:not(.land) #map.v13-map .uxMapProgress i{border-radius:3px;background:#705948;box-shadow:inset 0 1px #a48b6a,inset 0 -1px #422b22,0 1px #2a1716}
+ body:not(.land) #map.v13-map .uxMapProgress .done{background:#e69a3b}
+ body:not(.land) #map.v13-map .uxMapProgress .now{background:#ffdc79;outline:1px solid #a76032}
+ body:not(.land) #map.v13-map #mhp{
+   grid-column:2;grid-row:1;position:relative;margin:0;min-height:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:0;
+   padding:0 1px 3px;color:#ffe3a4;font:700 clamp(13px,4.2vw,21px)/1.1 var(--mapfont);text-align:center;text-shadow:0 2px #2a1716;
+ }
+ body:not(.land) #map.v13-map #mhp img{width:34px!important;height:33px!important;object-fit:contain;filter:drop-shadow(0 2px #251420);margin-bottom:-3px;z-index:2}
+ body:not(.land) #map.v13-map #mhp .bar{display:none}
+ body:not(.land) #map.v13-map #mhp .v13hpText{display:grid;place-items:center;min-height:25px;width:100%;padding:3px 5px 2px;background:url(art/v12/panel_wood.webp) center/cover;border:1px solid transparent;border-image:url(art/v13map/heart_frame.webp) 13 19 12 18/6px 8px 6px 8px stretch;box-shadow:0 1px #2a1716}
+ body:not(.land) #map.v13-map .top .r{grid-row:2;grid-column:1 / -1;display:grid!important;grid-template-columns:42px 1.08fr 1fr 1.11fr;gap:4px;height:100%;width:100%;padding:1px 0 4px;margin:0;align-items:stretch}
+ body:not(.land) #map.v13-map .top .r button{display:block!important;width:auto;height:100%;min-height:0;padding:0;margin:0;border:0;border-image:none;box-shadow:none;border-radius:0;background-size:100% 100%;background-repeat:no-repeat;background-position:center;font-size:0;text-shadow:none;color:transparent}
+ body:not(.land) #map.v13-map #pauseMap{background-image:url(art/v13map/pause.webp)}
+ body:not(.land) #map.v13-map #meq{background-image:url(art/v13map/equipo.webp)}
+ body:not(.land) #map.v13-map #mdeck{background-image:url(art/v13map/mazo.webp)}
+ body:not(.land) #map.v13-map #pathsGuide{background:url(art/v13map/rutas.webp) center/100% 100% no-repeat;border:0;border-image:none;border-radius:0;color:transparent;text-shadow:none;font-size:0;padding:0;box-shadow:none}
+ body:not(.land) #map.v13-map #pathsGuide.v13Luna{font:700 clamp(13px,3.9vw,17px)/1 var(--mapfont);color:#ffe5a3;background:url(art/v12/panel_wood.webp) center/cover;border:1px solid transparent;border-image:url(art/v13map/dest_frame.webp) 44 45 41 45/10px stretch;text-shadow:1px 2px #3a1815}
+ body:not(.land) #map.v13-map #mapw.geoMap{inset:var(--v13-top) 0 var(--v13-bottom);margin:0;width:auto;max-width:none;height:auto;overflow:hidden;z-index:2}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport{inset:0 0 var(--v13-choices);background-image:var(--mapArt);background-size:100% auto;background-position:center;background-repeat:no-repeat;--roadBorder:#897547;--roadSoil:#dbb573;--roadLight:#f0d798;--trailA:#d8ad64;--trailB:#eacf98;--trailC:#9e824e}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.biome1{--roadBorder:#7794af;--roadSoil:#c3b9aa;--roadLight:#e8e6dc;--trailA:#c7c4b7;--trailB:#e7e3d4;--trailC:#9296a4}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.biome2{--roadBorder:#593a30;--roadSoil:#967254;--roadLight:#d8ac7c;--trailA:#957054;--trailB:#c69d72;--trailC:#5c4438}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport::after{background:linear-gradient(#1b181040,transparent 12%,transparent 94%,#291d1050);z-index:4}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoWorld{background-size:100% 100%;background-position:center}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoWorld .geoRoads{z-index:0;overflow:hidden}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoWorld .geoRoads path{stroke-dasharray:none;animation:none;stroke-linecap:round;stroke-linejoin:round;opacity:1;vector-effect:non-scaling-stroke;filter:none}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoWorld .geoRoads .roadEdge{stroke:var(--roadBorder);stroke-width:15px;opacity:.74;filter:url(#v13Rough)}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoWorld .geoRoads .roadFill{stroke:url(#v13Soil);stroke-width:11px;opacity:.97;filter:url(#v13Rough)}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoWorld .geoRoads .roadLight{stroke:var(--roadLight);stroke-width:2px;opacity:.26;stroke-dasharray:1 4}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoRoads .roadEdge.future{stroke-width:12px;opacity:.59}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoRoads .roadFill.future{stroke-width:8px;opacity:.92}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoRoads .roadLight.future{stroke-width:2px;opacity:.18}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoRoads .roadFill.nx{stroke-width:14px;opacity:1}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoRoads .roadEdge.nx{stroke-width:19px;stroke:var(--trailC)}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoRoads .roadLight.nx{stroke-width:2.5px;opacity:.7}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoRoads .roadFill.go{stroke-width:11px;opacity:.75}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoRoads .roadEdge.go{stroke-width:15px;opacity:.55}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode{z-index:2}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode.now{z-index:6}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode .geoDisc{width:52px;height:46px;transform:translate(-50%,-84%);outline:0;background:none;border:0;box-shadow:none;filter:none}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode .geoDisc::before{left:-6px;right:-6px;bottom:-5px;height:16px;background:var(--roadSoil);opacity:.78;border-radius:50%;clip-path:polygon(6% 45%,17% 18%,35% 4%,70% 6%,91% 21%,100% 57%,90% 83%,69% 97%,28% 94%,3% 69%);filter:drop-shadow(0 2px 0 var(--roadBorder));z-index:-1}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode .geoDisc img{max-width:53px;max-height:48px;filter:drop-shadow(0 3px #372515aa);z-index:1}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode.now .geoDisc{width:60px;height:52px;outline:none}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode.now .geoDisc img{max-width:61px;max-height:54px;filter:drop-shadow(0 3px #452a17) drop-shadow(0 0 2px #ffc876)}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode.now .geoDisc::after{display:none}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode.now:focus-visible .geoDisc{outline:2px solid #fff3b4;outline-offset:3px}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode.fut{opacity:.95}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode.past{opacity:.34}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoNode.v13-last{display:none!important}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoSign,body:not(.land) #map.v13-map #mapw.geoMap .geoFuture{display:none}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoHero{transform:translate(-50%,-91%);z-index:7}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoHero .hero{max-width:54px;filter:drop-shadow(0 4px 0 #3c271dbb)}
+ body:not(.land) #map.v13-map .geoHero span{font-size:0;width:54px;height:25px;background:url(art/v13map/hero_tag.webp) center/100% 100% no-repeat;border:0;padding:0;box-shadow:none}
+ body:not(.land) #map.v13-map .geoHero::before{content:"";position:absolute;left:1px;right:1px;bottom:23px;height:10px;border-radius:50%;background:#3b261e88;z-index:-1}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoTitle{
+   top:6px;left:5px;max-width:65%;width:max-content;min-width:56%;min-height:52px;display:flex;justify-content:center;align-items:center;gap:2px;
+   padding:7px 10px;border:1px solid transparent;border-image:url(art/v13map/title_frame.webp) 24 28 26 28/12px 10px 11px 10px stretch;
+   background:#5c3326 url(art/v12/panel_wood.webp) center/100% 100%;box-shadow:0 3px 5px #1a131280;color:#ffe8b0;text-shadow:0 2px #3a1814;z-index:8
+ }
+ body:not(.land) #map.v13-map .geoTitle small{display:none}
+ body:not(.land) #map.v13-map .geoTitle b{font:700 clamp(13px,4.1vw,21px)/1.02 var(--mapfont);text-align:center;text-wrap:balance;-webkit-text-stroke:.25px currentColor;color:#ffe8b2;text-shadow:0 2px #311916}
+ body:not(.land) #map.v13-map .geoTitle>span{font:700 clamp(10px,2.8vw,13px)/1 var(--mapbody);color:#ffe5ad;text-align:center}
+ body:not(.land) #map.v13-map .miniMap{
+   top:7px;right:5px;width:clamp(66px,19vw,86px);min-height:0;padding:4px 5px 2px;gap:2px;background:#502e23 url(art/v12/panel_wood.webp) center/cover;border:1px solid transparent;border-image:url(art/v13map/mini_frame.webp) 22 17 17 18/7px 6px 6px 6px stretch;box-shadow:0 2px 5px #1d10148a;border-radius:0;
+ }
+ body:not(.land) #map.v13-map .miniTerrain{height:clamp(83px,12vh,110px);border-radius:0;background-size:100% 100%}
+ body:not(.land) #map.v13-map .miniMap>b{font:700 9px/1 var(--mapbody);letter-spacing:0}
+ body:not(.land) #map.v13-map #mapw.geoMap .miniTerrain path.roadEdge{stroke-width:2px}
+ body:not(.land) #map.v13-map #mapw.geoMap .miniTerrain path.roadFill{stroke-width:1.2px}
+ body:not(.land) #map.v13-map #mapw.geoMap .miniTerrain path.roadLight{display:none}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoHint{display:none}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut{background:#35241e url(art/v12/panel_wood.webp) center/cover}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut .geoHero{transform:translate(-50%,-97%) scale(.75);transform-origin:50% 95%}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut .geoWorld .geoRoads path{filter:none;stroke-width:3px}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut .geoWorld .geoRoads .roadFill{stroke:var(--roadSoil);stroke-width:2px}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut .geoWorld .geoRoads .roadLight{display:none}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut .geoNode .geoDisc{width:25px;height:23px}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut .geoNode .geoDisc img{max-width:25px;max-height:23px}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut .geoNode .geoDisc::before{height:8px;left:0;right:0;bottom:0}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut .geoHero span{height:14px;width:28px}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut .geoHero .hero{max-width:28px}
+ body:not(.land) #map.v13-map #mapw.geoMap .geoViewport.zoomedOut+.v13Choices .v13Dest{filter:brightness(.6);pointer-events:none}
+ body:not(.land) #map.v13-map .v13Choices{
+   position:absolute;inset:auto 0 0;height:var(--v13-choices);padding:9px 5px 5px;z-index:10;display:grid;grid-template-rows:28px 1fr;align-items:stretch;justify-items:stretch;
+   background:#47271f url(art/v12/panel_wood.webp) center/100% 100% no-repeat;
+   border:1px solid transparent;border-image:url(art/v13map/bag_frame.webp) 22 32 22 32/11px 13px 9px 13px stretch;box-shadow:0 -3px 6px #16151c80;
+ }
+ body:not(.land) #map.v13-map .v13ChoiceTitle{font-size:0!important;line-height:0;margin:-8px auto 1px;width:min(220px,58%);height:34px;background:url(art/v13map/dest_title.webp) center/100% 100% no-repeat;z-index:2}
+ body:not(.land) #map.v13-map .v13DestGrid{display:grid;gap:3px;grid-template-columns:repeat(var(--v13n,2),minmax(0,1fr));min-height:0;align-items:stretch}
+ body:not(.land) #map.v13-map .v13Dest{
+   display:grid;grid-template-columns:37% 1fr;align-items:center;gap:1px;justify-content:stretch;width:100%;height:100%;min-height:0;padding:8px 7px;overflow:hidden;
+   border:1px solid transparent;border-image:url(art/v13map/dest_frame.webp) 22 20 22 20/10px stretch;
+   background:linear-gradient(#583541d9,#40252ee8),url(art/v12/panel_wood.webp) center/cover;
+   box-shadow:none;text-align:left;color:#ffeac3;filter:none;position:relative;
+ }
+ body:not(.land) #map.v13-map .v13Dest:active{filter:brightness(1.2);transform:translateY(1px)}
+ body:not(.land) #map.v13-map .v13Dest:focus-visible{outline:2px solid #ffda79;outline-offset:-3px}
+ body:not(.land) #map.v13-map .v13DestArt{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;pointer-events:none;overflow:visible}
+ body:not(.land) #map.v13-map .v13DestArt img{max-width:105%;max-height:100%;height:auto;width:auto;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 2px #341b20)}
+ body:not(.land) #map.v13-map .v13DestInfo{display:flex;flex-direction:column;gap:2px;align-items:flex-start;justify-content:center;line-height:1.05;min-width:0;height:100%;overflow:hidden}
+ body:not(.land) #map.v13-map .v13DestInfo>b{font:700 clamp(11px,3.4vw,16px)/1.05 var(--mapfont);color:#ffe6ae;text-shadow:0 1px #321b1e;overflow-wrap:anywhere;text-wrap:balance;max-height:2.3em}
+ body:not(.land) #map.v13-map .v13DestInfo>small{font:700 11px/1 var(--mapfont);color:#fcd6a1;display:flex;align-items:center;gap:2px}
+ body:not(.land) #map.v13-map .v13DestInfo>small img{width:14px!important;height:14px!important}
+ body:not(.land) #map.v13-map .v13Dest .geoRewards{width:100%;gap:2px 5px;justify-content:flex-start;flex-wrap:wrap}
+ body:not(.land) #map.v13-map .v13Dest .rewardIcon{gap:2px;line-height:1}
+ body:not(.land) #map.v13-map .v13Dest .rewardIcon img{width:14px!important;height:14px!important}
+ body:not(.land) #map.v13-map .v13Dest .rewardIcon b{font:700 clamp(9px,2.45vw,12px)/1 var(--mapbody);white-space:nowrap;color:#ffe6ae}
+ body:not(.land) #map.v13-map .v13DestGrid.three .v13Dest{grid-template-columns:27% 1fr;padding:7px 5px;gap:2px}
+ body:not(.land) #map.v13-map .v13DestGrid.three .v13Dest .rewardIcon{gap:1px}
+ body:not(.land) #map.v13-map .v13DestGrid.three .v13Dest .rewardIcon img{width:11px!important;height:11px!important}
+ body:not(.land) #map.v13-map .v13DestGrid.three .v13Dest .rewardIcon b{font-size:9px}
+ body:not(.land) #map.v13-map .v13DestGrid.three .v13DestInfo>b{font-size:11px}
+ body:not(.land) #map.v13-map .v13DestGrid.single .v13Dest{grid-template-columns:min(35%,90px) 1fr;margin-inline:auto;width:min(100%,270px)}
+ body:not(.land) #map.v13-map .mbot{
+   left:0;right:0;bottom:0;height:var(--v13-bottom);min-height:0;padding:7px max(7px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));gap:4px;display:grid!important;align-items:center;grid-template-columns:70px repeat(5,minmax(0,1fr));z-index:11;
+   background:#512d22 url(art/v12/panel_wood.webp) center/100% 100%;border:1px solid transparent;border-image:url(art/v13map/bag_frame.webp) 23 54 21 40/11px 16px 8px 16px stretch;box-shadow:0 -2px 5px #1b1016;
+ }
+ body:not(.land) #map.v13-map .pouchTitle{display:block;font-size:0;width:100%;height:32px;background:url(art/v13map/bag_title.webp) center/100% 100% no-repeat;box-shadow:none;text-shadow:none}
+ body:not(.land) #map.v13-map .pouchResource{font:700 clamp(10px,3.8vw,16px)/1 var(--mapfont);color:#ffe9b6;justify-content:center;gap:2px;margin:0;padding:0;border:0;min-width:0}
+ body:not(.land) #map.v13-map .pouchResource img{width:clamp(15px,5vw,25px)!important;height:clamp(15px,5vw,25px)!important}
+ body:not(.land) #map.v13-map .pouchDeck{border-left:1px solid #957759}
+ @media(max-height:730px){body:not(.land) #map.v13-map{--v13-top:92px;--v13-bottom:47px;--v13-choices:116px}}
+ @media(max-width:360px){body:not(.land) #map.v13-map .mbot{grid-template-columns:58px repeat(5,minmax(0,1fr));gap:2px}body:not(.land) #map.v13-map .v13Dest{padding:7px 5px;grid-template-columns:34% 1fr}}
+}

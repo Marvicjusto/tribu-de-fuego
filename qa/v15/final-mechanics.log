@@ -1,0 +1,55 @@
+{
+  "retentionAndDiscard": {
+    "prediction": "Pedrada, coste 1, Daño 5 · Roba 2, −5 vida",
+    "before": 4,
+    "afterDraw": 5,
+    "afterDiscard": 4,
+    "retained": [
+      "garrote",
+      "garrote",
+      "lanza",
+      "cuero"
+    ],
+    "nextHand": [
+      "garrote",
+      "garrote",
+      "lanza",
+      "cuero"
+    ],
+    "resume": true
+  },
+  "legacy": {
+    "discarded": 4,
+    "nextHand": 4
+  },
+  "forjador": {
+    "beforeBlock": 10,
+    "afterBlock": 0,
+    "prediction": "Garrotazo, coste 1, Vida 0 · Escudo 7, −0 vida · 10 bloqueado"
+  },
+  "chaman": {
+    "firstBurn": 5,
+    "totalAfterSecond": 9
+  },
+  "bosqueRule": {
+    "turn": 2,
+    "block": 16
+  },
+  "volcanRule": {
+    "ignoredQuemaAfterTick": 2,
+    "blockedQuema": 0
+  },
+  "tundraRule": {
+    "noShield": [
+      15,
+      0,
+      3
+    ],
+    "withShield": [
+      10,
+      0,
+      2
+    ]
+  },
+  "errors": []
+}

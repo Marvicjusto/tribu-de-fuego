@@ -1,0 +1,16 @@
+PASS bosque etapa 1
+PASS bosque etapa 2
+PASS bosque etapa 6
+PASS bosque etapa 8
+PASS bosque etapa 9
+PASS tundra etapa 1
+PASS tundra etapa 2
+PASS tundra etapa 6
+PASS tundra etapa 8
+PASS tundra etapa 9
+PASS volcan etapa 1
+PASS volcan etapa 2
+PASS volcan etapa 6
+PASS volcan etapa 8
+PASS volcan etapa 9
+PASS 3 biomas, 15 etapas, zoom, rutas/recompensas, personaje sin solape, mazo/equipo/rutas, rotación sin cambio de reglas, entrada real combate; sin errores JS/assets

@@ -1,0 +1,243 @@
+/* ===== V13_ALD_UI_BEGIN — portada + pantallas de aldea, sin afectar otras vistas ===== */
+/* Exact portrait reference, recomposed from individual graphic pieces. */
+body:not(.land) #title.v13-title{
+  background:#160e1d url(art/v13-ald-ui/title_bg.webp) center/100% 100% no-repeat;
+  --t:"Lilita One",V12Nunito,"Arial Black",sans-serif;--b:"Fredoka",V12Nunito,sans-serif;
+}
+body:not(.land) #title.v13-title #tland{display:none}
+body:not(.land) #title.v13-title .ttop{position:absolute;inset:0;display:block;padding:0;pointer-events:none;background:none}
+body:not(.land) #title.v13-title .ttop::before{display:none}
+body:not(.land) #title.v13-title .logo{
+  position:absolute;left:6.82%;top:0;width:86.24%;height:20.17%;padding:0;z-index:3;
+  background:url(art/v13-ald-ui/title_logo.webp) center/100% 100% no-repeat;
+  font-size:0!important;color:transparent!important;text-shadow:none!important;overflow:hidden;text-indent:-10000px;
+}
+body:not(.land) #title.v13-title #tres{
+  position:absolute;display:block;left:10.24%;top:19.27%;width:78.73%;height:6.09%;
+  margin:0;padding:0;background:url(art/v13-ald-ui/title_resources.webp) center/100% 100% no-repeat;
+  z-index:2;container-type:inline-size;
+}
+body:not(.land) #title.v13-title #tres span{
+  position:absolute;top:29%;height:42%;width:17%;justify-content:center;
+  font:700 clamp(12px,6.7cqw,22px)/1 var(--t);color:#ffe5b6;text-shadow:0 1.5px #4b2118,1px 0 #4b2118,-1px 0 #4b2118;display:grid;place-items:center;white-space:nowrap;letter-spacing:-.2px
+}
+body:not(.land) #title.v13-title #tres span img{display:none}
+body:not(.land) #title.v13-title #tres span:nth-child(1){left:15.7%}
+body:not(.land) #title.v13-title #tres span:nth-child(2){left:36.3%}
+body:not(.land) #title.v13-title #tres span:nth-child(3){left:59.2%}
+body:not(.land) #title.v13-title #tres span:nth-child(4){left:80.5%}
+body:not(.land) #title.v13-title #tres span[data-digits="3"]{font-size:clamp(11px,5.6cqw,20px)}
+body:not(.land) #title.v13-title #tres span[data-digits="4"]{font-size:clamp(9px,4.9cqw,17px)}
+body:not(.land) #title.v13-title .fila{
+  position:absolute;inset:37.54% auto auto 36.4%;width:22.98%;height:20.5%;display:block;transform:none;pointer-events:none;z-index:2
+}
+body:not(.land) #title.v13-title #thero{width:100%;height:100%;background:url(art/v13-ald-ui/title_hero.webp) center/100% 100% no-repeat;animation:none}
+body:not(.land) #title.v13-title #thero>.hero{visibility:hidden}
+body:not(.land) #title.v13-title .tmenu{position:absolute;inset:0;width:auto;height:auto;display:block;margin:0;padding:0;transform:none;pointer-events:none;z-index:4}
+body:not(.land) #title.v13-title .tmenu .mb{
+  position:absolute;background-position:center;background-size:100% 100%;background-repeat:no-repeat;border:0;border-image:none;box-shadow:none;min-height:0;margin:0;padding:0;
+  pointer-events:auto;font-size:0!important;color:transparent!important;text-shadow:none!important;overflow:hidden
+}
+body:not(.land) #title.v13-title .tmenu .mb .mi{display:none}
+body:not(.land) #title.v13-title .mb[data-m="vill"]{left:2.95%;top:61.73%;width:46.76%;height:9.5%;background-image:url(art/v13-ald-ui/title_vill.webp)}
+body:not(.land) #title.v13-title .mb[data-m="play"]{left:49.94%;top:61.73%;width:46.76%;height:9.5%;background-image:url(art/v13-ald-ui/title_hunt.webp)}
+body:not(.land) #title.v13-title .mb[data-m="eq"]{left:2.73%;top:71.12%;width:47.10%;height:9.56%;background-image:url(art/v13-ald-ui/title_equipment.webp)}
+body:not(.land) #title.v13-title .mb[data-m="tree"]{left:49.83%;top:70.78%;width:47.67%;height:9.94%;background-image:url(art/v13-ald-ui/title_tree.webp)}
+body:not(.land) #title.v13-title .mb[data-m="reset"]{left:35.15%;top:93.46%;width:29.92%;height:3.18%;background-image:url(art/v13-ald-ui/title_reset.webp)}
+body:not(.land) #title.v13-title .tplay{
+  position:absolute;inset:81.00% auto auto 6.71%;width:86.92%;height:11.85%;min-height:0;margin:0;padding:0;
+  background:url(art/v13-ald-ui/title_play.webp) center/100% 100% no-repeat;border:0;border-image:none;box-shadow:none;transform:none;z-index:5;
+  font-size:0!important;color:transparent!important;text-shadow:none!important
+}
+body:not(.land) #title.v13-title .tplay[data-resume="true"]{
+  background-image:url(art/v13-ald-ui/title_continue.webp);padding-left:24%;padding-right:7%;
+  font:700 clamp(17px,7vw,34px)/1 var(--t)!important;color:#3b1b0d!important;text-shadow:0 1px #ffd275!important;letter-spacing:-.4px
+}
+body:not(.land) #title.v13-title button:active{filter:brightness(1.12);transform:none}
+
+/* Portrait-only modal graphic system. All values/actions remain real DOM. */
+body:not(.land) #ov.v13-ald-ui{
+  --t:"Lilita One",V12Nunito,"Arial Black",sans-serif;--b:"Fredoka",V12Nunito,sans-serif;
+  --ink:#ffe5b4;--tx:#ffe5b4;--tx2:#dcb78f;--dim:#d6b794;
+  background:linear-gradient(#130c18a6,#170a17d9),url(art/bg_aldea_vertical_nuevo.webp) center/cover;
+  justify-content:flex-start!important;align-items:center;gap:5px;padding: max(7px,env(safe-area-inset-top)) 10px max(8px,env(safe-area-inset-bottom));box-sizing:border-box;
+  color:#ffe5b4;font:700 14px/1.18 var(--b);overflow-y:auto;overscroll-behavior:contain
+}
+body:not(.land) #ov.v13-ald-ui>h2:first-child{
+  flex:none;height:clamp(62px,10.5vh,92px);width:min(94%,390px);margin:0 auto!important;background-position:center;background-size:contain;background-repeat:no-repeat;
+  color:transparent!important;font-size:0!important;text-shadow:none!important;overflow:hidden;text-indent:-10000px
+}
+body:not(.land) #ov.v13-equipment>h2:first-child{background-image:url(art/v13-ald-ui/header_equipment.webp)}
+body:not(.land) #ov.v13-tree>h2:first-child{background-image:url(art/v13-ald-ui/header_tree.webp)}
+body:not(.land) #ov.v13-mats>h2:first-child{background-image:url(art/v13-ald-ui/header_mats.webp)}
+body:not(.land) #ov.v13-ald-ui .pan{
+  color:#ffe6b5;background:#46261c;border:1px solid transparent;
+  border-image:url(art/v13-ald-ui/wood_panel.webp) 53 60 53 60 fill/15px 19px stretch;
+  padding:13px 14px;box-shadow:none
+}
+body:not(.land) #ov.v13-ald-ui h3{
+  color:#ffdc9f;font:700 clamp(15px,4.5vw,21px)/1.06 var(--t);margin:0;letter-spacing:0;text-shadow:0 1.5px #3d1c12;
+}
+body:not(.land) #ov.v13-ald-ui p{color:#ffe4b1;font:700 13px/1.18 var(--b);margin:4px 0;text-shadow:0 1px #3b1a15}
+body:not(.land) #ov.v13-ald-ui .btn, body:not(.land) #ov.v13-ald-ui .big{
+  min-height:40px;min-width:76px;padding:3px 12px;border:0;border-image:none;
+  font:700 14px/1.06 var(--t);color:#ffe7b7;text-shadow:0 1.5px #3b2115;background:none;border:1px solid transparent;border-image:url(art/v13-ald-ui/wood_panel.webp) 53 60 53 60 fill/12px 17px stretch;filter:none
+}
+body:not(.land) #ov.v13-ald-ui .btn.cy,body:not(.land) #ov.v13-ald-ui .big{border:0;border-image:none;background-image:url(art/ui_gold_n.webp);background-position:center;background-size:100% 100%;background-repeat:no-repeat;color:#4c2412;text-shadow:0 1px #ffdd86}
+body:not(.land) #ov.v13-ald-ui .btn:disabled{border:0;border-image:none;background-image:url(art/v12/upgrade_gray.webp);background-position:center;background-size:100% 100%;background-repeat:no-repeat;color:#b9aa98;text-shadow:0 1px #3a271d;filter:none;opacity:.9}
+body:not(.land) #ov.v13-ald-ui button:active:not(:disabled){filter:brightness(1.13)}
+body:not(.land) #ov.v13-ald-ui .loot{gap:12px;align-items:center;justify-content:center;margin:0;flex-wrap:nowrap}
+body:not(.land) #ov.v13-ald-ui .loot span,body:not(.land) #ov.v13-ald-ui .cost span{font:700 13px/1 var(--t);gap:3px;white-space:nowrap}
+body:not(.land) #ov.v13-ald-ui .loot img,body:not(.land) #ov.v13-ald-ui .cost img{width:18px;height:18px;object-fit:contain}
+body:not(.land) #ov.v13-ald-ui .cost{gap:4px 7px;margin:3px 0;align-items:center;justify-content:center;flex-wrap:wrap}
+
+/* Inventory as a compact 2×2 loadout and a real 7-column item tray. */
+body:not(.land) #ov.v13-equipment{gap:5px}
+body:not(.land) #ov.v13-equipment>h2:first-child{height:clamp(59px,9.5vh,84px)}
+body:not(.land) #ov.v13-equipment>.loot{width:min(100%,390px);min-height:25px;max-height:34px;padding:5px 10px;background:url(art/v13-ald-ui/wood_panel.webp) center/100% 100% no-repeat}
+body:not(.land) #ov.v13-equipment .inv{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"doll detail" "bag bag" "craft craft";
+ width:min(100%,430px);gap:7px;margin:0;align-items:stretch;justify-items:stretch;flex:0 0 auto
+}
+body:not(.land) #ov.v13-equipment .inv>.v13-doll{grid-area:doll;min-width:0;padding:12px 8px 12px;min-height:200px;order:0}
+body:not(.land) #ov.v13-equipment .inv>.detp{grid-area:detail;min-width:0;padding:11px 10px;order:0;display:flex;align-items:center;gap:4px;justify-content:flex-start}
+body:not(.land) #ov.v13-equipment .inv>.bagp{grid-area:bag;grid-column:1/-1;grid-row:2;order:0;padding:13px 12px;min-height:154px}
+body:not(.land) #ov.v13-equipment .inv>.craft{grid-area:craft;grid-column:1/-1;grid-row:3;order:0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+body:not(.land) #ov.v13-equipment .inv .doll{grid-template-columns:1fr 39% 1fr;gap:4px 2px;min-height:126px;align-content:center}
+body:not(.land) #ov.v13-equipment .doll>.hero{width:100%!important;height:112px!important;grid-column:2;grid-row:1/3;align-self:center;justify-self:center;max-width:100%!important}
+body:not(.land) #ov.v13-equipment .doll>.hero img{width:100%;height:100%;object-fit:contain;max-width:none}
+body:not(.land) #ov.v13-equipment .sl{font-size:10px;line-height:1.03;gap:2px;color:#ffe1ad;text-shadow:0 1px #3d231a}
+body:not(.land) #ov.v13-equipment .it{
+ position:relative;width:43px;height:43px;margin:0;padding:0;background-size:contain;background-position:center;background-repeat:no-repeat;background-color:#20142b;
+ border:3px solid transparent;border-image:url(art/v13-ald-ui/slot.webp) 55/7px stretch;box-shadow:none;border-radius:9px;isolation:isolate;overflow:visible
+}
+body:not(.land) #ov.v13-equipment .sl>div.it{background:url(art/v13-ald-ui/slot.webp) center/100% 100% no-repeat;border-image:none;border:0}
+body:not(.land) #ov.v13-equipment .it.no{filter:grayscale(.72) brightness(.50)}
+body:not(.land) #ov.v13-equipment .it.r0{background-color:#233450}
+body:not(.land) #ov.v13-equipment .it.r1{background-color:#4a275e}
+body:not(.land) #ov.v13-equipment .it.r2{background-color:#684421}
+body:not(.land) #ov.v13-equipment .it.sel{box-shadow:0 0 0 1.5px #ffcf55,0 0 9px #ffb83185;filter:none}
+body:not(.land) #ov.v13-equipment .it.no.sel{filter:grayscale(.45) brightness(.78);box-shadow:0 0 0 1.5px #ffcf55,0 0 9px #ffb83185}
+body:not(.land) #ov.v13-equipment .it.on::before{content:"";position:absolute;left:-5px;top:-5px;width:17px;height:17px;background:url(art/v13-ald-ui/check.webp) center/100% 100% no-repeat;border-radius:3px;z-index:3}
+body:not(.land) #ov.v13-equipment .it.on::after{display:none}
+body:not(.land) #ov.v13-equipment .it i{right:-2px;bottom:-2px;z-index:4;padding:1px 3px;background:#382016;border:1px solid #9d7751;border-radius:4px;font:700 9px/1 var(--t)}
+body:not(.land) #ov.v13-equipment .bag{
+ display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;justify-content:stretch;align-items:center;justify-items:center;margin:7px 0 2px
+}
+body:not(.land) #ov.v13-equipment .bag .it{width:100%;height:auto;aspect-ratio:1;margin:0}
+body:not(.land) #ov.v13-equipment .bagp h3{font-size:17px;line-height:1.05;text-align:center}
+body:not(.land) #ov.v13-equipment .leg{gap:2px 7px;font:700 10px/1.1 var(--b);margin:5px 0 0}
+body:not(.land) #ov.v13-equipment .leg span::before{width:6px;height:6px;margin-right:3px}
+body:not(.land) #ov.v13-equipment .sts{display:flex;flex-direction:column;gap:2px;margin-top:7px;color:#ffe6b8;font-size:11px;line-height:1.12}
+body:not(.land) #ov.v13-equipment .sts div{padding:3px 2px;border-top:1px solid #bc82465c}
+body:not(.land) #ov.v13-equipment .sts b{font:700 14px/1 var(--t);color:#ffd47f}
+body:not(.land) #ov.v13-equipment .detp h3{font-size:clamp(14px,4.0vw,18px);text-wrap:balance;margin:0}
+body:not(.land) #ov.v13-equipment .det .pic{
+ width:58px;height:58px;flex:none;border:1px solid transparent;border-image:url(art/v13-ald-ui/slot.webp) 55/9px stretch;
+ background-color:#25182c;background-size:contain;box-shadow:none;border-radius:9px
+}
+body:not(.land) #ov.v13-equipment .det .pic.locked{filter:grayscale(.5) brightness(.5)}
+body:not(.land) #ov.v13-equipment .detp>b{font:700 11px/1.12 var(--b);color:#f4c980}
+body:not(.land) #ov.v13-equipment .detp>p{font-size:12px;line-height:1.12;margin:0;max-width:100%}
+body:not(.land) #ov.v13-equipment .detp>.up{color:#a8e27c}
+body:not(.land) #ov.v13-equipment .detp>.btn{min-height:32px;width:90%;font-size:12px;margin:0;padding:3px 8px}
+body:not(.land) #ov.v13-equipment .detp .cost{margin:0;font-size:10px}
+body:not(.land) #ov.v13-equipment .craft .pan{padding:13px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:11px;line-height:1.06;min-height:122px}
+body:not(.land) #ov.v13-equipment .craft .pan>div:first-child{flex:auto;width:100%}
+body:not(.land) #ov.v13-equipment .craft b{font:700 14px/1.05 var(--t);color:#ffcf8b;margin-bottom:2px}
+body:not(.land) #ov.v13-equipment .craft .cost span{font-size:12px}
+body:not(.land) #ov.v13-equipment .craft .btn{min-height:32px;width:86%;font-size:12px}
+body:not(.land) #ov.v13-equipment>#ovx{margin-top:auto;min-height:44px;flex:none;width:54%;max-width:240px;border:0;border-image:none;background:url(art/ui_gold_n.webp) center/100% 100% no-repeat;color:#472411;text-shadow:0 1px #ffcf83}
+
+/* The passives and active abilities share the same actual skill-tree art. */
+body:not(.land) #ov.v13-tree{gap:6px}
+body:not(.land) #ov.v13-tree>h2:first-child{height:clamp(61px,9.5vh,85px)}
+body:not(.land) #ov.v13-tree .tabs{width:min(94%,390px);gap:6px;justify-content:stretch;margin:0}
+body:not(.land) #ov.v13-tree .tabs .btn{flex:1;min-height:45px;font-size:15px}
+body:not(.land) #ov.v13-tree .trw{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;width:min(100%,430px);gap:9px;margin:0}
+body:not(.land) #ov.v13-tree .tree{
+ position:relative;margin:0 auto;width:calc(100% - 10px);height:min(49vh,430px);min-height:290px;flex:none;border:1px solid transparent;
+ border-image:url(art/v13-ald-ui/wood_panel.webp) 37 46 37 46/14px 17px stretch;
+ background:linear-gradient(#130c1b91,#140c17aa),url(art/bg_bosque_vertical_nuevo.webp) center/cover;border-radius:10px;box-shadow:none;
+}
+body:not(.land) #ov.v13-tree .tree.hab{background-image:linear-gradient(#1a0f238a,#140b19b8),url(art/bg_volcan_vertical_nuevo.webp)}
+body:not(.land) #ov.v13-tree .tree::before{content:"";position:absolute;inset:6% 9%;background:url(art/v13-ald-ui/sacred_tree.webp) center/contain no-repeat;opacity:.94;pointer-events:none;z-index:0}
+body:not(.land) #ov.v13-tree .tree.hab::before{background-image:url(art/v13-ald-ui/spirit.webp);opacity:.76}
+body:not(.land) #ov.v13-tree .tree svg{z-index:1;pointer-events:none}
+body:not(.land) #ov.v13-tree .tree line{stroke:#2c1b15;stroke-width:8;opacity:.85}
+body:not(.land) #ov.v13-tree .tree line.a{stroke:#806752;stroke-width:3;opacity:1}
+body:not(.land) #ov.v13-tree .tree line.a.nx{stroke:#ffdc82;stroke-width:3;stroke-dasharray:4 9;filter:drop-shadow(0 1px #5d331a)}
+body:not(.land) #ov.v13-tree .tree line.a.on{stroke:var(--c);stroke-width:4;filter:drop-shadow(0 0 3px #ff9e2b)}
+body:not(.land) #ov.v13-tree .tn{
+ width:clamp(39px,12vw,51px);height:clamp(39px,12vw,51px);min-height:0;padding:0;position:absolute;z-index:2;background:url(art/v13-ald-ui/medallion_idle.webp) center/100% 100% no-repeat;
+ border:0;border-radius:50%;box-shadow:none;display:grid;place-items:center
+}
+body:not(.land) #ov.v13-tree .tn.ok,body:not(.land) #ov.v13-tree .tn.on{background-image:url(art/v13-ald-ui/medallion_on.webp);filter:drop-shadow(0 0 3px #e6a342)}
+body:not(.land) #ov.v13-tree .tn.lock{filter:saturate(.55) brightness(.70)}
+body:not(.land) #ov.v13-tree .tn:not(.cen)>img{width:54%;height:auto;max-height:56%;object-fit:contain;image-rendering:auto}
+body:not(.land) #ov.v13-tree .tn.cen{
+ width:clamp(58px,17vw,73px);height:clamp(58px,17vw,73px);background-image:url(art/v13-ald-ui/medallion_on.webp);filter:drop-shadow(0 0 6px #f5a44c);z-index:4
+}
+body:not(.land) #ov.v13-tree .tn.cen .hero{position:relative;width:46%!important;height:64%!important;max-width:none}
+body:not(.land) #ov.v13-tree .tn.cen .hero img{width:100%;height:100%;object-fit:contain}
+body:not(.land) #ov.v13-tree .tn.sel::after{content:"";display:block;position:absolute;inset:2px;border:2px solid #fff0b0;border-radius:50%;filter:drop-shadow(0 0 4px #ffca58);pointer-events:none}
+body:not(.land) #ov.v13-tree .tn i{font:700 10px/1 var(--t);bottom:-5px;padding:2px 5px;background:#3b2018;border:1px solid #b98a51;z-index:4;border-radius:6px;color:#ffe4b7}
+body:not(.land) #ov.v13-tree .hab .tn:not(.cen){border:3px solid transparent;border-image:url(art/v13-ald-ui/slot.webp) 55/6px stretch;background-size:cover;background-position:center;border-radius:10px}
+body:not(.land) #ov.v13-tree .hab .tn:not(.cen).sel::after{border-radius:9px}
+body:not(.land) #ov.v13-tree .hab .tn:not(.cen).ok{box-shadow:0 0 0 1.5px #ffcf55}
+body:not(.land) #ov.v13-tree .tinfo{min-height:155px;padding:13px 13px 11px;display:flex;flex-direction:column;gap:4px;justify-content:center}
+body:not(.land) #ov.v13-tree .tinfo h3{font-size:19px}
+body:not(.land) #ov.v13-tree .tinfo p{font-size:14px;line-height:1.15;text-wrap:balance}
+body:not(.land) #ov.v13-tree .tinfo #tbuy,body:not(.land) #ov.v13-tree .tinfo #useSkill{width:58%;min-height:40px}
+body:not(.land) #ov.v13-tree .tinfo #ovx{width:47%;margin-top:3px;min-height:39px}
+body:not(.land) #ov.v13-tree .tinfo .loot{margin:4px 0;min-height:19px}
+
+/* Card mat collectible gallery. Real artwork and visible locked/equipped states. */
+body:not(.land) #ov.v13-mats{gap:8px}
+body:not(.land) #ov.v13-mats>p{margin:0 8px 4px;max-width:390px;font-size:13px;text-wrap:balance;line-height:1.18}
+body:not(.land) #ov.v13-mats .matChoices{width:min(100%,430px);display:flex;flex-direction:column;gap:10px;margin:0}
+body:not(.land) #ov.v13-mats .matChoice{
+ position:relative;width:100%;padding:17px 15px 20px;min-height:clamp(138px,19vh,170px);display:grid;grid-template-columns:1fr;grid-template-rows:1fr auto auto;gap:5px;justify-items:center;background:#48281e; color:#ffe1ac;
+ border:1px solid transparent;border-image:url(art/v13-ald-ui/wood_panel.webp) 37 46 37 46 fill/15px 20px stretch;border-radius:0;box-shadow:none
+}
+body:not(.land) #ov.v13-mats .matChoice img{width:100%;height:auto;max-height:76px;object-fit:contain;border:0;filter:none;display:block}
+body:not(.land) #ov.v13-mats .matChoice b{font:700 17px/1.1 var(--t);color:#ffdfaa}
+body:not(.land) #ov.v13-mats .matChoice span{font:700 12px/1.1 var(--b);color:#e0bb85}
+body:not(.land) #ov.v13-mats .matChoice:disabled{opacity:.78;filter:saturate(.58)}
+body:not(.land) #ov.v13-mats .matChoice:disabled img{filter:brightness(.62)}
+body:not(.land) #ov.v13-mats .matChoice.selected{filter:drop-shadow(0 0 6px #ffc24499);outline:1.5px solid #e8af37;outline-offset:-5px}
+body:not(.land) #ov.v13-mats .matChoice.selected::after{content:"";position:absolute;top:8px;right:13px;width:29px;height:29px;background:url(art/v13-ald-ui/check.webp) center/contain no-repeat;filter:drop-shadow(0 1px 2px #25171c)}
+body:not(.land) #ov.v13-mats .matChoice.selected span{color:#acde79}
+body:not(.land) #ov.v13-mats #backMat{width:56%;max-width:230px;min-height:48px;margin-top:auto;margin-bottom:3vh}
+
+/* Graphic settings and onboarding. Fixed labels are sprite-backed; sound remains live. */
+body:not(.land) #ov.v13-settings{justify-content:center!important}
+body:not(.land) #ov.v13-settings .box{width:min(100%,400px);gap:5px;margin:0;padding:15px 18px 17px}
+body:not(.land) #ov.v13-settings .box::before{display:none}
+body:not(.land) #ov.v13-settings .box h2{width:100%;height:78px;color:transparent;font-size:0!important;text-indent:-10000px;background:url(art/v13-ald-ui/header_settings.webp) center/contain no-repeat;margin:0 0 3px;overflow:hidden;text-shadow:none}
+body:not(.land) #ov.v13-settings .box .btn{width:94%;min-height:49px;font-size:15px}
+body:not(.land) #ov.v13-settings #ovx{width:55%;margin-top:3px;border:0;border-image:none;background:url(art/ui_gold_n.webp) center/100% 100% no-repeat;color:#4c2412;text-shadow:0 1px #ffe09a}
+body:not(.land) #ov.v13-intro{justify-content:center!important}
+body:not(.land) #ov.v13-intro .uxIntro{width:min(100%,420px);margin:0;padding:16px 17px 19px;gap:7px;display:flex}
+body:not(.land) #ov.v13-intro .uxIntro::before{display:none}
+body:not(.land) #ov.v13-intro .uxIntro h2{font:700 clamp(22px,6vw,29px)/1.05 var(--t);color:#ffde9c;text-shadow:0 2px #462414;margin:0;text-wrap:balance}
+body:not(.land) #ov.v13-intro .uxIntro .storyArt{width:100%;height:min(26vh,215px);object-fit:cover;border:1px solid #b78d58;border-radius:9px}
+body:not(.land) #ov.v13-intro .uxIntro p{width:100%;font:700 13px/1.2 var(--b);text-align:left;padding:10px 11px;background:none;border:1px solid transparent;border-image:url(art/v13-ald-ui/wood_panel.webp) 53 60 53 60 fill/9px 13px stretch;margin:0;text-wrap:pretty}
+body:not(.land) #ov.v13-intro .uxIntro p b{color:#ffcf76}
+body:not(.land) #ov.v13-intro .uxIntro #uxIntroOk{min-height:48px;width:80%;font-size:18px}
+body:not(.land) #ov.v13-reset{justify-content:center!important;gap:10px}
+body:not(.land) #ov.v13-reset>h2:first-child{font:700 25px/1.1 var(--t)!important;color:#ffb385!important;text-indent:0;background:url(art/v13-ald-ui/wood_panel.webp) center/100% 100% no-repeat;height:68px;display:grid;place-items:center;margin:0}
+body:not(.land) #ov.v13-reset>p{max-width:95%;font-size:14px;padding:13px 18px;background:url(art/v13-ald-ui/wood_panel.webp) center/100% 100% no-repeat;text-wrap:balance}
+body:not(.land) #ov.v13-reset #rsy{border:0;border-image:none;background:url(art/u_red.webp) center/100% 100% no-repeat;color:#fff0e2}
+@media(max-height:760px) and (orientation:portrait){
+ body:not(.land) #ov.v13-equipment>h2:first-child{height:54px}
+ body:not(.land) #ov.v13-equipment .inv .doll{min-height:108px}
+ body:not(.land) #ov.v13-equipment .doll>.hero{height:88px!important}
+ body:not(.land) #ov.v13-equipment .it{width:37px;height:37px}
+ body:not(.land) #ov.v13-equipment .inv .pan{padding:10px 7px}
+ body:not(.land) #ov.v13-tree .tree{height:39vh;min-height:275px}
+ body:not(.land) #ov.v13-mats .matChoices{gap:7px}
+ body:not(.land) #ov.v13-mats .matChoice{padding:11px 13px 8px}
+ body:not(.land) #ov.v13-settings .box .btn{min-height:44px}
+}
+/* ===== V13_ALD_UI_END ===== */

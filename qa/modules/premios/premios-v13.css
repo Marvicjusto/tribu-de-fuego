@@ -1,0 +1,180 @@
+/* V13 · Módulo de premios e historia (vertical únicamente) */
+.v13p-caption,.v13p-confirm,.v13p-examine,.v13p-count{display:none!important}
+@media (orientation:portrait){
+ #ov.altarReward.on,#ov.gearView.on,#ov.runSummary.on,#ov.rewardFinish.on,#ov.immersiveStory.on{--b:V12Nunito,"Fredoka",sans-serif;--t:"Lilita One",V12Nunito,sans-serif;color:#ffe3af;background:#1b101c;padding:0 max(0px,var(--sl)) max(0px,var(--sb));overflow:auto;justify-content:safe start;align-items:center;isolation:isolate}
+ #ov.altarReward.on{background:#201927 url(art/reward_altar.webp) center/cover no-repeat;gap:0;}
+ #ov.altarReward .rewardSummary{width:100%;max-width:520px;margin:0!important;flex:none;display:flex;flex-flow:column;align-items:center;padding:8px 9px 7px;gap:3px;background:linear-gradient(0deg,#23151bcc,#24151aee),url(art/v13-premios/wood_tile.webp);border-bottom:4px solid #6c3923}
+ #ov.altarReward .rewardSummary .rewardEyebrow{color:#edc978;font-size:10px;letter-spacing:1.5px}
+ #ov.altarReward .rewardSummary .themedTitle{width:fit-content;max-width:76%;margin:0 auto!important}
+ #ov.altarReward .rewardSummary .themedTitle img{max-height:41px;max-width:100%}
+ #ov.altarReward .rewardSummary h2:not(.themedTitle){font:700 22px/1.06 var(--t);margin:2px 0;color:#ffe3a1;text-shadow:0 2px #211019}
+ #ov.altarReward .rewardSummary .fightStats,#ov.altarReward .rewardSummary>p{font-size:11px;line-height:1.12;margin:0}
+ #ov.altarReward .rewardSummary .tag{color:#ffd780}
+ #ov.altarReward .lootLabel{font:700 9px/1.1 var(--b);margin:3px auto 1px;color:#edc77c;letter-spacing:.9px}
+ #ov.altarReward .loot.earned{flex-wrap:nowrap;gap:4px;max-width:94%;width:100%}
+ #ov.altarReward .loot .earnedChip{border-image:url(art/ui_menu_v6.webp) 36 40 fill/8px 10px stretch;padding:3px 4px;min-width:54px}
+ #ov.altarReward .earnedChip img{width:20px!important;height:20px!important}
+ #ov.altarReward .earnedChip b{font:700 16px/1 var(--t)}
+ #ov.altarReward .earnedChip small{font-size:8px}
+ #ov.altarReward .rewardSummary:has(.title-tesoro){background:url(art/story_treasure.webp) 14px center/91px auto no-repeat,linear-gradient(0deg,#24151bee,#22131cde),url(art/v13-premios/wood_tile.webp);padding-left:106px;min-height:108px}
+ #ov.altarReward .rewardPick.altarPick{width:min(100%,540px);max-width:none;flex:1 0 auto;height:auto;min-height:0;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:5px;padding:4px 5px 8px;background:linear-gradient(0deg,#12111c 0%,#12111c00 23%,transparent 77%,#17121caa 100%),url(art/reward_altar.webp) center 22%/100% auto no-repeat;border-radius:0;box-shadow:none;overflow:visible}
+ #ov.altarReward .altarPick::before{display:none}
+ #ov.altarReward .altarPick::after{content:"";position:absolute;left:0;right:0;top:38%;height:24%;z-index:-1;background:url(art/v13-premios/altar.webp) center/100% 100% no-repeat;mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);pointer-events:none}
+ #ov.altarReward .altarPick .rewardLabel{position:static;display:flex;align-items:center;justify-content:center;gap:0;width:100%;padding:3px 0 2px}
+ #ov.altarReward .rewardLabel .themedTitle{display:none}
+ #ov.altarReward .altarPick .rewardLabel>b{display:block;font-size:0;line-height:0;width:min(95%,390px);height:clamp(73px,11vh,105px);background:url(art/v13-premios/title_cards.webp) center/contain no-repeat}
+ #ov.altarReward .rewardLabel>small{font:700 12px/1.1 var(--b);color:#ffde9d;background:url(art/ui_menu_v6.webp) center/100% 100% no-repeat;padding:5px 15px;margin:-4px 0 0}
+ #ov.altarReward .altarPick .rewardCards,#ov.altarReward .altarPick .rewardCards:has(>button:nth-child(4)){position:relative;left:auto;right:auto;bottom:auto;flex:0 0 auto;width:100%;padding:5px 3px 0;gap:3px;display:flex;flex-wrap:nowrap!important;justify-content:center;align-items:flex-end;margin:clamp(12px,2.4vh,25px) auto 0}
+ #ov.altarReward .rewardCards>button{--cw:min(30vw,140px);margin:0;padding:0;gap:2px;transition:transform .14s ease,filter .14s}
+ #ov.altarReward .rewardCards:has(>button:nth-child(4))>button{--cw:min(22.4vw,111px)}
+ #ov.altarReward .rewardCards>button .card{filter:drop-shadow(0 4px 2px #1c1113)}
+ #ov.altarReward .rewardCards>button.v13p-chosen{transform:translateY(-8px);filter:none}
+ #ov.altarReward .rewardCards>button.v13p-chosen .card{filter:drop-shadow(0 0 5px #ffcf55) drop-shadow(0 4px 2px #1c1113)}
+ #ov.altarReward .rewardCards>button.v13p-chosen::before{content:"▼";position:absolute;left:0;right:0;top:-17px;z-index:2;color:#ffd35b;font-size:17px;line-height:1;text-shadow:0 1px #59200d,0 0 6px #ff9c2e}
+ #ov.altarReward .rewardRarity{font-size:9px;padding:3px 5px;background:#241822e8}
+ #ov.altarReward .v13p-caption{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:55px;width:min(92%,390px);margin:auto 0 0;gap:4px;z-index:2;border:8px solid transparent;border-image:url(art/ui_menu_v6.webp) 36 40 fill/13px 15px stretch;padding:5px 7px;text-align:center;color:#ffefcf}
+ #ov.altarReward .v13p-caption b{font:700 16px/1.15 var(--t);color:#ffdfa2;letter-spacing:.1px}
+ #ov.altarReward .v13p-caption small{font:700 11px/1.18 var(--b);color:#d7b884}
+ #ov.altarReward .offerActions{position:static;z-index:2;display:flex;flex-wrap:wrap;gap:3px;align-items:center;justify-content:center;width:100%;padding:2px 0;margin:0}
+ #ov.altarReward .v13p-confirm{display:block!important;flex:0 0 100%;width:100%;max-width:none;height:clamp(64px,9vh,80px);font-size:0;border:0;background:url(art/v13-premios/btn_add.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px #150b12)}
+ #ov.altarReward .v13p-confirm:disabled{filter:grayscale(.65) brightness(.58);opacity:.85}
+ #ov.altarReward .v13p-examine{display:block!important}
+ #ov.altarReward .v13p-examine:disabled{opacity:.45}
+ #ov.altarReward .offerActions .secondaryAction{min-height:37px;padding:0 9px;font:700 11px/1 var(--b);color:#f9dfae;border:none;background:transparent;text-decoration:none;box-shadow:none}
+ #ov.altarReward .offerActions .skip{font-size:12px;text-decoration:underline;text-underline-offset:3px}
+ #ov.altarReward .v13p-count{display:block!important;font:700 12px/1.1 var(--t);padding:6px 18px;background:url(art/ui_menu_v6.webp) center/100% 100% no-repeat;color:#ffe1a7;z-index:2}
+ /* New equipment: the illustration contains only scenery, never the actual item or player. */
+ #ov.gearView.on{justify-content:safe start;background:#1e121b url(art/v13-premios/wood_tile.webp) center/auto repeat}
+ #ov.gearView .gearPrize{width:min(100%,540px);min-height:100%;margin:0;display:flex;flex-direction:column;gap:0;border:0;border-radius:0;background:#21141c;overflow:hidden}
+ #ov.gearView .gearPrizeArt{position:relative;width:100%;height:clamp(355px,52vh,480px);min-height:0;padding:0;display:block;background:#321c29 url(art/v13-premios/sanctuary.webp) center/cover no-repeat;overflow:hidden}
+ #ov.gearView .gearPrizeArt .rewardEyebrow{position:absolute;left:4%;right:4%;top:5px;z-index:4;font-size:0!important;display:block;height:clamp(90px,14vh,130px);background:url(art/v13-premios/title_item.webp) center/contain no-repeat;color:transparent}
+ #ov.gearView .gearIcon{position:absolute;z-index:3;left:60%;top:46%;transform:translate(-50%,-50%);width:clamp(100px,34vw,152px);height:clamp(100px,34vw,152px);min-width:0;min-height:0;padding:0;border:0;border-radius:0;box-shadow:none;background:radial-gradient(circle,#ffcf6344,transparent 72%);display:grid;place-items:center;filter:drop-shadow(0 0 13px #ffbf4f)}
+ #ov.gearView .gearIcon img{width:92%!important;height:92%!important;max-width:none;max-height:none;object-fit:contain;image-rendering:pixelated}
+ #ov.gearView .gearHero{position:absolute;left:3%;bottom:5%;z-index:2;width:41%;height:46%;display:flex;align-items:flex-end;justify-content:flex-start;pointer-events:none}
+ #ov.gearView .gearHero::before{content:"";position:absolute;left:2%;right:5%;bottom:2%;height:10%;background:radial-gradient(ellipse,#120c10bb,transparent 70%);border-radius:50%}
+ #ov.gearView .gearHero .hero{max-height:none!important;max-width:100%;transform:scale(.79);transform-origin:bottom left}
+ #ov.gearView .gearPrizeBody{flex:1;display:flex;flex-flow:column;padding:12px 13px max(12px,var(--sb));gap:12px;justify-content:center;background:linear-gradient(0deg,#1c1118 0%,#302018 65%,#22151a),url(art/v13-premios/wood_tile.webp)}
+ #ov.gearView .gearPrizeBody>.rewardEyebrow{text-align:center;color:#efc679;font-size:11px}
+ #ov.gearView .gearPrizeBody h2{text-align:center;min-height:63px;display:grid;place-items:center;font:700 clamp(22px,6.4vw,29px)/1.15 var(--t);padding:9px 12px;border:9px solid transparent;border-image:url(art/ui_menu_v6.webp) 36 40 fill/15px 18px stretch;background:none;color:#ffe4ac;text-shadow:0 2px #26141c}
+ #ov.gearView .chapterOutcome{padding:7px 13px;gap:3px;text-align:center;border:7px solid transparent;border-image:url(art/ui_menu_v6.webp) 36 40 fill/11px 15px stretch;background:none}
+ #ov.gearView .chapterOutcome span{font:700 10px/1 var(--b);color:#f3cb85}
+ #ov.gearView .chapterOutcome b{font:700 17px/1.15 var(--b);color:#fff0c6}
+ #ov.gearView .gearActions{gap:9px}
+ #ov.gearView .gearActions #eqn,#ov.rewardFinish .primaryAction,#ov.immersiveStory .sceneContinue,#ov.immersiveStory .sceneWordAction{min-height:62px;border:0;border-radius:0;background:url(art/ui_turn_v6.webp) center/100% 100% no-repeat;color:#3c190a;box-shadow:none;text-shadow:0 1px #ffe3a366;font:700 clamp(16px,4.5vw,19px)/1 var(--t);text-decoration:none;text-transform:uppercase}
+ #ov.gearView .gearActions #kp{min-height:48px;border:0;background:url(art/ui_menu_v6.webp) center/100% 100% no-repeat;color:#ffead0;box-shadow:none;font:700 15px/1.1 var(--b)}
+ /* Run completion + defeat: illustrated report, actual dynamic stats via separate badges. */
+ #ov.runSummary.on{justify-content:safe start;background:#1a1118 url(art/v13-premios/wood_tile.webp) center/auto repeat}
+ #ov.runSummary .sceneChapter{width:min(100%,540px);margin:0!important;border:0;border-radius:0;overflow:visible;background:#2a1720;box-shadow:none}
+ #ov.runSummary .chapterArt{width:100%;position:relative;max-height:none}
+ #ov.runSummary .chapterArt .storyArt{height:clamp(220px,34vh,315px);object-fit:cover;object-position:center 45%;margin:0}
+ #ov.runSummary .chapterBadge{position:absolute;left:50%;top:10px;bottom:auto;transform:translateX(-50%);white-space:nowrap;padding:9px 18px 10px;font:700 11px/1 var(--t);letter-spacing:1px;background:url(art/ui_menu_v6.webp) center/100% 100% no-repeat;border:0;text-shadow:0 2px #190f14}
+ #ov.runSummary .chapterBody{position:relative;margin-top:-9px;gap:7px;padding:9px 10px max(12px,var(--sb));background:linear-gradient(#3f2725f0,#21131bed),url(art/v13-premios/wood_tile.webp);border:7px solid transparent;border-image:url(art/ui_menu_v6.webp) 36 40/10px 12px stretch;border-bottom:0;min-width:0}
+ #ov.runSummary .chapterBody .themedTitle{justify-content:center;align-items:center;margin:0!important;min-height:0}
+ #ov.runSummary .chapterBody .themedTitle img{max-height:64px;max-width:94%;width:auto}
+ #ov.runSummary .title-caceria img{max-height:70px;max-width:min(100%,260px)}
+ #ov.runSummary .chapterCopy{font:700 13px/1.25 var(--b);text-align:center;margin:0;background:#382023;border:3px solid transparent;border-image:url(art/ui_menu_v6.webp) 36 40/7px 9px stretch;padding:7px;color:#ffe3af}
+ #ov.runSummary .runStats{padding:7px 0 0;gap:5px;border:0}
+ #ov.runSummary .runStats span{position:relative;padding:15px 3px 5px;background:url(art/ui_menu_v6.webp) center/100% 100% no-repeat;color:#ffe6bd;font:700 10px/1.12 var(--b);min-height:66px}
+ #ov.runSummary .runStats span::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);width:44px;height:31px;background:center/contain no-repeat;filter:drop-shadow(0 2px #170d10)}
+ #ov.runSummary .runStats span:nth-child(1)::before{background-image:url(art/v13-premios/stat_victory.webp)}
+ #ov.runSummary .runStats span:nth-child(2)::before{background-image:url(art/v13-premios/stat_steps.webp)}
+ #ov.runSummary .runStats span:nth-child(3)::before{background-image:url(art/v13-premios/stat_cards.webp)}
+ #ov.runSummary .runStats b{font:700 22px/1 var(--t);color:#ffe5ac;text-shadow:0 2px #2a1619}
+ #ov.runSummary .lootLabel{display:block;width:100%;min-height:38px;font-size:0;background:url(art/v13-premios/title_loot.webp) center/contain no-repeat;margin:0}
+ #ov.runSummary .loot.earned{margin-top:-2px;gap:4px;align-items:stretch}
+ #ov.runSummary .loot .earnedChip{background:none;border:5px solid transparent;border-image:url(art/ui_menu_v6.webp) 36 40 fill/9px 12px stretch;padding:4px 2px}
+ #ov.runSummary .loot .earnedChip img{width:22px!important;height:22px!important}
+ #ov.runSummary .earnedChip b{font:700 17px/1 var(--t);color:#ffdb79}
+ #ov.runSummary .earnedChip small{font:700 10px/1 var(--b);color:#ffeacd}
+ #ov.runSummary .chapterOutcome,#ov.runSummary .chapterNotice,#ov.runSummary .trailGoal{padding:8px 12px;margin:0;border:5px solid transparent;border-image:url(art/ui_menu_v6.webp) 36 40 fill/9px 12px stretch;background:none;color:#ffebbe;font:700 12px/1.25 var(--b);border-left-width:5px}
+ #ov.runSummary .chapterOutcome span{font-size:10px;color:#efc97a}
+ #ov.runSummary .chapterOutcome b{font:700 17px/1.1 var(--t);color:#ffdf91}
+ #ov.runSummary .trailGoal b{color:#ffd675}
+ #ov.runSummary #home{display:block;width:100%;min-height:69px;font-size:0!important;background:url(art/v13-premios/btn_home.webp) center/contain no-repeat;border:0;border-radius:0;box-shadow:none;margin:2px 0}
+ #ov.runSummary #home span{display:none}
+ #ov.rewardFinish.on{justify-content:center;background:linear-gradient(#18101b30,#1c101b9e),url(art/story_win.webp) center/cover no-repeat}
+ #ov.rewardFinish .bossSummary{border:10px solid transparent;border-image:url(art/ui_menu_v6.webp) 36 40 fill/16px 19px stretch;border-radius:0;background:none;padding:14px;width:min(94vw,460px);box-shadow:0 12px 25px #170d14}
+ #ov.rewardFinish .bossSummary .themedTitle img{max-height:80px}
+ #ov.rewardFinish .bossSummary .loot.earned .earnedChip{background:url(art/ui_menu_v6.webp) center/100% 100% no-repeat;border:0;padding:7px}
+ #ov.rewardFinish .primaryAction{width:100%;min-height:61px}
+ /* Narrative scene: full-width illustration, compact wood inscription and real hotspots. */
+ #ov.immersiveStory.on{background:#1b121b url(art/v13-premios/wood_tile.webp) center/auto repeat}
+ #ov.immersiveStory .immersiveFrame{width:min(100%,540px);min-height:100%;margin:0!important;display:flex;flex-flow:column;justify-content:flex-start;overflow:visible;background:#24161c}
+ #ov.immersiveStory .sceneVisual{width:100%;height:auto;aspect-ratio:1;flex:none}
+ #ov.immersiveStory .sceneVisual>.storyArt{object-fit:contain}
+ #ov.immersiveStory .sceneDialogue{position:relative;flex:1;margin-top:-7px;min-height:0;background:linear-gradient(#3e2725f0,#24141bed),url(art/v13-premios/wood_tile.webp);border:8px solid transparent;border-image:url(art/ui_menu_v6.webp) 36 40/13px 15px stretch;padding:10px 12px max(12px,var(--sb));gap:8px}
+ #ov.immersiveStory .sceneKicker{font:700 11px/1.1 var(--b);color:#ebbd73;letter-spacing:1.3px}
+ #ov.immersiveStory .dialogueTitle h2{font:700 26px/1.1 var(--t);text-align:left;color:#ffe3ab;text-shadow:0 2px #26151b;margin:0 0 3px}
+ #ov.immersiveStory .dialogueTitle>span{font:700 11px/1.1 var(--b);letter-spacing:.15px;color:#edc981}
+ #ov.immersiveStory .sceneNarration{font:700 15px/1.36 var(--b);color:#ffe6c9;margin:0;text-align:left}
+ #ov.immersiveStory .sceneChoice{padding:8px;gap:4px;min-height:0!important;background:linear-gradient(#20141f66,#25131a88);border:2px solid #8b5934;border-radius:3px;color:#ffe4b1;font:700 13px/1.25 var(--b);flex-wrap:wrap}
+ #ov.immersiveStory .sceneChoice:empty{display:none!important}
+ #ov.immersiveStory .sceneChoice strong{font:700 15px/1.1 var(--t);color:#ffdc8e}
+ #ov.immersiveStory .sceneWordAction{width:100%;min-height:45px;font-size:15px}
+ #ov.immersiveStory .sceneContinue{margin-top:auto;width:100%;min-height:58px}
+ #ov.immersiveStory .chapterOutcome,#ov.immersiveStory .chapterNotice{padding:6px 9px;border:5px solid transparent;border-image:url(art/ui_menu_v6.webp) 36 40 fill/8px 12px stretch;background:none;color:#ffe7b1;font:700 13px/1.2 var(--b)}
+ #ov.immersiveStory .chapterOutcome span{font:700 10px/1 var(--b);color:#e9c27d}
+ #ov.immersiveStory .chapterOutcome b{font:700 15px/1.2 var(--t)}
+ #ov.immersiveStory .chapterVitals{color:#ffdeb2}
+ #ov.immersiveStory .sceneHotspot{overflow:visible}
+ #ov.immersiveStory .sceneHotspot::after{content:attr(data-title);position:absolute;top:82%;left:50%;transform:translateX(-50%);display:block;min-width:max-content;max-width:135px;font:700 10px/1.05 var(--b);text-shadow:0 1px #100a14;color:#ffdf9b;padding:5px 10px;background:url(art/ui_menu_v6.webp) center/100% 100% no-repeat;pointer-events:none;z-index:1;opacity:.96}
+ #ov.immersiveStory .objectGlint{filter:drop-shadow(0 0 3px #ffd64a)}
+ #ov.immersiveStory .sceneHotspot.focused::after{color:#fff3cb;filter:drop-shadow(0 0 4px #ffb650)}
+ @media(max-height:760px){
+ #ov.altarReward .altarPick .rewardLabel>b{height:73px}
+ #ov.altarReward .gearPrizeArt{height:clamp(300px,48vh,400px)}
+ #ov.runSummary .chapterArt .storyArt{height:clamp(190px,31vh,250px)}
+ #ov.runSummary .chapterBody{gap:5px}
+ #ov.immersiveStory .sceneDialogue{gap:6px}
+ #ov.immersiveStory .sceneNarration{font-size:14px}
+ }
+}
+@media(orientation:portrait){
+ #ov.runSummary.win .chapterArt .storyArt{content:url(art/v13-premios/win_scene.webp);object-fit:cover;object-position:center top;height:clamp(190px,28vh,250px)}
+ #ov.runSummary.lose .chapterArt .storyArt{content:url(art/v13-premios/lose_scene.webp);object-fit:cover;object-position:center top;height:clamp(200px,30vh,275px)}
+ #ov.runSummary .chapterBody .title-caceria,#ov.runSummary .chapterBody .title-derrota{height:clamp(65px,10.5vh,95px);background:center/contain no-repeat}
+ #ov.runSummary .chapterBody .title-caceria{background-image:url(art/v13-premios/win_title.webp)}
+ #ov.runSummary .chapterBody .title-derrota{background-image:url(art/v13-premios/lose_title.webp)}
+ #ov.runSummary .chapterBody .title-caceria img,#ov.runSummary .chapterBody .title-derrota img{display:none}
+ #ov.runSummary .chapterBody .v13p-unlock{background:linear-gradient(#15284588,#122b4cce),url(art/overworld_tundra.webp) center/cover no-repeat;border:10px solid transparent;border-image:url(art/v13-premios/unlock_frame.webp) 37 55/16px 18px stretch;min-height:85px;display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;text-shadow:0 2px #133147}
+ #ov.runSummary .chapterBody .v13p-unlock[data-v13-biome="2"]{background:linear-gradient(#431b2977,#47241bba),url(art/overworld_volcan.webp) center/cover no-repeat;border-image:url(art/ui_menu_v6.webp) 36 40/14px 16px stretch;color:#ffe7ad;text-shadow:0 2px #3c1913}
+ #ov.runSummary .chapterBody .v13p-unlock span{font-size:10px;color:#e7efff}
+ #ov.runSummary .chapterBody .v13p-unlock b{font:700 26px/1.1 var(--t);color:#ffffe6}
+}
+.v13p-scene-actions{display:none}
+@media(orientation:portrait){
+ #ov.altarReward.on{background:#1b121d}
+ #ov.altarReward .rewardPick.altarPick{background:linear-gradient(0deg,#19121b 0%,#17111ad9 15%,#17111a00 42%,transparent 83%,#18121a9b 100%),url(art/reward_altar.webp) center 32%/cover no-repeat}
+ #ov.altarReward .altarPick::after{display:none}
+ #ov.altarReward .v13p-caption{margin:auto 0 0}
+ #ov.gearView .gearHero{left:5%;bottom:7%;height:56%;width:42%}
+ #ov.gearView .gearHero .hero{transform:scale(.98)}
+ #ov.gearView .gearPrizeBody{justify-content:space-evenly;padding:9px 13px max(15px,var(--sb));gap:9px;background:linear-gradient(#3b2425c9,#24151ce3),url(art/v13-premios/wood_tile.webp)}
+ #ov.gearView .gearPrizeBody .rewardEyebrow:not(.v13p-equipped-title){display:none}
+ #ov.gearView .gearPrizeBody h2{border:12px solid transparent;border-image:url(art/v12/panel_frame.webp) 23 25/14px 18px stretch;background:linear-gradient(#482b26cc,#2d1a1ddd),url(art/v13-premios/wood_tile.webp);font:700 clamp(22px,6.4vw,29px)/1.15 var(--t)}
+ #ov.gearView .gearActions #eqn{font-weight:800}
+ #ov.runSummary .chapterArt .storyArt,#ov.runSummary.win .chapterArt .storyArt,#ov.runSummary.lose .chapterArt .storyArt{height:clamp(175px,23vh,218px)}
+ #ov.runSummary .chapterBody{padding:4px 9px max(6px,var(--sb));gap:5px}
+ #ov.runSummary .chapterBody .title-caceria,#ov.runSummary .chapterBody .title-derrota{height:clamp(60px,8.5vh,80px)}
+ #ov.runSummary .chapterCopy{font-size:12px;line-height:1.2;padding:5px}
+ #ov.runSummary .runStats{padding-top:9px}
+ #ov.runSummary .runStats span{padding:20px 3px 5px;min-height:64px}
+ #ov.runSummary .runStats span::before{top:-8px;width:40px;height:28px}
+ #ov.runSummary .runStats b{font-size:22px}
+ #ov.runSummary .chapterBody .v13p-unlock{min-height:74px;padding:4px 12px}
+ #ov.runSummary .chapterNotice,#ov.runSummary .trailGoal{padding:4px 10px}
+ #ov.runSummary .lootLabel{min-height:31px}
+ #ov.runSummary #home{min-height:65px;margin:0}
+ #ov.immersiveStory .v13p-scene-actions{display:flex;flex-direction:column;gap:6px;margin:3px 0 0;padding:0}
+ #ov.immersiveStory .v13p-scene-actions .actionTile{width:100%;min-height:49px;display:grid;grid-template-columns:38px minmax(0,1fr) 11px;align-items:center;gap:5px;border:0;border-radius:0;background:url(art/ui_menu_v6.webp) center/100% 100% no-repeat;padding:9px 14px;color:#ffe7c0;box-shadow:none;text-align:left}
+ #ov.immersiveStory .v13p-scene-actions .actionTile:disabled{opacity:.45}
+ #ov.immersiveStory .v13p-scene-actions .actionTile[aria-pressed="true"]{filter:drop-shadow(0 0 3px #ffb752);color:#ffefcf}
+ #ov.immersiveStory .v13p-scene-actions .actionTile .actionIcon{width:31px;height:31px;display:grid;place-items:center;background:none;border:none}
+ #ov.immersiveStory .v13p-scene-actions .actionTile b{font:700 13px/1.1 var(--t)}
+ #ov.immersiveStory .v13p-scene-actions .actionTile small{font:700 11px/1.1 var(--b);color:#e8c68e}
+ #ov.immersiveStory .v13p-scene-actions .actionTile .destArrow{font:700 20px/1 var(--t);color:#ffd67e}
+ #ov.immersiveStory .sceneDialogue{justify-content:flex-start}
+ #ov.immersiveStory .sceneResolved .sceneDialogue{justify-content:center}
+}
+
+.v13p-new-hint{display:none}@media(orientation:portrait){.v13p-old-hint{display:none}.v13p-new-hint{display:inline}}

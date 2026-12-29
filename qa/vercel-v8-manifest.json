@@ -1,0 +1,1512 @@
+[
+  {
+    "file": "index.html",
+    "sha": "479d567cef23248516e0a0f61c3f243566ab2e88",
+    "size": 271524
+  },
+  {
+    "file": "art/L_ambar.webp",
+    "sha": "b47c49cb1890b971384fcf293e5688026155314b",
+    "size": 4002
+  },
+  {
+    "file": "art/L_colmillos.webp",
+    "sha": "2225fb069d75e97767581f5ddbce220beeb2e839",
+    "size": 4220
+  },
+  {
+    "file": "art/L_costillas.webp",
+    "sha": "60d7a29c9501f250b05a561f1cc1cb278510aae2",
+    "size": 6248
+  },
+  {
+    "file": "art/L_craneo.webp",
+    "sha": "3336acc7d2aafbc44a271899e181e88f046d7bc6",
+    "size": 10966
+  },
+  {
+    "file": "art/L_cuernos.webp",
+    "sha": "d8a721f7d94b1a4e8404258e0f315d1114ecfc9f",
+    "size": 10492
+  },
+  {
+    "file": "art/L_lobo.webp",
+    "sha": "9c1187d98cd126b1d73fd27402460b167b183b39",
+    "size": 9272
+  },
+  {
+    "file": "art/L_oso.webp",
+    "sha": "d9a8771d70a6320bd20196db942b234927f4414d",
+    "size": 9734
+  },
+  {
+    "file": "art/L_plumas.webp",
+    "sha": "acbb46b30f1db57c7969d082e774c21bf654afcf",
+    "size": 10102
+  },
+  {
+    "file": "art/L_sol.webp",
+    "sha": "384875b4b59cb9cd5cde97acec8c6cd99e423b07",
+    "size": 4656
+  },
+  {
+    "file": "art/audio/aldea.ogg",
+    "sha": "3aee2ae0321a014e032990fa0d29bf5e15c0ceeb",
+    "size": 143449
+  },
+  {
+    "file": "art/audio/bloqueo.wav",
+    "sha": "5382642f415b158a2d55ec6cf5c6045297381b60",
+    "size": 49436
+  },
+  {
+    "file": "art/audio/bosque.ogg",
+    "sha": "4a5a58bcbd851bc01dea5a923e1edb6379bc0962",
+    "size": 127709
+  },
+  {
+    "file": "art/audio/combo.wav",
+    "sha": "c719c2acebfb8c4ce87024ba611800a556d52700",
+    "size": 60020
+  },
+  {
+    "file": "art/audio/derrota.wav",
+    "sha": "b43908672f61b768064b946151b02c2dfafb45dd",
+    "size": 204668
+  },
+  {
+    "file": "art/audio/golpe.wav",
+    "sha": "d82d5056a44bc52a49906e6267bc04264e466b68",
+    "size": 52964
+  },
+  {
+    "file": "art/audio/jugar.wav",
+    "sha": "190ef9c541fd0c3a9d12fa4f6c8461437b3b2949",
+    "size": 44144
+  },
+  {
+    "file": "art/audio/levantar.wav",
+    "sha": "f7699fd72dc3f7de24070a4544631364ba64c229",
+    "size": 24740
+  },
+  {
+    "file": "art/audio/robar.wav",
+    "sha": "2b1abdec682277570de848065b14420142b7036b",
+    "size": 31796
+  },
+  {
+    "file": "art/audio/tundra.ogg",
+    "sha": "ca1dfb24db152e0db3c97fb1769fa73c1656a178",
+    "size": 159659
+  },
+  {
+    "file": "art/audio/victoria.wav",
+    "sha": "4af71778ed4a48da2d630dbbbccbc38d5298523e",
+    "size": 238184
+  },
+  {
+    "file": "art/audio/volcan_jefe.ogg",
+    "sha": "c20a83541bc29f91212148435b7f1843dea3b736",
+    "size": 119693
+  },
+  {
+    "file": "art/b_fire.webp",
+    "sha": "686f9ed2f9b0593ed7a27e6e23f97a16d5331b4b",
+    "size": 38900
+  },
+  {
+    "file": "art/b_forge.webp",
+    "sha": "d19b734f073e6cb26cf0e60f78ebfb402de39d61",
+    "size": 55992
+  },
+  {
+    "file": "art/b_hut.webp",
+    "sha": "485dde68741b08ea21b873404eeb3984d04ac037",
+    "size": 57664
+  },
+  {
+    "file": "art/b_rack.webp",
+    "sha": "024212c7d927f6dfc571d5085d4cf6c4b979e011",
+    "size": 51124
+  },
+  {
+    "file": "art/b_totem.webp",
+    "sha": "fa7e972d14a2de234245a4dd727889b83a29b400",
+    "size": 43088
+  },
+  {
+    "file": "art/b_wall.webp",
+    "sha": "9d36e3effe40a99e5e1b9dda63762bf3dac0d612",
+    "size": 45022
+  },
+  {
+    "file": "art/bg_aldea.webp",
+    "sha": "948b4a5f69f24e407d1de242256efd17de7953af",
+    "size": 164104
+  },
+  {
+    "file": "art/bg_aldea_horizontal_nuevo.webp",
+    "sha": "5b6b48da86569cf5d36d1fa91b511e718b7b109c",
+    "size": 203584
+  },
+  {
+    "file": "art/bg_aldea_vertical_nuevo.webp",
+    "sha": "29580b286997d8d9061c8df8da8798348589891b",
+    "size": 217584
+  },
+  {
+    "file": "art/bg_bosque.webp",
+    "sha": "92d7a6f14befc82b9018cbe96235bb2a34b4de30",
+    "size": 156532
+  },
+  {
+    "file": "art/bg_bosque_horizontal_nuevo.webp",
+    "sha": "b443055f1d834364a4d174f666becde77fe61653",
+    "size": 198672
+  },
+  {
+    "file": "art/bg_bosque_vertical_nuevo.webp",
+    "sha": "58234a1494b7f892f21b7f5b56a0406a495838aa",
+    "size": 206158
+  },
+  {
+    "file": "art/bg_tundra.webp",
+    "sha": "c394b9d3488732c96239262132661da2d86aa713",
+    "size": 141096
+  },
+  {
+    "file": "art/bg_tundra_horizontal_nuevo.webp",
+    "sha": "590177a6fbc4d3c3ed63d87d3159c81992f0696b",
+    "size": 198420
+  },
+  {
+    "file": "art/bg_tundra_vertical_nuevo.webp",
+    "sha": "63aedd9ea48619f33561331ccbaef4bc664acf91",
+    "size": 197706
+  },
+  {
+    "file": "art/bg_volcan.webp",
+    "sha": "c8d2d62ed277556381878482070aa7d7670233a2",
+    "size": 108966
+  },
+  {
+    "file": "art/bg_volcan_horizontal_nuevo.webp",
+    "sha": "dea0eb8d40302e820a1cecde5b871a83941ed798",
+    "size": 156416
+  },
+  {
+    "file": "art/bg_volcan_vertical_nuevo.webp",
+    "sha": "e8a5c963da4fbad7d60faef31d6cf262ecf8a36c",
+    "size": 142074
+  },
+  {
+    "file": "art/c_atk.webp",
+    "sha": "f409a85396573d25fe8d88c0bc76425328273ab1",
+    "size": 38154
+  },
+  {
+    "file": "art/c_cur.webp",
+    "sha": "9218d05ea53b07deb85eaa964b09055c1e66e8cb",
+    "size": 40356
+  },
+  {
+    "file": "art/c_def.webp",
+    "sha": "777ac1be4b3331ad754c97e920e69e36818192a1",
+    "size": 36582
+  },
+  {
+    "file": "art/c_foe.webp",
+    "sha": "3aecdc5e5a1cf2136bb6d7233edae287b1603c3a",
+    "size": 41206
+  },
+  {
+    "file": "art/c_pow.webp",
+    "sha": "7b3a2eed9b493b7a26f213c541da8d741a91a996",
+    "size": 45620
+  },
+  {
+    "file": "art/c_skl.webp",
+    "sha": "5aff34cdf79ede26809ec6c5d500e813c8f0c1ca",
+    "size": 43976
+  },
+  {
+    "file": "art/cb_atk.webp",
+    "sha": "9319855a41cd3844b110e2f26853436a11c4297f",
+    "size": 17868
+  },
+  {
+    "file": "art/cb_def.webp",
+    "sha": "05ad18886918ba3b7f8f02cad6e492c9e221b374",
+    "size": 15006
+  },
+  {
+    "file": "art/cb_skl.webp",
+    "sha": "fb91d9a035c730da7b3c2bf38f424feaefcf2be2",
+    "size": 16584
+  },
+  {
+    "file": "art/cb_yo.webp",
+    "sha": "78c6e7e2249ef071f86071fb858c1b4137576c78",
+    "size": 22882
+  },
+  {
+    "file": "art/chaman.webp",
+    "sha": "de160cc537682ce75e09fb4a27d7bf6971fe0f59",
+    "size": 51836
+  },
+  {
+    "file": "art/e_abrazo.webp",
+    "sha": "9eda2ebab07900143a92701d61bed15f117d35b7",
+    "size": 32712
+  },
+  {
+    "file": "art/e_aull.webp",
+    "sha": "b4cce30444f995d1ad0ec0e17ae88018140a5335",
+    "size": 27640
+  },
+  {
+    "file": "art/e_barr.webp",
+    "sha": "c870a6a11c88fef59c4c0d94376f9a749d5b2642",
+    "size": 29098
+  },
+  {
+    "file": "art/e_brasa.webp",
+    "sha": "90c4a1ade6781f7c6c6d97eac19b1a6d5c4c264c",
+    "size": 24628
+  },
+  {
+    "file": "art/e_burla.webp",
+    "sha": "e53a4fb9f0d28bf70f177bddeabd4d8759d2380e",
+    "size": 29882
+  },
+  {
+    "file": "art/e_capa.webp",
+    "sha": "b054528bd9c06edd26f23710cd4cb0d81ac72750",
+    "size": 28322
+  },
+  {
+    "file": "art/e_carga.webp",
+    "sha": "d24deeae442a9faec7570e72c43a329a679d2046",
+    "size": 21234
+  },
+  {
+    "file": "art/e_chillo.webp",
+    "sha": "19f184f9a579efe98f7ad643c641c37fb6c057f9",
+    "size": 24238
+  },
+  {
+    "file": "art/e_chupa.webp",
+    "sha": "97b1d88d5dabf15cadffc5c891270666cf74bb25",
+    "size": 23240
+  },
+  {
+    "file": "art/e_curaE.webp",
+    "sha": "943974bf2e164c3d724197c25c1654c3e0f844dd",
+    "size": 29502
+  },
+  {
+    "file": "art/e_desg.webp",
+    "sha": "0fa7b75d1f0d4d4f97f585f72239e98a4095feba",
+    "size": 29432
+  },
+  {
+    "file": "art/e_emb.webp",
+    "sha": "eac4c1556873d031db9db91a2d2f4f9a46a67ff4",
+    "size": 22284
+  },
+  {
+    "file": "art/e_enros.webp",
+    "sha": "852369e3668ab7f02b6930d533e361e38d8bca86",
+    "size": 27084
+  },
+  {
+    "file": "art/e_escudo.webp",
+    "sha": "9f754db69402d7aa4bdd83a2f192d1bab2f81b5f",
+    "size": 35642
+  },
+  {
+    "file": "art/e_fruta.webp",
+    "sha": "587370216ea3335ff4d5f134a406a914c9ef1e7c",
+    "size": 32404
+  },
+  {
+    "file": "art/e_garr.webp",
+    "sha": "844b9d21e588a5fcc8207974ad5645fb77452efd",
+    "size": 33382
+  },
+  {
+    "file": "art/e_gritoE.webp",
+    "sha": "bf33e503f524b10e07a0cf794ca31030ef2a8f7e",
+    "size": 31498
+  },
+  {
+    "file": "art/e_helado.webp",
+    "sha": "3ad84592470992f4f0b880926a639c58901fbbe0",
+    "size": 29234
+  },
+  {
+    "file": "art/e_hiber.webp",
+    "sha": "9c529794d102af513339245fc466ec762ff57284",
+    "size": 34634
+  },
+  {
+    "file": "art/e_hoc.webp",
+    "sha": "670ff0cc6d228449d8a793aaa39d870f09c6b5e6",
+    "size": 21824
+  },
+  {
+    "file": "art/e_jdob.webp",
+    "sha": "d79e81e113a5ee4c152b8befa2fdc3d5805a43e1",
+    "size": 34920
+  },
+  {
+    "file": "art/e_jesc.webp",
+    "sha": "588d46add980806505329f5dd9d006acfbb72701",
+    "size": 35176
+  },
+  {
+    "file": "art/e_jgarr.webp",
+    "sha": "bd7608c51472cdb711060d36ac8963c48a1d7c97",
+    "size": 32206
+  },
+  {
+    "file": "art/e_lana.webp",
+    "sha": "201253722179fdd43771cbe37e60ba051eafe8bd",
+    "size": 17580
+  },
+  {
+    "file": "art/e_lanzaE.webp",
+    "sha": "360420549be51e1f31c1f11d9ab07ee73582bc69",
+    "size": 26726
+  },
+  {
+    "file": "art/e_lanzas.webp",
+    "sha": "2068ab93634bd5cfc90eeed67000755f15d18582",
+    "size": 29094
+  },
+  {
+    "file": "art/e_lava.webp",
+    "sha": "8171a43c07b9f40eaa916cf148eda10790fb69a8",
+    "size": 26352
+  },
+  {
+    "file": "art/e_maldE.webp",
+    "sha": "1aad276fb099040e6fbd02bd785a438cb044c288",
+    "size": 28430
+  },
+  {
+    "file": "art/e_mord.webp",
+    "sha": "68febdc92610b73687f962e9eafa1d6882a8b6c7",
+    "size": 23188
+  },
+  {
+    "file": "art/e_pez.webp",
+    "sha": "013522898d46c2659d24aad715a231504a4a7d2b",
+    "size": 26360
+  },
+  {
+    "file": "art/e_pinza.webp",
+    "sha": "12ef8404a71a75a19be316abcc2700947f9aca29",
+    "size": 22914
+  },
+  {
+    "file": "art/e_piso.webp",
+    "sha": "0aecf605c71b92e75b4abdf2f091bbb6bbb5e6a9",
+    "size": 25328
+  },
+  {
+    "file": "art/e_piso2.webp",
+    "sha": "db9a74653d6146998818bc3d7d2ccbb07756d9fc",
+    "size": 34728
+  },
+  {
+    "file": "art/e_rayo.webp",
+    "sha": "a4cec952ccb0f4bdd05294d36ec0c90ba4e8edf3",
+    "size": 28410
+  },
+  {
+    "file": "art/e_robaC.webp",
+    "sha": "3defc512783f832ef3d9edbcdcf4498f64bcb294",
+    "size": 33880
+  },
+  {
+    "file": "art/e_robaE.webp",
+    "sha": "f489f8e819172fa5799acda1024330bbcc8d333a",
+    "size": 31246
+  },
+  {
+    "file": "art/e_rugE.webp",
+    "sha": "a3b883eef4041f01c00037fdd0737a17e23bec26",
+    "size": 26492
+  },
+  {
+    "file": "art/e_vesc.webp",
+    "sha": "0cf9f8df2f5470d09d4ab9f47e3537a312724cd3",
+    "size": 26254
+  },
+  {
+    "file": "art/e_vmord.webp",
+    "sha": "64b8907471f1c4b4b43a6d15f0aaa83e7126a527",
+    "size": 27264
+  },
+  {
+    "file": "art/e_zarp.webp",
+    "sha": "3f678ebcf2f0424d43be48e258a33b373501a9f4",
+    "size": 32168
+  },
+  {
+    "file": "art/e_zarps.webp",
+    "sha": "f0bad46912148e837acd56c936d1c2faf4cb23b6",
+    "size": 35492
+  },
+  {
+    "file": "art/escarabajo.webp",
+    "sha": "ca814e6c720f82ebc43ed85e9359894841e773b7",
+    "size": 48982
+  },
+  {
+    "file": "art/escarabajoF.webp",
+    "sha": "a115ebafe7fd99eac83c32541959e59951b77538",
+    "size": 58564
+  },
+  {
+    "file": "art/event_reserve_rune.webp",
+    "sha": "ea502acc83e03c4da4fcfae989faeb6b4ccfc76b",
+    "size": 62294
+  },
+  {
+    "file": "art/event_reserve_spear.webp",
+    "sha": "da768d85f72396956487d1dda858b1c186dfd40f",
+    "size": 75522
+  },
+  {
+    "file": "art/guerrero.webp",
+    "sha": "657d8b4b7f6e0f3eb050cec32a9fa26d13275386",
+    "size": 56112
+  },
+  {
+    "file": "art/guerreroB.webp",
+    "sha": "1701954938c5d23a1e5f8f4a976eae6faa0c77a4",
+    "size": 77432
+  },
+  {
+    "file": "art/guerreroF.webp",
+    "sha": "35a06af3b26cc35fc6a135d41737b6ac9e27e2d7",
+    "size": 51016
+  },
+  {
+    "file": "art/h_armas.webp",
+    "sha": "b0c96227d29e52ab19dff25bcce21f2e94cbe3ce",
+    "size": 21354
+  },
+  {
+    "file": "art/h_armas_v6.webp",
+    "sha": "934e071029e8297dff0f9eb60180fcb812542432",
+    "size": 29532
+  },
+  {
+    "file": "art/h_caza.webp",
+    "sha": "be0d9e367000e05a26b55925201a4974e72e344a",
+    "size": 28082
+  },
+  {
+    "file": "art/h_caza_v6.webp",
+    "sha": "ca6de7bac1a67259874170705381ab4918b51846",
+    "size": 31180
+  },
+  {
+    "file": "art/h_defensa.webp",
+    "sha": "80e83f09ba62bd8b2baccae55a13a763199ab8c8",
+    "size": 19858
+  },
+  {
+    "file": "art/h_defensa_v6.webp",
+    "sha": "6cac09e33a0f77622bc6bf1464d377d91939026b",
+    "size": 30622
+  },
+  {
+    "file": "art/h_fuego.webp",
+    "sha": "ed3bff9785cc4c55ecb66b4c7435ff21ef2cfb44",
+    "size": 19454
+  },
+  {
+    "file": "art/h_fuego_v6.webp",
+    "sha": "feaa23de978f640704e8c85c656c12c8c7727db7",
+    "size": 29144
+  },
+  {
+    "file": "art/hero.webp",
+    "sha": "eff795f86837f7b6236f7fa196ff2e875eb8b845",
+    "size": 30660
+  },
+  {
+    "file": "art/hero_frente.webp",
+    "sha": "c173a1d32c48870433258c2c3237afb93038e376",
+    "size": 25780
+  },
+  {
+    "file": "art/hero_garrote.webp",
+    "sha": "462ac73fb5527dafdaf3bbc24977dd6e49f37dc7",
+    "size": 37532
+  },
+  {
+    "file": "art/hero_hacha.webp",
+    "sha": "3fda34350a12fe2b8534cea898c3f64e8e61ad35",
+    "size": 41690
+  },
+  {
+    "file": "art/hero_hueso.webp",
+    "sha": "c165a539f4c1dc2d23428b0a999be0e7a557a9c3",
+    "size": 40710
+  },
+  {
+    "file": "art/hero_lanza.webp",
+    "sha": "b3aeb982872dbff53d7c76e5acb2252fb92a0e38",
+    "size": 40380
+  },
+  {
+    "file": "art/i_axe.webp",
+    "sha": "a786b65f5662923e1d941f2316bc99fbe1148c1a",
+    "size": 4696
+  },
+  {
+    "file": "art/i_bone.webp",
+    "sha": "9fbcaec2cd9dd449b2ad590e40127bd9fb666a2a",
+    "size": 4004
+  },
+  {
+    "file": "art/i_cansado.webp",
+    "sha": "0fe10fb0cc237d9ff0af07146601e4947c7c3ac8",
+    "size": 5134
+  },
+  {
+    "file": "art/i_cave.webp",
+    "sha": "12bfa61c849190cb39c8294cd83a48636c4f4341",
+    "size": 5148
+  },
+  {
+    "file": "art/i_chest.webp",
+    "sha": "ee2635b1d54e5b439b326a8c0be41fef18980d46",
+    "size": 5238
+  },
+  {
+    "file": "art/i_claw.webp",
+    "sha": "8b8115f262d2091f2549f16a2ecec78f0aa21101",
+    "size": 6488
+  },
+  {
+    "file": "art/i_club.webp",
+    "sha": "9ab6ccff69791269d1d3a16316e4291c15c183f1",
+    "size": 4096
+  },
+  {
+    "file": "art/i_crown.webp",
+    "sha": "2f26d53762c10beb6fd64c692799e6015277131b",
+    "size": 6860
+  },
+  {
+    "file": "art/i_debil.webp",
+    "sha": "cc9a31a14dd8519b631cf35a4404be89e1d8fe8c",
+    "size": 4662
+  },
+  {
+    "file": "art/i_descarte.webp",
+    "sha": "ddda090ec0e771b2f5bf5b660060d3097499de46",
+    "size": 5138
+  },
+  {
+    "file": "art/i_drum.webp",
+    "sha": "9708076d501503a61bc105292cc2ff04cbab3e67",
+    "size": 5588
+  },
+  {
+    "file": "art/i_elite.webp",
+    "sha": "7394cc4c4bd9a3aa4ed5038e8f33e3b308bf336c",
+    "size": 4848
+  },
+  {
+    "file": "art/i_energia.webp",
+    "sha": "37e21ec07d85eaff462e97312978c808be8580ab",
+    "size": 4354
+  },
+  {
+    "file": "art/i_energiaR.webp",
+    "sha": "15ab79b2a86da30c1f794b47575bf42263c11b7b",
+    "size": 3498
+  },
+  {
+    "file": "art/i_escudo.webp",
+    "sha": "836f12cce410ba93f71e209fa04f29c97ca8534a",
+    "size": 3824
+  },
+  {
+    "file": "art/i_espinas.webp",
+    "sha": "d04eec1d057ca92798d1de526d67dde896e98ef3",
+    "size": 6088
+  },
+  {
+    "file": "art/i_eye.webp",
+    "sha": "bc61a473a06d1a40625371a074c1bf815413cbbb",
+    "size": 5380
+  },
+  {
+    "file": "art/i_feather.webp",
+    "sha": "86dd967e78fd410b5af9557ed69e103115d13e43",
+    "size": 4548
+  },
+  {
+    "file": "art/i_flame.webp",
+    "sha": "1fbb0ad93e323d525f32672081a0b965f3606ff0",
+    "size": 4998
+  },
+  {
+    "file": "art/i_furia.webp",
+    "sha": "ea4beb35c1452b50d5a6fefea07607b941e9e3d6",
+    "size": 5824
+  },
+  {
+    "file": "art/i_heart.webp",
+    "sha": "6f700747c4c8b63e2f907cfabdd27bf63495c57a",
+    "size": 3864
+  },
+  {
+    "file": "art/i_herb.webp",
+    "sha": "7ebeb63a12b0409344bcd440257df30c6609aa3a",
+    "size": 5098
+  },
+  {
+    "file": "art/i_horn.webp",
+    "sha": "e48b687ec0da1cb215259776c9b7b0a793fb2b14",
+    "size": 4412
+  },
+  {
+    "file": "art/i_jefe.webp",
+    "sha": "0b3b93a690ab1631395404349c5fcd71030a827a",
+    "size": 5144
+  },
+  {
+    "file": "art/i_log.webp",
+    "sha": "d37f19f059ee1ad10a6ba0cc26cf721ec2c5e4c2",
+    "size": 4910
+  },
+  {
+    "file": "art/i_mazo.webp",
+    "sha": "b6a6b921e7427adf8ead4e47ef9f4b44269cf183",
+    "size": 4078
+  },
+  {
+    "file": "art/i_meat.webp",
+    "sha": "47ed58e3ba35c0b2fc8af4bbcfe073dfa2b5e02d",
+    "size": 5306
+  },
+  {
+    "file": "art/i_mejora.webp",
+    "sha": "436f33d0ff383bf46e16603d41e28b74a22768c2",
+    "size": 4764
+  },
+  {
+    "file": "art/i_neck.webp",
+    "sha": "83d68fd00882c66553a5ccc4cc8143a70b258d34",
+    "size": 6178
+  },
+  {
+    "file": "art/i_paint.webp",
+    "sha": "c11593587d30be3e4245e77971024268cdf25cbf",
+    "size": 4784
+  },
+  {
+    "file": "art/i_pelt.webp",
+    "sha": "aa22e237d7d97f81f9fff639b224ac4ca7e5c3ad",
+    "size": 6712
+  },
+  {
+    "file": "art/i_poison.webp",
+    "sha": "6af4825056db35efa3fb313fdfe2b644266421da",
+    "size": 4332
+  },
+  {
+    "file": "art/i_quema.webp",
+    "sha": "d2a4402dcc68d0618336f00eb853047ef1a61d3a",
+    "size": 5142
+  },
+  {
+    "file": "art/i_racha.webp",
+    "sha": "1ae8aadd7ae98cd09e2f7474b773a8372e1aaf23",
+    "size": 3648
+  },
+  {
+    "file": "art/i_reloj.webp",
+    "sha": "a0e38a0456b0259063d29c7fe4433e94dbbed712",
+    "size": 4390
+  },
+  {
+    "file": "art/i_shield.webp",
+    "sha": "115200d5d63e2df69efb0fe13db568d374ca85af",
+    "size": 6740
+  },
+  {
+    "file": "art/i_skull.webp",
+    "sha": "09756f2ccf7ae33342bf022346c43c9af39f5788",
+    "size": 4902
+  },
+  {
+    "file": "art/i_spear.webp",
+    "sha": "dfadf27ebcaa3b46a8c05fe8157ebd612152d830",
+    "size": 3598
+  },
+  {
+    "file": "art/i_stone.webp",
+    "sha": "8a3ee087317ddb4bbc1cb7fbfef8a6cb6a056588",
+    "size": 3426
+  },
+  {
+    "file": "art/i_sun.webp",
+    "sha": "2afacb2e359fb73ef7d3fd5fc715cfc354d74aba",
+    "size": 5642
+  },
+  {
+    "file": "art/i_trap.webp",
+    "sha": "df1c18e45172c7ac739fae35622ff58980d6b30f",
+    "size": 5530
+  },
+  {
+    "file": "art/i_up.webp",
+    "sha": "8fae94d6068c186f870f09cb6d581c0f9403c057",
+    "size": 5786
+  },
+  {
+    "file": "art/i_veneno.webp",
+    "sha": "ac36f026d8d54d263d220f5f8145571aa78d27c5",
+    "size": 3646
+  },
+  {
+    "file": "art/i_wind.webp",
+    "sha": "653d920b51ec88ca04699835b55637e0f6706610",
+    "size": 6226
+  },
+  {
+    "file": "art/jabali.webp",
+    "sha": "3b30c1a187a6a88d9a5dc4d21206ff868e6d9bdc",
+    "size": 46382
+  },
+  {
+    "file": "art/jabaliF.webp",
+    "sha": "86990cf7b8a196a2f56b7270d5ec02f6f6b24c75",
+    "size": 45596
+  },
+  {
+    "file": "art/jefe.webp",
+    "sha": "2a8ac4bcecaad857625703612b33584e213cdba0",
+    "size": 75174
+  },
+  {
+    "file": "art/k_afilar.webp",
+    "sha": "c88ccb40c070bd0704469ae261c40d78964535d5",
+    "size": 21782
+  },
+  {
+    "file": "art/k_antorcha.webp",
+    "sha": "d1880cd7f83d9dc0e43eefb47b418ac8452f01e0",
+    "size": 25182
+  },
+  {
+    "file": "art/k_asado.webp",
+    "sha": "f2b2d3016af5745cbadc2d86627a7d5e454d82b2",
+    "size": 21808
+  },
+  {
+    "file": "art/k_ascendente.webp",
+    "sha": "2cc2763352a5f21f421d563658a8615595d92cec",
+    "size": 60360
+  },
+  {
+    "file": "art/k_avivar.webp",
+    "sha": "b85d9183ceab4fa8c24321557bd98cdb2c937f16",
+    "size": 65082
+  },
+  {
+    "file": "art/k_boleadora.webp",
+    "sha": "d13e16b439c108785f272c0f7f2865e1946c290f",
+    "size": 28932
+  },
+  {
+    "file": "art/k_brasa.webp",
+    "sha": "0e927393ed5a06af466c6242f7f105c11f41b794",
+    "size": 53828
+  },
+  {
+    "file": "art/k_cardo.webp",
+    "sha": "218e8209e21a2863db13224ddac51c34f0741a24",
+    "size": 28482
+  },
+  {
+    "file": "art/k_colmillo.webp",
+    "sha": "d63541891b42e8058868d49a50a2f070d81f8255",
+    "size": 24934
+  },
+  {
+    "file": "art/k_contra.webp",
+    "sha": "dffcd150fe47dd4aa71adf62ed01bff87ec7aea5",
+    "size": 26726
+  },
+  {
+    "file": "art/k_cuero.webp",
+    "sha": "375b7616ed56dedcd7e5a1ea7c2a1e301e65edcf",
+    "size": 28724
+  },
+  {
+    "file": "art/k_danza.webp",
+    "sha": "fd5a232bcb473e47ce8dac65a8032e2019a4e838",
+    "size": 31010
+  },
+  {
+    "file": "art/k_doble.webp",
+    "sha": "ea23d13910a62757b4f1986f1e56c259b8d215b5",
+    "size": 26546
+  },
+  {
+    "file": "art/k_embestida.webp",
+    "sha": "d8be42dc3004fe507b429147bbd7744c0a02863d",
+    "size": 23100
+  },
+  {
+    "file": "art/k_esquiva.webp",
+    "sha": "9da5047b050edce543de029422ced911a76820ad",
+    "size": 21262
+  },
+  {
+    "file": "art/k_fortaleza.webp",
+    "sha": "10ee2cc81fae0a6df9d40ed5e697e8f45d6d6bc3",
+    "size": 99730
+  },
+  {
+    "file": "art/k_frenesi.webp",
+    "sha": "b3d32a4c6ae645b3dd0849015f9940e9ac2df4eb",
+    "size": 24958
+  },
+  {
+    "file": "art/k_garrote.webp",
+    "sha": "0ad6e565157e3ac475e6790ff88d1d093f9acbd2",
+    "size": 26696
+  },
+  {
+    "file": "art/k_grito.webp",
+    "sha": "41082da065295d3384956bed5f3c1c48746ce4b1",
+    "size": 23394
+  },
+  {
+    "file": "art/k_guardia.webp",
+    "sha": "ce8eaaa3fd0c0c79b1c55db6a1a6bcec360f1cab",
+    "size": 77242
+  },
+  {
+    "file": "art/k_hacha.webp",
+    "sha": "f570020fad21efe42181033ee5190208ea8901c6",
+    "size": 24742
+  },
+  {
+    "file": "art/k_hierbas.webp",
+    "sha": "9aa7ca2ff8287db23f68c9f739442649e556ee87",
+    "size": 23598
+  },
+  {
+    "file": "art/k_incendio.webp",
+    "sha": "481ea41827a046ff76708a7592c8c0e64a63acc1",
+    "size": 24660
+  },
+  {
+    "file": "art/k_lanza.webp",
+    "sha": "39c62f8d19f95654e934e4b7a4659ba39078bd18",
+    "size": 23506
+  },
+  {
+    "file": "art/k_lanza_ignea.webp",
+    "sha": "4e044595669d71ad8cc7fb71d37e1d14f272c816",
+    "size": 57582
+  },
+  {
+    "file": "art/k_lluvia.webp",
+    "sha": "63f39b9af98e59879fe85cd765dce44b5a55406e",
+    "size": 30514
+  },
+  {
+    "file": "art/k_maldicion.webp",
+    "sha": "5870f28fb9dcb04d9fefdc4e8403fa0d268dde32",
+    "size": 24514
+  },
+  {
+    "file": "art/k_martillo_esquirlas.webp",
+    "sha": "5facbcb118d996d6c64c07a6957398e85dc85e86",
+    "size": 81724
+  },
+  {
+    "file": "art/k_mazazo.webp",
+    "sha": "f4129d525242bae9eaeefbcdc271d269fe393cb9",
+    "size": 26652
+  },
+  {
+    "file": "art/k_muralla.webp",
+    "sha": "12f69b6d93fc07e66a80f188f8120fa69c5e790c",
+    "size": 28090
+  },
+  {
+    "file": "art/k_ojo.webp",
+    "sha": "db1a79ecbcb7fa3a276d335f2f6683bf5079fa8d",
+    "size": 23298
+  },
+  {
+    "file": "art/k_piedra.webp",
+    "sha": "3f9208caccdc1ec12b3474f56d9e7c58dc1848c6",
+    "size": 19414
+  },
+  {
+    "file": "art/k_pintura.webp",
+    "sha": "9b107f212d726fe40b50aacfd707a404f8302f1a",
+    "size": 19296
+  },
+  {
+    "file": "art/k_pua.webp",
+    "sha": "460c72deaa513e9752f9fdbecf0faf2d7ecc4f63",
+    "size": 82978
+  },
+  {
+    "file": "art/k_rugido.webp",
+    "sha": "4cdac2e86f459916bc25cb032b5a25007cc0c36a",
+    "size": 17098
+  },
+  {
+    "file": "art/k_rugido_cazador.webp",
+    "sha": "48abd78ef421a76566b7d7e4d043a4d261e45a27",
+    "size": 62852
+  },
+  {
+    "file": "art/k_tambor.webp",
+    "sha": "e7a08340d850c936eb7b7510d3bca7d3fbc453dd",
+    "size": 25588
+  },
+  {
+    "file": "art/k_torbellino.webp",
+    "sha": "58d99260583ee8b9825ea87997d006cea29d988d",
+    "size": 58362
+  },
+  {
+    "file": "art/k_totem.webp",
+    "sha": "97c4f5bf425f7e593eabf68c2f3374d3d62da8fe",
+    "size": 27640
+  },
+  {
+    "file": "art/k_trampa.webp",
+    "sha": "482df4c44d937ea3fa7264b7d3eb91a619c4aafa",
+    "size": 27474
+  },
+  {
+    "file": "art/lanzador.webp",
+    "sha": "cccc5c845f8139f80bc007f87fce648f2942d019",
+    "size": 43502
+  },
+  {
+    "file": "art/lobo.webp",
+    "sha": "ff2736cdfb8f8d08318841caf378ddfb18321a16",
+    "size": 48654
+  },
+  {
+    "file": "art/loboB.webp",
+    "sha": "ea0bdaaf76cf38b777f6719f54f12bb1b3939800",
+    "size": 59452
+  },
+  {
+    "file": "art/mamut.webp",
+    "sha": "8a011d380a6ae89ab639bceb8c33592e6f656bb6",
+    "size": 77780
+  },
+  {
+    "file": "art/mamutL.webp",
+    "sha": "cceed285a046de82173d0aa89a3224bbcae03413",
+    "size": 68416
+  },
+  {
+    "file": "art/map_bosque.webp",
+    "sha": "3a03b17c8ab7bee1624811242509d486a342cba0",
+    "size": 199586
+  },
+  {
+    "file": "art/map_tundra.webp",
+    "sha": "cb568e873b52dbbff1ff9ef7bc622edd0bca8fa2",
+    "size": 190038
+  },
+  {
+    "file": "art/map_volcan.webp",
+    "sha": "2c1d65a9b8f579c4ffa64259b2e6cf317f45348d",
+    "size": 159542
+  },
+  {
+    "file": "art/mat_cuero.webp",
+    "sha": "dd6d9afd0774a6f0dc938c5f36385c7fb509e426",
+    "size": 189196
+  },
+  {
+    "file": "art/mat_hueso.webp",
+    "sha": "87bc83e13db6103a019e9b3b41a72106960ef24b",
+    "size": 177894
+  },
+  {
+    "file": "art/mat_obsidiana.webp",
+    "sha": "db88a014c2f200d338520a94d3ab97c46060cd79",
+    "size": 170228
+  },
+  {
+    "file": "art/mono.webp",
+    "sha": "660b90317f730571c3023c24f60336f788d05c49",
+    "size": 57282
+  },
+  {
+    "file": "art/murcielago.webp",
+    "sha": "0e193a8f37074f5993f3180a748082384f826bb9",
+    "size": 48586
+  },
+  {
+    "file": "art/murcielagoB.webp",
+    "sha": "fccb4398a7aaab08b1b174b331eb6b85a9b506e8",
+    "size": 53704
+  },
+  {
+    "file": "art/o_ambar.webp",
+    "sha": "2dd1b7afc2a9fce5b0efcf4ce094a03c604e4a9b",
+    "size": 5650
+  },
+  {
+    "file": "art/o_colmillos.webp",
+    "sha": "56b8d6aa38ec16f5cf78d15ee7930c78452ab573",
+    "size": 4958
+  },
+  {
+    "file": "art/o_costillas.webp",
+    "sha": "7409322b9425670a637139873dcdf31e1d7eff26",
+    "size": 6534
+  },
+  {
+    "file": "art/o_craneo.webp",
+    "sha": "4b52b0b8acbf2fc440f1a9c71f65730885cacdbe",
+    "size": 6132
+  },
+  {
+    "file": "art/o_cuernos.webp",
+    "sha": "c2c2b8f0effbd2481a868d894f244764bca4c8a1",
+    "size": 5828
+  },
+  {
+    "file": "art/o_garrote.webp",
+    "sha": "587f08729d53c9a07c302c7d2212905b32b57b2e",
+    "size": 5146
+  },
+  {
+    "file": "art/o_hacha.webp",
+    "sha": "eb3dec56183a047cd845f451d0114c05fb792c3f",
+    "size": 5640
+  },
+  {
+    "file": "art/o_hueso.webp",
+    "sha": "227cfa9f0783e4b81e3bcf61bfae5c1aa3704ca0",
+    "size": 4324
+  },
+  {
+    "file": "art/o_lanza.webp",
+    "sha": "fe17fa65be7fd761258710808fdde7ac0fe9e7e2",
+    "size": 4446
+  },
+  {
+    "file": "art/o_lobo.webp",
+    "sha": "355aba358e56298706c8c3722beac9548550ebe7",
+    "size": 6044
+  },
+  {
+    "file": "art/o_oso.webp",
+    "sha": "bdd4d807dd3df94e9aba2d2cd2a19863a5c1343f",
+    "size": 6886
+  },
+  {
+    "file": "art/o_plumas.webp",
+    "sha": "b78f1727ca04953da4272f6ae25c9a0ab2860a12",
+    "size": 6334
+  },
+  {
+    "file": "art/o_sol.webp",
+    "sha": "3b7b4171da30662c307d17dd04b966c7a120df0d",
+    "size": 5988
+  },
+  {
+    "file": "art/oso.webp",
+    "sha": "cb5d36a49e5a45343be9644e2df13fff4ceb154b",
+    "size": 77488
+  },
+  {
+    "file": "art/osoB.webp",
+    "sha": "4cd019b4d0e75c7e0435f2b2273fbe4de5be75af",
+    "size": 70314
+  },
+  {
+    "file": "art/overworld_bosque.webp",
+    "sha": "e690b8cf80293f596c8b3233619b474a917a4cc8",
+    "size": 262022
+  },
+  {
+    "file": "art/overworld_tundra.webp",
+    "sha": "ffef67a170299ebdb747f39dc72b95a15a22c6b4",
+    "size": 259008
+  },
+  {
+    "file": "art/overworld_volcan.webp",
+    "sha": "a3b224f178470e9e64d8e0e28695b9ccc91a6e51",
+    "size": 219520
+  },
+  {
+    "file": "art/reward_altar.webp",
+    "sha": "ed877a979eed33c6133945a0a8b428ffc4e261b6",
+    "size": 219484
+  },
+  {
+    "file": "art/story_burn.webp",
+    "sha": "d82d859229b6e9aa16353c605a2796c95cd01d4e",
+    "size": 58622
+  },
+  {
+    "file": "art/story_camp.webp",
+    "sha": "5d659af5b333f17c5f63109a518b1d02b8530f75",
+    "size": 69092
+  },
+  {
+    "file": "art/story_e0.webp",
+    "sha": "ab4cb485abd6ae69d28ebfac18bc1a0840482f11",
+    "size": 78490
+  },
+  {
+    "file": "art/story_e0a.webp",
+    "sha": "74148fbe6b8f67f7eb9de5974968bbcb07ece78b",
+    "size": 68124
+  },
+  {
+    "file": "art/story_e0b.webp",
+    "sha": "1a2520c0377e57d8b80a57e8a601e2b8a579ab14",
+    "size": 71010
+  },
+  {
+    "file": "art/story_e1.webp",
+    "sha": "833ab0ae17e0590b2e39dec1e22bb3bc1430debf",
+    "size": 91068
+  },
+  {
+    "file": "art/story_e1a.webp",
+    "sha": "3b1c7a2a85cd702d6bf0645ce90caa70061c70be",
+    "size": 55244
+  },
+  {
+    "file": "art/story_e1b.webp",
+    "sha": "aeafdda9179f36bf88c161d08489d76b1869138e",
+    "size": 64278
+  },
+  {
+    "file": "art/story_e2.webp",
+    "sha": "dec3b923644f300b45492111c2f6fc743854213a",
+    "size": 89576
+  },
+  {
+    "file": "art/story_e2a.webp",
+    "sha": "b6a4f8bfbf8825acede1d92803b87664005ec582",
+    "size": 69408
+  },
+  {
+    "file": "art/story_e2b.webp",
+    "sha": "2edcedabc07cd751e3c1da5842942a3908a71282",
+    "size": 66154
+  },
+  {
+    "file": "art/story_e3.webp",
+    "sha": "c29301cb348849b72e3d128b427e21b49f3c6040",
+    "size": 110558
+  },
+  {
+    "file": "art/story_e3a.webp",
+    "sha": "6de3457b94dc5f649839a94a572505a184645a80",
+    "size": 95262
+  },
+  {
+    "file": "art/story_e3b.webp",
+    "sha": "11345e09cd57ed360579a10f143097d2270548db",
+    "size": 101668
+  },
+  {
+    "file": "art/story_e4.webp",
+    "sha": "b12fe4bbe7bf1384fe92fd61d71d2555adc6c512",
+    "size": 92740
+  },
+  {
+    "file": "art/story_e4a.webp",
+    "sha": "206d01351b3c8db2b408b4000e60ec1bc4c54fd0",
+    "size": 77370
+  },
+  {
+    "file": "art/story_e4b.webp",
+    "sha": "2d75832b8db9a3d41243223207328eddeeb549af",
+    "size": 86910
+  },
+  {
+    "file": "art/story_e5.webp",
+    "sha": "dbc184c47db7e0b921246e101d63a568474984d2",
+    "size": 75596
+  },
+  {
+    "file": "art/story_e5a.webp",
+    "sha": "ee2d4430b712c20931f7da63380f5f6adc93f4c6",
+    "size": 87674
+  },
+  {
+    "file": "art/story_e5b.webp",
+    "sha": "5f263785006f323891efcb0c17f02992dada00b1",
+    "size": 89174
+  },
+  {
+    "file": "art/story_lose.webp",
+    "sha": "6a5d0add8ee07096a12d3a5fc96163cda79bed33",
+    "size": 95236
+  },
+  {
+    "file": "art/story_sharp.webp",
+    "sha": "fb9abee5947ad3827358df31f933a0902e507e3d",
+    "size": 70356
+  },
+  {
+    "file": "art/story_treasure.webp",
+    "sha": "3215f1a0be0d06c33d553ad315162905b14eefff",
+    "size": 85554
+  },
+  {
+    "file": "art/story_win.webp",
+    "sha": "5daad6ec3bcef2ad39b08235ea55a723e4573020",
+    "size": 91744
+  },
+  {
+    "file": "art/tigre.webp",
+    "sha": "7f54e818ea765b46c9499ea281cfbd942088cac4",
+    "size": 55412
+  },
+  {
+    "file": "art/tigreF.webp",
+    "sha": "a7977b947cc3e8b401ebb0984a0b603048185fdc",
+    "size": 44954
+  },
+  {
+    "file": "art/u_brown.webp",
+    "sha": "62035655e72393bc91144b06b007b42e31c44ad8",
+    "size": 5872
+  },
+  {
+    "file": "art/u_btn.webp",
+    "sha": "79c2a749846415719bd462070a75bb7063872cd7",
+    "size": 6022
+  },
+  {
+    "file": "art/u_cuero.webp",
+    "sha": "3b72105010dbdb691a3e46a2c056b0d4f0fcdda7",
+    "size": 21374
+  },
+  {
+    "file": "art/u_ener.webp",
+    "sha": "b251d2633512cd849a018a03bb63212f2fa34d29",
+    "size": 7006
+  },
+  {
+    "file": "art/u_gear.webp",
+    "sha": "097bfc043bcaa11b7914c3b07e827b9f8e7b2888",
+    "size": 9976
+  },
+  {
+    "file": "art/u_gold.webp",
+    "sha": "8d659bb1a685eefc87e02631d210ae73f5f23772",
+    "size": 6406
+  },
+  {
+    "file": "art/u_gray.webp",
+    "sha": "d7f40d5b645b4e17edaa71507ffedede7377a707",
+    "size": 4608
+  },
+  {
+    "file": "art/u_green.webp",
+    "sha": "e7397ce96d98f01b43251093699f66b33688eeca",
+    "size": 2496
+  },
+  {
+    "file": "art/u_orange.webp",
+    "sha": "5409056622bf2d7a72f62e7662a7550292d3a2ec",
+    "size": 3036
+  },
+  {
+    "file": "art/u_papel.webp",
+    "sha": "2d873a52de2406eaaa50de6677b575daaf7d9558",
+    "size": 1526
+  },
+  {
+    "file": "art/u_piedra.webp",
+    "sha": "c79320a8b0b5742cd5469ad5a4311660127de905",
+    "size": 17398
+  },
+  {
+    "file": "art/u_red.webp",
+    "sha": "7574950af1140296ff97ae722c2d9c4e95515d15",
+    "size": 2412
+  },
+  {
+    "file": "art/u_slot.webp",
+    "sha": "0cafbeee312041f54162b39e68e99e2592154e10",
+    "size": 1648
+  },
+  {
+    "file": "art/u_vida.webp",
+    "sha": "8883f0b502a145a78f9014dad7b2451ddcdf9ae8",
+    "size": 6470
+  },
+  {
+    "file": "art/u_x.webp",
+    "sha": "e487cf842e1f4a988a81fb1c21e673e454e8f59a",
+    "size": 2924
+  },
+  {
+    "file": "art/ui_btn_n.webp",
+    "sha": "555f08f962af000fee6a16ba3c4166e926049608",
+    "size": 42408
+  },
+  {
+    "file": "art/ui_energy_n.webp",
+    "sha": "b0a1c339129ac0f9adb9bc60e9b0a563a58f699c",
+    "size": 23646
+  },
+  {
+    "file": "art/ui_gold_n.webp",
+    "sha": "343e1e1cbd9d6072dd9ab4219f0ccac8eb397f1c",
+    "size": 43906
+  },
+  {
+    "file": "art/ui_gray_n.webp",
+    "sha": "40ebc5879acb4f5ca944449fcda73d076a4ee685",
+    "size": 39228
+  },
+  {
+    "file": "art/ui_green_n.webp",
+    "sha": "1de342ea2e818911da52db0941fe9a117741e8eb",
+    "size": 36644
+  },
+  {
+    "file": "art/ui_hp_foe.webp",
+    "sha": "94072673e3036661442e5ccccd925de6c8aace93",
+    "size": 26030
+  },
+  {
+    "file": "art/ui_hp_player.webp",
+    "sha": "fbc1bea483793fb2b9785c1dd47cc2e4e59deaba",
+    "size": 23604
+  },
+  {
+    "file": "art/ui_intent_n.webp",
+    "sha": "146f806fcb6e425684836b025587232c1f8333eb",
+    "size": 22128
+  },
+  {
+    "file": "art/ui_menu_v6.webp",
+    "sha": "18b0cf5a2a353c43691f38ae5c7cf6c20a3ccad2",
+    "size": 51468
+  },
+  {
+    "file": "art/ui_node_boss.webp",
+    "sha": "ded8af7b6caefe0484a628d8c317b379ae9cda85",
+    "size": 23086
+  },
+  {
+    "file": "art/ui_node_camp.webp",
+    "sha": "3f19d86a0c4ca41e9ca5f06ae26b2f49d17c7279",
+    "size": 23280
+  },
+  {
+    "file": "art/ui_node_cave.webp",
+    "sha": "8ad2dd06dd9ca4bffff1846c784bdfe3036eeef7",
+    "size": 24224
+  },
+  {
+    "file": "art/ui_node_el.webp",
+    "sha": "c3ab92646854458fa95049d6245ab7d700061857",
+    "size": 23058
+  },
+  {
+    "file": "art/ui_node_fight.webp",
+    "sha": "62855d56f55dde075b61aae4c948503328033c7f",
+    "size": 22356
+  },
+  {
+    "file": "art/ui_node_treasure.webp",
+    "sha": "aba1dbb4bf476f2663b7177e9964dfb62220a8a8",
+    "size": 23844
+  },
+  {
+    "file": "art/ui_panel_dark.webp",
+    "sha": "be4dada9604ff86b5f2235c480d7414431c43084",
+    "size": 184474
+  },
+  {
+    "file": "art/ui_panel_light.webp",
+    "sha": "a0125b6748399d1ca0b9503a26dfa764eb7f85ff",
+    "size": 163572
+  },
+  {
+    "file": "art/ui_pile_v6.webp",
+    "sha": "e89561d3128d69766663bdbbc0f1853d2fd88062",
+    "size": 29240
+  },
+  {
+    "file": "art/ui_skill_v6.webp",
+    "sha": "69bdbc49216a4614012cf86b13dcabdc94bed512",
+    "size": 29862
+  },
+  {
+    "file": "art/ui_turn_v6.webp",
+    "sha": "577253ea08d4131245a0ff5c7500aac77e442318",
+    "size": 64530
+  },
+  {
+    "file": "art/vfx_fire.webp",
+    "sha": "f2bccdc9aa86048c82d970a5fc48d457a48cfb81",
+    "size": 52110
+  },
+  {
+    "file": "art/vfx_impact.webp",
+    "sha": "878153c43a1f367e5168c086f10e4a9dbd8fb70c",
+    "size": 61556
+  },
+  {
+    "file": "art/vfx_reward.webp",
+    "sha": "9b71f0000de35044ac8e20717577f33d30490b99",
+    "size": 63120
+  },
+  {
+    "file": "art/vfx_shield.webp",
+    "sha": "ca3a4645764c76a6994c10c4258e3fa3639b9619",
+    "size": 56214
+  },
+  {
+    "file": "art/vfx_slash.webp",
+    "sha": "ec69e88b30afda60cd1eb82d6c9e7f661501b245",
+    "size": 53730
+  },
+  {
+    "file": "art/vfx_venom.webp",
+    "sha": "2f3ad33b3868b72e60513ddcf9c581e4e022a301",
+    "size": 69228
+  },
+  {
+    "file": "art/vibora.webp",
+    "sha": "ef244ca33b7730962efe00431b12acb7457b8c77",
+    "size": 48166
+  },
+  {
+    "file": "art/viboraB.webp",
+    "sha": "1cfe40b1f09ba39a37b062fa6f976a9feb7e333c",
+    "size": 43298
+  }
+]

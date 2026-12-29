@@ -1,0 +1,137 @@
+/* V14 · Pantallas de recompensa ilustradas. Portrait only. */
+.v14p-stage{display:none}
+@media (orientation:portrait){
+ #ov.altarReward.on,#ov.v14p-reward-detail.on,#ov.rewardFinish.on{background:#181021 url(art/v14-premios/reward_bg.webp) center/100% 100% no-repeat;gap:0;color:#ffe5aa;font-family:V12Nunito,sans-serif}
+ #ov.altarReward.on{justify-content:flex-start;align-items:center}
+ #ov.altarReward .rewardSummary{background:none!important;border:0;gap:2px;padding:0 6px 3px!important;flex:0 0 auto;max-width:520px;position:relative}
+ #ov.altarReward .rewardSummary .title-victoria{order:-4;width:74%;max-width:none;height:clamp(67px,10vh,96px);background:url(art/v14-premios/victoria_titulo.webp) center/contain no-repeat}
+ #ov.altarReward .rewardSummary .title-victoria img{opacity:0}
+ #ov.altarReward .rewardSummary:has(.v14p-stage) .rewardEyebrow,#ov.altarReward .rewardSummary:has(.v14p-stage) .fightStats{display:none}
+ #ov.altarReward .v14p-stage,#ov.rewardFinish .v14p-stage{display:block;order:-3;white-space:nowrap;padding:4px 16px;font:700 11px/1 var(--b);text-shadow:1px 1px #2b110b;border:5px solid transparent;border-image:url(art/v14-premios/stat_frame.webp) 9 18/5px 8px stretch;background:url(art/v13-premios/wood_tile.webp) center/80px;min-height:23px}
+ #ov.altarReward .rewardSummary .tag,#ov.rewardFinish .bossSummary .tag{order:-2;margin:0!important;padding:2px 12px;color:#ffce52;text-shadow:1px 2px #4a2008;font:800 11px/1 var(--b);border:4px solid transparent;border-image:url(art/v14-premios/bonus_frame.webp) 9 18/4px 7px stretch;background:#472318}
+ #ov.altarReward .lootLabel{font-size:0;height:0;margin:0}
+ #ov.altarReward .loot.earned{width:auto;max-width:96%;justify-content:center;gap:4px;margin:0;flex-wrap:nowrap}
+ #ov.altarReward .loot.earned .earnedChip,#ov.rewardFinish .loot.earned .earnedChip{background:url(art/v13-premios/wood_tile.webp) center/80px;border:6px solid transparent;border-image:url(art/v14-premios/loot_frame.webp) 15 23/7px 10px stretch;display:flex;flex-flow:column;align-items:center;padding:0 10px;min-width:61px;gap:0;box-shadow:none}
+ #ov.altarReward .earnedChip img{width:24px!important;height:24px!important}
+ #ov.altarReward .earnedChip b{font-size:17px}
+ #ov.altarReward .earnedChip small{font-size:8px;color:#ffe3ab}
+ #ov.altarReward .rewardSummary:has(.title-tesoro) .themedTitle img{max-height:68px}
+ #ov.altarReward .rewardPick.altarPick{flex:1 0 auto;width:100%;max-width:520px;min-height:0;justify-content:space-between;background:none!important;gap:3px;margin:0;padding:0 5px 4px;box-shadow:none}
+ #ov.altarReward .altarPick::after,#ov.altarReward .altarPick::before{display:none}
+ #ov.altarReward .altarPick .rewardLabel{padding:0;gap:0}
+ #ov.altarReward .altarPick .rewardLabel>b{height:clamp(64px,10.4vh,100px);width:82%;background:url(art/v14-premios/elige_titulo.webp) center/contain no-repeat}
+ #ov.altarReward .rewardLabel>small{background:none;font:800 13px/1 var(--b);text-shadow:0 2px #190c08,0 0 4px #1c0908;padding:0;margin:-4px 0 0}
+ #ov.altarReward .altarPick .rewardCards,#ov.altarReward .altarPick .rewardCards:has(>button:nth-child(4)){margin:0 auto;padding:4px 2px 0;gap:4px;flex:0 0 auto;align-items:flex-end}
+ #ov.altarReward .rewardCards>button{--cw:min(30vw,143px)}
+ #ov.altarReward .rewardCards:has(>button:nth-child(4))>button{--cw:min(22.4vw,108px)}
+ #ov.altarReward .rewardRarity{background:none;border:0;color:#ffe0a7;text-shadow:0 2px #180b10;padding:1px}
+ #ov.altarReward .v13p-caption{margin:5px 0 0;min-height:51px;width:88%;gap:2px;padding:6px 10px;border:8px solid transparent;border-image:url(art/v14-premios/caption_frame.webp) 24 35/11px 16px stretch;background:url(art/v13-premios/wood_tile.webp) center/85px}
+ #ov.altarReward .v13p-caption b{color:#ffe9b4;font-size:15px}
+ #ov.altarReward .v13p-caption small{font-size:11px;color:#f9d593}
+ #ov.altarReward .offerActions{width:93%;gap:2px;padding:0;margin:0}
+ #ov.altarReward .offerActions #applyCard{height:clamp(55px,8vh,75px);background-image:url(art/v14-premios/add_button.webp);background-size:contain}
+ #ov.altarReward .offerActions #applyCard:disabled{filter:brightness(.73) saturate(.65)}
+ #ov.altarReward .offerActions .secondaryAction{flex:1 1 28%;padding:0!important;max-width:32%;min-width:0;height:clamp(42px,6.1vh,65px);font-size:0;border:0;background:center/contain no-repeat;box-shadow:none;text-decoration:none}
+ #ov.altarReward .offerActions #v13pDetail{background-image:url(art/v14-premios/ver_button.webp)}
+ #ov.altarReward .offerActions #compareLoot{background-image:url(art/v14-premios/compare_button.webp)}
+ #ov.altarReward .offerActions #ovx{background-image:url(art/v14-premios/skip_button.webp)}
+ #ov.altarReward .v13p-count{margin-bottom:2px;border:5px solid transparent;border-image:url(art/v14-premios/count_frame.webp) 11 18/6px 9px stretch;background:url(art/v13-premios/wood_tile.webp);padding:4px 14px;font-size:12px}
+ #ov.v14p-reward-detail.on{padding:6px 8px max(6px,var(--sb));justify-content:flex-start;align-items:center;overflow:auto}
+ #ov.v14p-reward-detail .inspect{width:100%;max-width:480px;min-height:100%;flex-direction:column;flex-wrap:nowrap;justify-content:space-between;margin:0;gap:5px;padding:18px 0 0}
+ #ov.v14p-reward-detail .inspect>.card{--cw:min(57vw,240px,42vh);flex:none;filter:drop-shadow(0 5px 8px #08050a) drop-shadow(0 0 10px #edaf4e66)}
+ #ov.v14p-reward-detail .inspect .pan{width:95%;max-width:none;flex:0 0 auto;display:flex;flex-direction:column;gap:5px;border:none;border-radius:0;padding:0;background:none;box-shadow:none;text-align:center}
+ #ov.v14p-reward-detail .inspect .pan>b{display:block;color:#ffdfa0;font:700 16px/1.2 var(--b);padding:12px;border:8px solid transparent;border-image:url(art/v14-premios/inspect_plate.webp) 24 27/10px 12px stretch;background:url(art/v13-premios/wood_tile.webp) center/100px}
+ #ov.v14p-reward-detail .inspect .pan>p{margin:0;padding:4px 7px;font:700 13px/1.2 var(--b);color:#ffe6ba;background:#211518b9;text-shadow:0 1px #190d0c}
+ #ov.v14p-reward-detail .inspect .pan .compare{background:none;color:#ffd17f;font-weight:800}
+ #ov.v14p-reward-detail .inspect .row{display:flex;justify-content:center;gap:25px;margin:0}
+ #ov.v14p-reward-detail .inspect .row>b{color:#ffdeb1}
+ #ov.v14p-reward-detail .inspect #prev,#ov.v14p-reward-detail .inspect #next{font-size:0;min-width:0;width:65px;height:48px;border:0;background:center/contain no-repeat;box-shadow:none}
+ #ov.v14p-reward-detail .inspect #prev{background-image:url(art/v14-premios/prev_button.webp)}
+ #ov.v14p-reward-detail .inspect #next{background-image:url(art/v14-premios/next_button.webp)}
+ #ov.v14p-reward-detail #applyCard,#ov.v14p-reward-detail #backDeck{font-size:0;border:0;background:center/contain no-repeat;box-shadow:none;width:100%;height:66px;margin:0}
+ #ov.v14p-reward-detail #applyCard{background-image:url(art/v14-premios/add_button.webp)}
+ #ov.v14p-reward-detail #backDeck{background-image:url(art/v14-premios/options_button.webp);height:53px}
+ #ov.immersiveStory.on{background:#17121c;isolation:isolate}
+ #ov.immersiveStory .immersiveFrame{background:#201519;min-height:100%;position:relative}
+ #ov.immersiveStory .sceneVisual{aspect-ratio:1.12;position:relative;overflow:hidden}
+ #ov.immersiveStory .sceneVisual>.storyArt{object-fit:cover;width:100%;height:100%}
+ #ov.immersiveStory [data-scene=e0] .sceneVisual>.storyArt{content:url(art/v14-premios/cave_scene.webp);object-fit:cover}
+ #ov.immersiveStory [data-scene=e0] #e1{--spotX:73%!important;--spotY:33%!important}
+ #ov.immersiveStory [data-scene=e0] #e2{--spotX:80%!important;--spotY:75%!important}
+ #ov.immersiveStory .sceneDialogue{background:linear-gradient(#291b1c,#1d131b);border:0;border-image:none;margin-top:-25px;z-index:2;gap:6px;padding:0 12px max(14px,var(--sb));flex:1}
+ #ov.immersiveStory .sceneKicker{position:absolute;top:calc(-87vw + 31px);left:16%;right:16%;height:36px;text-align:center;display:grid;place-items:center;font-size:11px;letter-spacing:1px;border:6px solid transparent;border-image:url(art/v14-premios/cave_header_frame.webp) 17 28/7px 12px stretch;background:url(art/v13-premios/wood_tile.webp)}
+ #ov.immersiveStory .dialogueTitle{text-align:center;min-height:59px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:9px;border:10px solid transparent;border-image:url(art/v14-premios/cave_title_frame.webp) 25 40/13px 19px stretch;background:url(art/v13-premios/wood_tile.webp) center/110px}
+ #ov.immersiveStory .dialogueTitle h2{text-align:center;font-size:clamp(21px,6vw,28px);margin:0}
+ #ov.immersiveStory .dialogueTitle>span{font-size:10px;text-align:center;margin-top:2px}
+ #ov.immersiveStory .sceneNarration{text-align:center;font-size:14px;line-height:1.28;padding:0 8px}
+ #ov.immersiveStory .v13p-scene-actions{gap:6px}
+ #ov.immersiveStory .v13p-scene-actions .actionTile{min-height:59px;padding:7px 12px;border:8px solid transparent;border-image:url(art/v14-premios/cave_action_frame.webp) 17 37/10px 16px stretch;background:url(art/v13-premios/wood_tile.webp) center/100px;grid-template-columns:42px minmax(0,1fr) 14px}
+ #ov.immersiveStory .v13p-scene-actions .actionTile .actionIcon{width:40px;height:40px}
+ #ov.immersiveStory .v13p-scene-actions .actionTile b{font-size:15px}
+ #ov.immersiveStory .sceneChoice{background:none;border:0;padding:0;gap:2px}
+ #ov.immersiveStory .sceneChoice #sceneConfirm{width:100%;min-height:46px}
+ #ov.immersiveStory .sceneDialogue::after{content:"";position:relative;display:block;width:calc(100% + 24px);height:clamp(23px,6vh,51px);margin:auto -12px -14px;flex:none;background:url(art/v14-premios/cave_footer.webp) bottom/100% auto no-repeat;pointer-events:none}
+ #ov.rewardFinish.on{justify-content:flex-start}
+ #ov.rewardFinish .bossSummary{padding:10px 8px;width:96%;max-width:520px;border:0;box-shadow:none;background:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;margin:0;min-height:96%;gap:5px}
+ #ov.rewardFinish .bossSummary .themedTitle{order:-5}
+ #ov.rewardFinish .bossSummary .themedTitle img{max-height:110px;width:auto}
+ #ov.rewardFinish .bossSummary .rewardEyebrow,#ov.rewardFinish .bossSummary .fightStats{display:none}
+ #ov.rewardFinish .bossSummary::before{content:"";order:-1;width:100%;height:36vh;background:url(art/story_win.webp) center/cover no-repeat;mask-image:linear-gradient(transparent,#000 10%,#000 90%,transparent)}
+ #ov.rewardFinish .bossSummary .primaryAction{font-size:0;width:100%;height:75px;background:url(art/v13-premios/btn_home.webp) center/contain no-repeat}
+ #ov.rewardFinish .primaryAction span{display:none}
+}
+@media (orientation:portrait){
+ /* Optical alignment: the inspected card rests above the glowing pedestal. */
+ #ov.v14p-reward-detail .inspect{padding-top:clamp(54px,10vh,91px);justify-content:space-evenly}
+ #ov.v14p-reward-detail .inspect>.card{--cw:min(62vw,250px,44vh)}
+ #ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .sceneVisual{aspect-ratio:.84}
+ #ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .sceneKicker{top:calc(-117vw + 40px)}
+ #ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .sceneVisual>.storyArt{object-fit:fill}
+ #ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .sceneDialogue{justify-content:flex-start}
+ #ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .sceneNarration{margin:5px 0}
+ #ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .v13p-scene-actions{gap:8px}
+ #ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .v13p-scene-actions .actionTile{min-height:68px}
+ #ov.immersiveStory .immersiveFrame.sceneResolved .sceneVisual{aspect-ratio:.88}
+ #ov.immersiveStory .immersiveFrame.sceneResolved .sceneKicker{top:calc(-111vw + 39px)}
+ #ov.immersiveStory .sceneDialogue{background:linear-gradient(#2a1c1a 0%,#201718e6 48%,#201517d0 76%,#17151a),url(art/v13-premios/wood_tile.webp) center/180px}
+ #ov.rewardFinish .loot.earned .earnedChip,#ov.altarReward .loot.earned .earnedChip{border-image-slice:13 20 6 20}
+ #ov.rewardFinish .bossSummary::before{height:40vh;margin:0 -8px;width:calc(100% + 16px);background-size:cover;mask-image:linear-gradient(transparent,#000 10%,#000 87%,transparent)}
+ #ov.rewardFinish .lootLabel{font-size:0;height:28px;width:100%;background:url(art/v13-premios/title_loot.webp) center/contain no-repeat;margin:0}
+ #ov.runSummary.on{background:#201927 url(art/v14-premios/reward_bg.webp) center/100% 100% no-repeat}
+ #ov.runSummary .chapterBody{border:0;background:linear-gradient(#2a1818b0,#171019c0);margin-top:-9px;padding:6px 10px 10px}
+ #ov.runSummary .sceneChapter{background:none}
+ #ov.runSummary .chapterArt .storyArt{height:clamp(230px,33vh,320px)}
+ #ov.runSummary .chapterCopy,#ov.runSummary .chapterOutcome,#ov.runSummary .chapterNotice,#ov.runSummary .trailGoal{background:url(art/v13-premios/wood_tile.webp);border:7px solid transparent;border-image:url(art/v14-premios/caption_frame.webp) 24 35/9px 13px stretch}
+ #ov.runSummary .loot .earnedChip{background:url(art/v13-premios/wood_tile.webp);border:6px solid transparent;border-image:url(art/v14-premios/loot_frame.webp) 13 20 6 20/7px 9px stretch}
+}
+@media (orientation:portrait){
+ #ov.immersiveStory .immersiveFrame.hasSpots .sceneVisual,#ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .sceneVisual{aspect-ratio:.96}
+ #ov.immersiveStory .immersiveFrame.hasSpots .sceneVisual>.storyArt,#ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .sceneVisual>.storyArt{object-fit:cover;object-position:center}
+ #ov.immersiveStory .immersiveFrame.hasSpots .sceneKicker,#ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .sceneKicker{top:calc(-102vw + 36px)}
+ #ov.immersiveStory [data-scene=e0] #e1{--spotX:78%!important;--spotY:31%!important}
+ #ov.immersiveStory [data-scene=e0] #e2{--spotX:85%!important;--spotY:75%!important}
+}
+@media (orientation:portrait){
+ #ov.immersiveStory .immersiveFrame.hasSpots .sceneVisual,#ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .sceneVisual,#ov.immersiveStory .immersiveFrame.sceneResolved .sceneVisual{height:clamp(360px,55vh,480px);aspect-ratio:auto}
+ #ov.immersiveStory .immersiveFrame.hasSpots .sceneKicker,#ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .sceneKicker,#ov.immersiveStory .immersiveFrame.sceneResolved .sceneKicker{top:calc(36px - clamp(360px,55vh,480px))}
+ #ov.immersiveStory [data-scene=e0] .sceneVisual>.storyArt{object-position:52% center}
+ #ov.immersiveStory [data-scene=e0] #e1{--spotX:81%!important;--spotY:31%!important}
+ #ov.immersiveStory [data-scene=e0] #e2{--spotX:88%!important;--spotY:75%!important}
+ #ov.immersiveStory .immersiveFrame.hasSpots:not(:has(.sceneChoice:not(:empty))) .v13p-scene-actions .actionTile{min-height:74px}
+ #ov.immersiveStory .dialogueTitle h2{font-size:clamp(20px,5.7vw,27px)}
+ #ov.immersiveStory .sceneDialogue{padding-bottom:12px}
+ #ov.immersiveStory .sceneDialogue::after{height:clamp(25px,6vh,54px);margin:auto -12px -12px}
+ #ov.rewardFinish .bossSummary::before{width:100%;height:39vh;margin:0;mask-image:linear-gradient(transparent,#000 12%,#000 85%,transparent),linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent);mask-composite:intersect}
+ #ov.rewardFinish .bossSummary .loot.earned .earnedChip{min-height:79px;padding:3px 11px 7px;justify-content:center;border-image-slice:12 18 3 18}
+ #ov.rewardFinish .bossSummary .earnedChip small{font-size:10px;line-height:1.1;margin-top:2px;text-shadow:1px 1px #200d08}
+}
+@media (orientation:portrait){
+ #ov.immersiveStory [data-scene=e0] #e1{--spotX:85%!important;--spotY:31%!important}
+ #ov.immersiveStory [data-scene=e0] #e2{--spotX:93%!important;--spotY:75%!important}
+ #ov.immersiveStory [data-scene=e0] .sceneHotspot .objectGlint{opacity:0}
+ #ov.immersiveStory [data-scene=e0] .sceneHotspot::after{transform:translateX(-88%);background:url(art/v13-premios/wood_tile.webp);border:4px solid transparent;border-image:url(art/v14-premios/stat_frame.webp) 9 18/5px 8px stretch;padding:2px 8px}
+}
+@media (orientation:portrait){
+ #ov.rewardFinish .bossSummary .loot.earned .earnedChip{background:url(art/v13-premios/wood_tile.webp) center/85px;border:7px solid transparent;border-image:url(art/v14-premios/loot_frame.webp) 13 26 7 26/8px 11px stretch;min-width:77px;padding:3px 8px 5px;gap:2px}
+ #ov.rewardFinish .bossSummary .earnedChip img{width:28px!important;height:28px!important;object-fit:contain}
+}
