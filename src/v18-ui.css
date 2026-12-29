@@ -38,3 +38,21 @@ body:not(.land) #ov:not(.win)>.grid.static>button{--cw:calc((100cqw - 20px)/3);w
  #map #mleg p,#map #mexp p{font-size:13px;line-height:1.25;margin:6px 0 0}
 }
 @media(min-width:1080px) and (max-height:760px){#map .side .li{padding:2px 0}#map #mleg p{display:none}}
+
+/* La carta que juega el rival solo existe dentro de la pelea. */
+body:not(:has(#fight.on)) #ecard{display:none}
+
+/* Pelea en PC y horizontal: el lugar con su placa (como en celular), el reloj legible y la regla del mentor bajo el aviso, sin pisarlo. */
+body.land #fight .ftop{align-items:flex-start}
+body.land #fight #fterr{display:flex;align-items:center;justify-content:center;min-width:230px;height:44px;margin:6px 0 0 4px;padding:0 30px 5px;box-sizing:border-box;background:url(art/v13_combat/header.webp) center/100% 100% no-repeat;color:#fff0cc;font:900 14px/1 var(--b);text-shadow:0 1px 2px #150b0a,1px 1px #241008,-1px -1px #241008;white-space:nowrap}
+body.land #fight #timer{width:57px;height:45px;display:grid;place-items:center;background:url(art/v13_combat/timer.webp) center/100% 100% no-repeat;font:900 15px/1 var(--b);color:#ffdf66;text-shadow:1px 2px #3d190d,-1px -1px #3d190d}
+body.land #fight #timer.v18turns{display:flex;justify-content:center;gap:2px}
+body.land #fight #timer.v18turns img{width:15px;height:15px}
+body.land #fight #v15rule{top:calc(var(--st,0px) + 58px)}
+@media (max-height:510px){body.land #fight #fterr{background:none;min-width:0;height:auto;margin:6px 0 0 8px;padding:0;font-size:12.5px}body.land #fight #timer{width:48px;height:38px;font-size:13px}body.land #fight #v15rule{top:calc(var(--st,0px) + 47px)}}
+/* Botón «Mano» en PC: icono y nombre dentro del marco (antes la palabra se salía). */
+body.land #fight #bot #viewHand{width:52px;height:52px;min-height:0;padding:2px 0 0;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;flex:none}
+body.land #fight #bot #viewHand img{display:block;width:24px;height:24px}
+body.land #fight #bot #viewHand span{display:block;font:800 10.5px/1 var(--b);color:#ffe2a8}
+/* «Fin de turno» cabe dentro de la tabla, sin pisar las piedras de los lados. */
+body.land #fight #bot #endt .turnLong{font-size:14px}

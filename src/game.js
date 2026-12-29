@@ -1301,9 +1301,10 @@ function alignHealth(){
  const ph=$('plinfo'),fh=$('foeinfo');
  // Never anchor life to an animated sprite bounding box (enter/lunge/scale).
  const stable=el=>({top:el.offsetTop,left:el.offsetLeft,width:el.offsetWidth,height:el.offsetHeight});
- const vh=L.lnd?h:stable($('pl')),vf=L.lnd?f:stable($('foe'));
+ // V18: también en horizontal se mide la caja quieta; con la animación de entrada la vida del rival quedaba bajo el reloj.
+ const vh=stable($('pl')),vf=stable($('foe'));
  const maxInfo=Math.max(ph.offsetHeight,fh.offsetHeight,52);
- const y=L.lnd?(L.H<510?Math.max(28,Math.min(h.top,f.top)-65):Math.max(62,Math.min(h.top,f.top)-81)):Math.max(76,Math.min(vh.top,vf.top)-maxInfo-8);
+ const y=L.lnd?(L.H<510?Math.max(28,Math.min(vh.top,vf.top)-65):Math.max(62,Math.min(vh.top,vf.top)-81)):Math.max(76,Math.min(vh.top,vf.top)-maxInfo-8);
  for(const [id,r] of [['plinfo',vh],['foeinfo',vf]]){const el=$(id),w=el.offsetWidth||Math.min(168,L.W*.43);el.style.bottom='auto';el.style.top=y+'px';el.style.left=Math.max(7,Math.min(L.W-w-7,r.left+r.width/2-w/2))+'px'}
  // Purely visual positions: status rows are measured, life bars remain aligned.
  const tl=$('foe').querySelector('.tel'),env=$('env');
