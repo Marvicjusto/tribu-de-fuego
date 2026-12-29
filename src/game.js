@@ -260,12 +260,15 @@ function canPay(cost){return Object.entries(cost).every(([k,v])=>S.res[k]>=v)}
 function banner(txt,sub,cls=''){const b=$('banner');b.className='banner '+cls;b.innerHTML=`<b>${txt}</b>${sub?`<small>${sub}</small>`:''}`;anim(b,'show');sfx.banner()}
 
 /* ---------- landscape ---------- */
-const BGI={};Object.keys(ART).filter(n=>n.startsWith('bg_')||n.startsWith('map_')).forEach(n=>{if(!ART[n])return;const i=new Image();i.fetchPriority=n==='bg_aldea'?'high':'low';i.src=SRC(n);i.onload=()=>{try{if($('village').classList.contains('on'))drawVillage();if(F)land($('fland'),TERR[run.t],'fight');if(run&&$('map').classList.contains('on'))drawMap();land($('tland'),TERR[0],'vill')}catch(e){}};BGI[n]=i});
+// V18: los fondos se cargan cuando hacen falta (antes se bajaban los 16 al abrir el juego)
+const BGI={};function bgNeed(n){if(!n||!ART[n])return null;if(BGI[n])return BGI[n];const i=new Image();i.decoding='async';i.fetchPriority=n.startsWith('bg_aldea')?'high':'low';i.onload=()=>{try{if($('village').classList.contains('on'))drawVillage();if(F)land($('fland'),TERR[run.t],'fight');if(run&&$('map').classList.contains('on'))drawMap();land($('tland'),TERR[0],'vill')}catch(e){}};i.src=SRC(n);BGI[n]=i;return i}
+bgNeed('bg_aldea');bgNeed('bg_aldea_'+(innerWidth>innerHeight?'horizontal':'vertical')+'_nuevo');
 // Align the artwork's ground edge with the gameplay plane in every orientation.
 function landImg(cv,t,mode){
   const original=mode==='vill'?'bg_aldea':'bg_'+(t.amb||'bosque');
   const candidate=original+'_'+(isLand()?'horizontal':'vertical')+'_nuevo';
   const mapKey='map_'+t.amb;
+  bgNeed(original);if(['fland','vland'].includes(cv.id))bgNeed(candidate);if(cv.id==='mland'){bgNeed(mapKey);bgNeed(original+'_'+(isLand()?'horizontal':'vertical')+'_nuevo')}
   const key=cv.id==='mland'&&BGI[mapKey]?.complete&&BGI[mapKey]?.naturalWidth?mapKey:['fland','vland'].includes(cv.id)&&BGI[candidate]?.complete&&BGI[candidate]?.naturalWidth?candidate:original,im=BGI[key];
   if(!im||!im.complete||!im.naturalWidth)return false;
   const W=Math.max(1,cv.clientWidth||innerWidth),H=Math.max(1,cv.clientHeight||innerHeight);cv.width=W;cv.height=H;
@@ -2054,7 +2057,10 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layout
 function showIntroV16(done=()=>{}){
   const box=$('introV16'),vid=$('introVideoV16'),skip=$('introSkipV16'),play=$('introStartV16');
   const params=new URLSearchParams(location.search);
-  if(params.get('intro')==='0'||!box||!vid)return done();
+  // V18: la cinemática sale sola solo la primera vez (pesa); después se ve desde Historia o con ?intro=1
+  let seen=false;try{seen=localStorage.getItem('tribu_intro_v18')==='1'}catch(e){}
+  if(params.get('intro')==='0'||(seen&&params.get('intro')!=='1')||!box||!vid)return done();
+  try{localStorage.setItem('tribu_intro_v18','1')}catch(e){}
   let closed=false,watchdog;
   box.hidden=false;vid.muted=muted;music(false);
   function finish(){
@@ -2068,8 +2074,9 @@ function showIntroV16(done=()=>{}){
   function pauseIntro(){if(document.hidden)vid.pause();else if(!closed&&play.hidden)begin()}
   function begin(){
     clearTimeout(watchdog);play.hidden=true;
-    vid.play().catch(()=>{if(!closed)play.hidden=false});
-    watchdog=setTimeout(()=>{if(!closed&&(vid.readyState<2||vid.error))finish()},12000);
+    // V18: si el navegador no deja sonar el video sin un toque (Android, iPhone), arranca en silencio
+    vid.play().catch(()=>{if(closed)return;vid.muted=true;return vid.play().catch(()=>{if(!closed)play.hidden=false})});
+    watchdog=setTimeout(()=>{if(!closed&&(vid.readyState<2||vid.error))finish()},9000);
   }
   skip.onclick=finish;play.onclick=begin;
   vid.addEventListener('ended',finish,{once:true});vid.addEventListener('error',finish,{once:true});
@@ -2494,7 +2501,7 @@ function warmArt(){
   function loadNext(){if(!queue.length)return;const i=new Image();i.fetchPriority='low';i.onload=i.onerror=loadNext;i.src=SRC(queue.shift())}
   for(let i=0;i<4;i++)loadNext();
 }
-window.addEventListener('load',warmArt,{once:true});
+window.addEventListener('load',()=>setTimeout(warmArt,2500),{once:true});
 Promise.race([Promise.all(imgs),wait(2000)]).then(()=>window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{}));
 }
 
