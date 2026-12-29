@@ -71,7 +71,7 @@ async function overlay(ov){
     click(pickH);await sleep(2);click(pickH);return}
   if(/Afilar una carta|Quemar una carta/.test(ov.textContent)&&q('.grid [data-i]')){const g=[...ov.querySelectorAll('.grid [data-i]')];return click(g[R(g.length)])}
   if(q('#applyCard'))return click(q('#applyCard'));
-  for(const id of ['#campDone','#ok','#sceneConfirm','#resume','#backTactics','#returnHand','#ovx'])if(q(id))return click(q(id));
+  for(const id of ['#v18newOk','#campDone','#ok','#sceneConfirm','#resume','#backTactics','#returnHand','#ovx'])if(q(id))return click(q(id));
   const b=q('button:not([disabled])');if(b){V('overlay_generico');return click(b)}
 }
 (async()=>{await sleep(400);
@@ -82,7 +82,10 @@ async function overlay(ov){
   for(let k=0;k<20&&$('ov').classList.contains('on');k++){await overlay($('ov'));await sleep(4)}
   if(['optimizador'].includes(P)){for(const b of ['hoguera','muro','taller','despensa','totem','choza'])for(let k=0;k<2;k++){click(d.querySelector(`[data-b="${b}"]`));await sleep(1);const u=$('upg');if(u&&!u.disabled){click(u);await sleep(1)}}}
   if(process.env.T){const tb=d.querySelector(`[data-t="${process.env.T}"]`);tb&&!tb.disabled&&click(tb)}
-  click($('go'));await sleep(5);let res='',plays=0,lastTurn=-1,idle=0;
+  click($('go'));await sleep(5);
+  // V18: el mentor se elige en la aldea (Salir de cacería → mentor → Salir de cacería).
+  if($('village').classList.contains('v18-prep')){const m=process.env.MENTOR||MENTORS[runIdx%3];click(d.querySelector(`#scene [data-mentor="${m}"]`));await sleep(2);click($('go'));await sleep(5)}
+  let res='',plays=0,lastTurn=-1,idle=0;
   for(let g=0;g<20000;g++){const ov=$('ov');
    if(ov.classList.contains('on')){const a=await overlay(ov);if(a==='home'){res=(/celebra|completada/i.test(ov.textContent)?'G':'P')+(T().run?T().run.step:'');click(ov.querySelector('#home'));break}await sleep(3);continue}
    if($('map').classList.contains('on')){const n=[...$('mapw').querySelectorAll('[data-n]:not([disabled])')];if(!n.length){V('mapa_sin_nodos');await sleep(10);continue}click(pickNode(n));await sleep(40);continue}

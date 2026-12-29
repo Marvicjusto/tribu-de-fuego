@@ -1,0 +1,146 @@
+/* V18 · Aldea y mentores. Edificios con estado claro (sin construir / construido / máximo), mentores
+   elegidos en la propia aldea, puntos de "nuevo", pantalla ¡Nuevo! y el mentor junto al héroe. */
+
+/* ---------- Edificios: sin construir ---------- */
+#village.v12-village .v12-building .v18-ghost{position:absolute;inset:-.6px;width:calc(100% + 1.2px);height:calc(100% + 1.2px);object-fit:fill;display:block;pointer-events:none;opacity:0;
+  filter:grayscale(1) brightness(.58) contrast(.95) sepia(.35) hue-rotate(195deg) saturate(.7);
+  -webkit-mask:radial-gradient(ellipse 50% 48% at 50% 58%,#000 62%,transparent 96%);mask:radial-gradient(ellipse 50% 48% at 50% 58%,#000 62%,transparent 96%);
+  transition:opacity .5s ease}
+#village.v12-village .v12-building.v18-off .v18-ghost{opacity:.94}
+/* Mejora posible: flecha verde que salta. */
+#village.v12-village .v12-building .v12-up{width:15%;height:17%;filter:drop-shadow(0 0 4px #7dff5a) drop-shadow(0 1px 0 #10200a);animation:v18hop 1.1s ease-in-out infinite}
+@keyframes v18hop{50%{transform:translateY(-22%)}}
+/* Marca de construir: hacha sobre la placa en piedra gris (en el mismo sitio del "Nv"). */
+#village.v12-village .v12-building .v12-tag.v18-build{filter:grayscale(1) brightness(.85);color:#d9d2c8}
+#village.v12-village .v12-building .v12-tag.v18-build img{position:static;inset:auto;display:block;height:80%;width:auto;max-width:90%;object-fit:contain;filter:grayscale(.2) drop-shadow(0 1px 0 #000)}
+#village.v12-village .v12-building.v18-off:has(.v12-up) .v12-tag.v18-build{filter:none;animation:v18nudge 1.5s ease-in-out infinite}
+@keyframes v18nudge{0%,70%,100%{transform:translateY(0)}80%{transform:translateY(-3px) rotate(-4deg)}90%{transform:translateY(0) rotate(3deg)}}
+
+/* ---------- Construido: brillo cálido según el nivel y vida ---------- */
+#village.v12-village .v12-building.v18-on::after{content:"";position:absolute;left:6%;right:6%;bottom:0;height:46%;pointer-events:none;z-index:1;mix-blend-mode:screen;
+  background:radial-gradient(ellipse 50% 60% at 50% 78%,rgba(255,168,64,calc(.16 + .34*var(--lvk,0))),transparent 72%);animation:v18breath 3.2s ease-in-out infinite}
+@keyframes v18breath{50%{opacity:.6}}
+#village.v12-village .v12-building .v12-tag{color:#ffd86b}
+#village.v12-village .v12-building.v18-max .v12-tag{color:#fff1a8;filter:drop-shadow(0 0 3px #ffb02e) drop-shadow(0 0 1px #ffb02e)}
+.v18-life{position:absolute;left:var(--x);top:var(--y);width:0;height:0;z-index:2;pointer-events:none;transition:opacity .3s}
+.v18-life i{position:absolute;left:0;top:0;display:block;animation:v18smoke 2.8s linear infinite;animation-delay:var(--d)}
+.v18-life.smoke i{width:2.2cqw;height:2.2cqw;margin:-1.1cqw;border-radius:50%;background:#e9e2d6;opacity:0}
+.v18-life.fire i{width:.9cqw;height:.9cqw;margin:-.45cqw;background:#ffd34d;box-shadow:0 0 .8cqw #ff7a1a;opacity:0;animation-name:v18ember;animation-duration:1.5s}
+.v18-life.glint i{width:1.3cqw;height:1.3cqw;margin:-.65cqw;background:#fff3b0;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation-name:v18glint;animation-duration:2.6s;
+  left:calc(var(--o)*.9cqw);top:calc(var(--o)*.45cqw)}
+@keyframes v18smoke{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.55}100%{transform:translate(calc(var(--o)*.25cqw),-9cqw) scale(2.3);opacity:0}}
+@keyframes v18ember{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(calc(var(--o)*.35cqw),-8cqw);opacity:0}}
+@keyframes v18glint{0%,100%{transform:scale(0) rotate(0);opacity:0}40%{transform:scale(1.2) rotate(45deg);opacity:1}60%{transform:scale(0) rotate(90deg);opacity:0}}
+
+/* Mejora: destello, anillo y chispas (las mueve GSAP). */
+.v18-flash{position:absolute;inset:-8%;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse 50% 50% at 50% 58%,#fffbe0 0,#ffd36acc 34%,transparent 70%);mix-blend-mode:screen}
+.v18-ring{position:absolute;left:50%;top:58%;width:90%;aspect-ratio:2/1;margin:-22.5% 0 0 -45%;z-index:5;pointer-events:none;border-radius:50%;border:3px solid #ffd36a;box-shadow:0 0 12px #ffb02e}
+.v18-spark{position:absolute;left:50%;top:56%;width:5px;height:5px;margin:-2.5px;z-index:6;pointer-events:none;background:#ffe27a;box-shadow:0 0 6px #ff9a2a}
+.v18-fly{position:fixed;z-index:80;pointer-events:none;object-fit:contain;filter:drop-shadow(0 3px 0 #0008) drop-shadow(0 0 6px #ffcf6a);will-change:transform}
+
+/* Punto de "nuevo" (edificio, territorio, Tapete, Salir de cacería, Luna). */
+.v18-dot{position:absolute;top:4%;right:5%;width:12px;height:12px;border-radius:50%;background:#ff3d2e;box-shadow:0 0 0 2px #2a0d0d,0 0 10px #ff6b3b;z-index:6;pointer-events:none;animation:v18dot 1.3s ease-in-out infinite}
+#village.v12-village .v12-building .v12-tag .v18-dot{top:-5px;right:-6px;width:10px;height:10px}
+#village.v12-village .vnav button,#village.v12-village #go,#village.v12-village #terrs button{position:relative}
+#village.v12-village #go .v18-dot{top:14%;right:6%;width:14px;height:14px}
+@keyframes v18dot{50%{transform:scale(1.25)}}
+
+/* ---------- Panel de la aldea: menos cosas a la vez ----------
+   Construir: edificio + Salir de cacería + Equipo/Árbol/Tapete. El territorio pasa a la preparación. */
+body:not(.land) #village.v12-village:not(.v18-prep) #vpanel{grid-template-rows:50% 18% 15.5%;gap:0;align-content:space-evenly;padding-top:0}
+body.land #village.v12-village:not(.v18-prep) #vpanel{grid-template-rows:54% 20% 16%}
+#village.v12-village:not(.v18-prep) #terrs,#village.v12-village:not(.v18-prep) #v18pick,#village.v12-village:not(.v18-prep) #v18back{display:none}
+
+/* ---------- Preparar la salida (mentor + territorio) ---------- */
+#village.v12-village.v18-prep #binfo,#village.v12-village.v18-prep .vnav,#village.v12-village.v18-prep #vstats{display:none}
+body:not(.land) #village.v12-village.v18-prep #vpanel{grid-template-rows:44% 17% 18% 9%;gap:0;align-content:space-evenly;padding-top:0}
+body.land #village.v12-village.v18-prep #vpanel{grid-template-rows:47% 18% 18% 10%}
+#village.v12-village.v18-prep #scene .v17-sceneComposition{filter:brightness(.38) saturate(.6);transition:filter .3s}
+#village.v12-village.v18-prep .v12-building{pointer-events:none}
+#village.v12-village.v18-prep .v12-up,#village.v12-village.v18-prep .v18-dot,#village.v12-village.v18-prep .v18-life{display:none}
+#village.v12-village #scene .v18-stage{position:absolute;inset:0;z-index:6;background:linear-gradient(#0c0712cc,#0c071200 34%,#0c071200 70%,#0c0712a6)}
+#village.v12-village .v18-stageT{position:absolute;left:0;right:0;top:7%;margin:0;text-align:center;font:400 clamp(21px,6.6vw,34px)/1 var(--t);color:#ffd166;text-shadow:var(--out),0 0 14px #ff8a1a88;letter-spacing:.01em}
+#village.v12-village .v18-mentor{position:absolute;bottom:1%;width:36%;aspect-ratio:1/1.12;left:calc(var(--i)*32% - 2%);padding:0;border:0;background:none;display:block;cursor:pointer;-webkit-tap-highlight-color:transparent;z-index:1}
+#village.v12-village .v18-mentor img{position:absolute;left:0;right:0;bottom:13%;width:100%;height:auto;display:block;transform-origin:50% 100%;transform:scale(.8);filter:brightness(.6) saturate(.55) drop-shadow(0 4px 0 #0009);transition:transform .3s cubic-bezier(.3,1.4,.5,1),filter .25s}
+#village.v12-village .v18-mentor.on{z-index:2}
+#village.v12-village .v18-mentor.on img{transform:scale(1.02);filter:drop-shadow(0 4px 0 #0009) drop-shadow(0 0 10px #ffb84d99);animation:v18bob 2.2s ease-in-out infinite}
+@keyframes v18bob{50%{transform:scale(1.02) translateY(-3%)}}
+#village.v12-village .v18-mentor b{position:absolute;left:0;right:0;bottom:0;text-align:center;font:400 clamp(14px,4.3vw,21px)/1 var(--t);color:#d9c6a8;text-shadow:var(--out);white-space:nowrap}
+#village.v12-village .v18-mentor.on b{color:#ffd166}
+#village.v12-village .v18-mglow{position:absolute;left:18%;right:18%;bottom:10%;height:12%;border-radius:50%;background:radial-gradient(ellipse at center,#ffcf5acc,#ff8a1a55 45%,transparent 70%);opacity:0;transition:opacity .25s}
+#village.v12-village .v18-mentor.on .v18-mglow{opacity:1}
+#village.v12-village .v18-mentor:focus-visible{outline:0}
+#village.v12-village .v18-mentor:focus-visible b{outline:2px solid #ffdc72;outline-offset:2px}
+/* Regla en una línea y las dos cartas con que empieza. Sin marco: texto limpio sobre el fondo. */
+#v18pick{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3%;padding:0 5% 0 6%;min-height:0;container-type:size}
+.v18-pickInfo{min-width:0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.v18-pickName{display:flex;align-items:center;gap:6px;font:400 clamp(19px,5.6vw,27px)/1 var(--t);white-space:nowrap;color:#ffd166;text-shadow:var(--out)}
+.v18-pickName img{width:1.15em!important;height:1.15em!important;filter:drop-shadow(0 2px 0 #0008)}
+.v18-pickInfo p{margin:0;font:700 clamp(14px,4vw,18px)/1.22 var(--b);color:#fff1d6;text-wrap:balance}
+.v18-pickInfo small{font:700 11px/1 var(--b);letter-spacing:.08em;text-transform:uppercase;color:#c9a979}
+.v18-pickCards{--cw:min(23vw,62cqh,108px);display:flex;align-items:flex-end;padding-right:calc(var(--cw)*.12)}
+.v18-pickCards .card{position:relative;flex:none;transform-origin:50% 100%}
+.v18-pickCards .card:first-child{transform:rotate(-6deg)}
+.v18-pickCards .card+.card{margin-left:calc(var(--cw)*-.22);transform:rotate(6deg) translateY(-3px)}
+#village.v12-village #v18back{display:block;align-self:center;justify-self:center;min-height:40px;min-width:60%;padding:4px 16px;border:0;background:none;font:400 clamp(15px,4.4vw,19px)/1 var(--t);color:#e7cfa4;text-shadow:var(--out);text-decoration:underline;text-decoration-color:#e7cfa466;text-underline-offset:4px}
+#village.v12-village.v18-prep #go{filter:drop-shadow(0 0 10px #ffb02e88)}
+#village.v12-village.v18-prep #terrs{padding-inline:3.4%}
+@media (prefers-reduced-motion:reduce){.v18-life,.v18-dot,#village.v12-village .v18-mentor.on img,.v18-mate img{animation:none!important}}
+
+/* ---------- Mentor en la pelea y en el mapa ---------- */
+#fight .v18mate{position:absolute;z-index:1;pointer-events:none;transition:left .35s ease,top .35s ease,width .35s,height .35s;filter:brightness(.92) drop-shadow(0 0 1.5px #ffd166aa) drop-shadow(0 3px 0 #0007)}
+#fight .v18mate[hidden]{display:none}
+#fight .v18mate>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 100%;animation:v18mateIdle 2.6s ease-in-out infinite}
+@keyframes v18mateIdle{50%{transform:translateY(-2%)}}
+#fight .v18mateFx{position:absolute;left:50%;top:-30%;z-index:2;width:44%;display:block;opacity:0;transform:translate(-50%,0) scale(.3);filter:drop-shadow(0 0 6px #ffd166) drop-shadow(0 2px 0 #000)}
+#fight .v18mate.react{filter:brightness(1.18) drop-shadow(0 0 10px #ffd166) drop-shadow(0 3px 0 #0007)}
+#fight .v18mate.react>img{animation:v18mateHop .6s cubic-bezier(.3,1.6,.5,1)}
+#fight .v18mate.react .v18mateFx{animation:v18mateFx 1.05s ease-out forwards}
+@keyframes v18mateHop{0%{transform:scale(1,1)}25%{transform:scale(1.1,.9)}55%{transform:scale(.95,1.08) translateY(-9%)}100%{transform:scale(1,1)}}
+#fight .v18mateFx img{display:block;width:100%;height:auto}
+@keyframes v18mateFx{0%{opacity:0;transform:translate(-50%,10%) scale(.3)}25%{opacity:1;transform:translate(-50%,-30%) scale(1.25)}45%{transform:translate(-50%,-40%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-80%) scale(1)}}
+.geoHero .v18mapMate{position:absolute;width:74%;left:-44%;bottom:14%;z-index:-1;filter:brightness(.9) drop-shadow(0 2px 0 #100b17);pointer-events:none}
+.geoViewport.zoomedOut .geoHero .v18mapMate{width:60%;left:-36%}
+
+/* ---------- Pantalla ¡Nuevo! ---------- */
+#ov.v18newView{background:radial-gradient(ellipse at 50% 32%,#3a1d0ef2,#120a14fa 62%)}
+.v18new{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.4vh,20px);width:min(100%,560px);margin:auto;padding:20px 14px;text-align:center}
+.v18new h2{position:relative;z-index:1;margin:0;font:400 clamp(40px,12vw,64px)/1 var(--t);color:#ffd166;text-shadow:var(--out),0 0 24px #ff8a1a}
+.v18newRays{position:absolute;left:50%;top:44px;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,#ffcf5a33 0 10deg,transparent 10deg 24deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:v18spin 18s linear infinite}
+@keyframes v18spin{to{transform:rotate(360deg)}}
+.v18niList{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px}
+.v18ni{display:flex;flex-direction:column;align-items:center;gap:5px;width:min(28vw,150px)}
+.v18niList:has(>.v18ni:only-child) .v18ni{width:min(56vw,220px)}
+.v18niPic{width:100%;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;border-radius:10px;box-shadow:0 0 0 2px #ffcf5a,0 0 18px #ff9a2a88}
+.v18niPic>img{width:100%;height:100%;object-fit:cover}
+.v18niPic>img.px{width:auto;height:70%;object-fit:contain}
+.v18ni span,.v18newCards>span{font:700 11px/1 var(--b);letter-spacing:.1em;text-transform:uppercase;color:#ffb35c}
+.v18ni b{font:400 clamp(14px,4.2vw,20px)/1.1 var(--t);text-wrap:balance;color:#fff1d6;text-shadow:var(--out)}
+.v18newCards{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+.v18newCards>div{--cw:min(27vw,17vh,118px);display:flex;gap:10px;justify-content:center}
+.v18newCards .card{position:relative}
+.v18newCards small{font:600 13px/1 var(--b);color:#e7cfa4}
+.v18new .primaryAction{position:relative;z-index:1;min-width:min(78vw,300px)}
+
+/* Recursos de arriba: con 2-3 cifras el número ya no se mete debajo del icono siguiente. */
+body:not(.land) #village.v12-village #vres{padding:0 3.6%}
+body:not(.land) #village.v12-village #vres span{gap:1%;font-size:clamp(10px,9.6cqw,22px)}
+body:not(.land) #village.v12-village #vres span img{width:36%}
+body:not(.land) #village.v12-village #vres span[data-digits="3"],body:not(.land) #village.v12-village #vres span[data-digits="4"]{font-size:clamp(9px,8cqw,19px)}
+/* Territorio elegido: que no haya duda (el dibujo del Bosque ya trae marco dorado). */
+#village.v12-village #terrs button[data-t]:not(:disabled):not(.on){filter:saturate(.45) brightness(.62)}
+#village.v12-village #terrs button[data-t].on{filter:drop-shadow(0 0 7px #ffc23acc)}
+/* Avisos cortos de la aldea: debajo de la barra de arriba, sin tapar los recursos. */
+body:has(#village.on) #uxToast{top:calc(7.65vh + 8px)}
+
+/* ¡Genial!: el mismo botón dorado de la aldea, no un rectángulo plano. */
+#ov.v18newView #v18newOk{min-height:58px;padding:0 34px;border:0;border-radius:0;background:url(art/ui_gold_n.webp) center/100% 100% no-repeat;box-shadow:none;font:400 clamp(20px,6vw,26px)/1 var(--t);color:#ffeab3;text-shadow:1px 2px #4c250e}
+
+/* Equipo y Árbol en celular: el bloque queda centrado en la pantalla y "Listo" va justo debajo
+   (antes "Listo" se iba al fondo y dejaba un hueco grande sin nada). */
+body:not(.land) #ov.v13-ald-ui.v13-equipment,body:not(.land) #ov.v13-ald-ui.v13-tree{justify-content:safe center!important;gap:8px}
+body:not(.land) #ov.v13-equipment>#ovx{margin-top:6px;min-height:48px}
+/* Efecto actual y el siguiente, uno debajo del otro (antes iban lado a lado y apretados). */
+#village.v12-village .v12-effect.long{flex-direction:column;gap:1px}
+#village.v12-village .v12-effect.long span+span{color:#a6e86f}

@@ -355,29 +355,175 @@ const V12_TAG={choza:[132,383,220,435],totem:[408,339,497,391],taller:[675,399,7
 const v12rect=(r,base=[0,136,879,908])=>{let [x,y,x2,y2]=r,[X,Y,X2,Y2]=base;const W=X2-X,H=Y2-Y;return 'left:'+(100*(x-X)/W)+'%;top:'+(100*(y-Y)/H)+'%;width:'+(100*(x2-x)/W)+'%;height:'+(100*(y2-y)/H)+'%';};
 function drawVillage(){
  document.body.classList.toggle('land',isLand());
- $('vres').innerHTML=RES.map(([k,i,n])=>'<span data-digits="'+Math.min(4,String(S.res[k]||0).length)+'" aria-label="'+(S.res[k]||0)+' '+n+'"><img alt="" src="art/v12/icon_'+i+'.webp">'+(S.res[k]||0)+'</span>').join('');
- const sc=$('scene');
+ $('vres').innerHTML=RES.map(([k,i,n])=>'<span data-r="'+k+'" data-digits="'+Math.min(4,String(S.res[k]||0).length)+'" aria-label="'+(S.res[k]||0)+' '+n+'"><img alt="" src="art/v12/icon_'+i+'.webp">'+(S.res[k]||0)+'</span>').join('');
+ const sc=$('scene'),dots=v18Dots();
+ // V18: sin construir = silueta apagada con el hacha de construir; construido = color, brillo y vida (humo, chispas).
  sc.innerHTML='<div class="v17-sceneComposition">'+BLD.map(b=>{
-  const l=S.lv[b.id],r=V12_TILES[b.id],on=S.sel===b.id,upgrade=l<b.max&&!villageGate(l+1)&&canPay(b.cost(l+1));
-  return '<button class="v12-building '+(on?'sel':'')+'" style="'+v12rect(r)+'" data-b="'+b.id+'" data-level="'+l+'" aria-label="'+b.n+' nivel '+l+'" aria-pressed="'+on+'"><img class="v12-art" alt="" draggable="false" src="art/v12/scene_'+b.id+'.webp"><span class="v12-tag" style="'+v12rect(V12_TAG[b.id],r)+'">Nv '+l+'</span>'+(upgrade?'<span class="v12-up" aria-label="Mejora disponible">↑</span>':'')+'</button>';
- }).join('')+'<div class="v12-hero" aria-label="Tu personaje" style="'+v12rect(V12_TILES.hero)+'"><img alt="" src="art/v12/scene_hero.webp"></div></div>';
+  const l=S.lv[b.id],r=V12_TILES[b.id],on=S.sel===b.id,upgrade=l<b.max&&!villageGate(l+1)&&canPay(b.cost(l+1)),nw=dots.has('b:'+b.id);
+  const st=l?(l>=b.max?'v18-on v18-max':'v18-on'):'v18-off';
+  return '<button class="v12-building '+st+(on?' sel':'')+'" style="'+v12rect(r)+';--lvk:'+(l/b.max).toFixed(2)+'" data-b="'+b.id+'" data-level="'+l+'" aria-label="'+b.n+(l?' nivel '+l:' sin construir')+'" aria-pressed="'+on+'"><img class="v12-art" alt="" draggable="false" src="art/v12/scene_'+b.id+'.webp"><img class="v18-ghost" alt="" draggable="false" src="art/v12/scene_'+b.id+'.webp">'+v18Life(b.id,l,b.max)+'<span class="v12-tag'+(l?'':' v18-build')+'" style="'+v12rect(V12_TAG[b.id],r)+'">'+(l?(l>=b.max?'MÁX':'Nv '+l):'<img alt="" src="art/i_axe.webp"><span class="srTitle">Construir</span>')+(nw?'<span class="v18-dot" aria-label="Nuevo"></span>':'')+'</span>'+(upgrade?'<span class="v12-up" aria-label="Mejora disponible">↑</span>':'')+'</button>';
+ }).join('')+'<div class="v12-hero" aria-label="Tu personaje" style="'+v12rect(V12_TILES.hero)+'"><img alt="" src="art/v12/scene_hero.webp"></div></div>'+v18Stage();
  const b=BLD.find(x=>x.id===S.sel)||BLD[0],l=S.lv[b.id],mx=l>=b.max,cost=mx?{}:b.cost(l+1),lock=mx?'':villageGate(l+1);
  Object.keys(cost).forEach(k=>{if(!cost[k])delete cost[k]});
  const icoPath=b.id==='hoguera'?'art/v12/flame.webp':'art/'+b.s+'.webp';
  const h=b.id==='hoguera';
- const effect=h?'Vida máxima&nbsp; '+(40+8*l)+(mx?'':'<span class="v12-sep">➜</span><strong>'+(40+8*(l+1))+'</strong>'):(mx?b.fx(l):((l?'<span>'+b.fx(l)+'</span>':'')+'<span>'+(l?'Siguiente · ':'')+b.fx(l+1)+'</span>'));
+ const arrow=(lab,a,b)=>lab+'&nbsp; '+a+(mx?'':'<span class="v12-sep">➜</span><strong>'+b+'</strong>');
+ const effect=h?arrow('Vida máxima',40+8*l,40+8*(l+1)):b.id==='muro'?arrow('Bloqueo inicial',3*l,3*(l+1)):(mx?b.fx(l):((l?'<span>'+b.fx(l)+'</span>':'')+'<span>'+(l?'Siguiente · ':'')+b.fx(l+1)+'</span>'));
  const note=mx?'Nivel máximo · efecto permanente':lock?lock:uxMissing(cost)?'Te falta: '+uxMissing(cost):'¡Mejora disponible!';
- $('binfo').innerHTML='<div class="v12-panel-title '+(b.n.length>11?'long':'')+'"><img class="v12-symbol" alt="" src="'+icoPath+'"><h3>'+b.n+'</h3><div class="v12-level">Nivel '+l+'</div><div class="pips" style="--pips:'+b.max+'">'+Array.from({length:b.max},(_,i)=>'<i class="'+(i<l?'on':'')+'"></i>').join('')+'</div></div><div class="v12-effect '+(h?'':'long')+'">'+effect+'</div><div class="v12-cost"><div class="v12-prices '+(Object.keys(cost).length>=3?'many':'')+'">'+(mx?'Completado':resLine(cost,k=>S.res[k]<cost[k]?'no':''))+'</div><button class="btn cy" id="upg" '+(!mx&&canPay(cost)&&!lock?'':'disabled')+'>'+(mx?'Máximo':l?'Mejorar':'Construir')+'</button></div><div class="v12-note">'+(lock?'<span class="v12-lock" aria-hidden="true">🔒</span>':'')+note+'</div>';
- $('terrs').innerHTML=TERR.map((t,i)=>'<button data-t="'+i+'" class="'+(S.terr===i?'on':'')+'" '+(i<S.un?'':'disabled')+' aria-label="'+t.n+(i<S.un?'':' · Bloqueado')+'" aria-pressed="'+(S.terr===i)+'"><span class="v12-worldlabel">'+t.n+'</span></button>').join('')+(S.ascMax&&S.terr===2?'<button id="asc" class="on red">Luna de sangre '+S.asc+'</button>':'');
+ $('binfo').innerHTML='<div class="v12-panel-title '+(b.n.length>11?'long':'')+'"><img class="v12-symbol" alt="" src="'+icoPath+'"><h3>'+b.n+'</h3><div class="v12-level">Nivel '+l+'</div><div class="pips" style="--pips:'+b.max+'">'+Array.from({length:b.max},(_,i)=>'<i class="'+(i<l?'on':'')+'"></i>').join('')+'</div></div><div class="v12-effect '+(h||b.id==='muro'?'':'long')+'">'+effect+'</div><div class="v12-cost"><div class="v12-prices '+(Object.keys(cost).length>=3?'many':'')+'">'+(mx?'Completado':resLine(cost,k=>S.res[k]<cost[k]?'no':''))+'</div><button class="btn cy" id="upg" '+(!mx&&canPay(cost)&&!lock?'':'disabled')+'>'+(mx?'Máximo':l?'Mejorar':'Construir')+'</button></div><div class="v12-note">'+(lock?'<span class="v12-lock" aria-hidden="true">🔒</span>':'')+note+'</div>';
+ $('terrs').innerHTML=TERR.map((t,i)=>'<button data-t="'+i+'" class="'+(S.terr===i?'on':'')+'" '+(i<S.un?'':'disabled')+' aria-label="'+t.n+(i<S.un?'':' · Bloqueado')+'" aria-pressed="'+(S.terr===i)+'"><span class="v12-worldlabel">'+t.n+'</span>'+(dots.has('terr:'+i)?'<span class="v18-dot" aria-label="Nuevo"></span>':'')+'</button>').join('')+(S.ascMax&&S.terr===2?'<button id="asc" class="on red">Luna de sangre '+S.asc+(dots.has('asc')?'<span class="v18-dot" aria-label="Nuevo"></span>':'')+'</button>':'');
  $('vstats').innerHTML='<span>Vida <b>'+maxHp()+'</b></span><span>Energía <b>'+(S.lv.totem>=3&&S.un>=3?'3–4':'3')+'</b></span><span>Mano <b>'+(S.lv.totem>=2?5:4)+'</b></span><span>Carne seca <b>'+S.jerky+'</b></span><span>Cacerías ganadas <b>'+S.wins+'</b></span>';
+ v18VillagePanel(dots);
 }
 
-$('scene').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){S.sel=b.dataset.b;sfx.card();save();drawVillage()}});
-$('binfo').addEventListener('click',e=>{if(e.target.id!=='upg')return;const b=BLD.find(x=>x.id===S.sel),l=S.lv[b.id],cost=b.cost(l+1);if(l>=b.max||villageGate(l+1)||!canPay(cost))return;const previously=newCardsUnlocked();
-  Object.entries(cost).forEach(([k,v])=>S.res[k]-=v);S.lv[b.id]++;sfx.buy();save();drawVillage();const revealed=newCardsUnlocked().filter(k=>!previously.includes(k));uxToast(revealed.length?'Cartas desbloqueadas: '+revealed.map(k=>CARDS[k].n).join(', '):'¡'+b.n+' · Nv. '+S.lv[b.id]+'! '+b.fx(S.lv[b.id]));anim($('scene').querySelector(`[data-b="${b.id}"]`),'pop2')});
-$('terrs').addEventListener('click',e=>{if(e.target.id==='asc'){S.asc=(S.asc+1)%(S.ascMax+1);save();sfx.card();return drawVillage()}const b=e.target.closest('[data-t]');if(b&&!b.disabled){S.terr=+b.dataset.t;save();drawVillage()}});
-$('go').onclick=()=>startRun();$('eqb').onclick=()=>equipScreen();$('trb').onclick=()=>treeScreen();if($('matb'))$('matb').onclick=matScreen;
+$('scene').addEventListener('click',e=>{const m=e.target.closest('[data-mentor]');if(m){v18PickMentor(m.dataset.mentor);return}const b=e.target.closest('[data-b]');if(b&&!vPrep){S.sel=b.dataset.b;v18Undot('b:'+b.dataset.b);sfx.card();save();drawVillage()}});
+$('binfo').addEventListener('click',e=>{if(e.target.id!=='upg')return;const b=BLD.find(x=>x.id===S.sel),l=S.lv[b.id],cost=b.cost(l+1);if(l>=b.max||villageGate(l+1)||!canPay(cost)||v18Building)return;const previously=newCardsUnlocked(),before={...S.res};
+  Object.entries(cost).forEach(([k,v])=>S.res[k]-=v);S.lv[b.id]++;sfx.buy();save();drawVillage();
+  v18BuildFX(b,l,cost,before,()=>{const revealed=newCardsUnlocked().filter(k=>!previously.includes(k));uxToast('¡'+b.n+' · Nv. '+S.lv[b.id]+'! '+b.fx(S.lv[b.id]));if(revealed.length)v18CheckUnlocks()})});
+$('terrs').addEventListener('click',e=>{if(e.target.closest('#asc')){S.asc=(S.asc+1)%(S.ascMax+1);v18Undot('asc');save();sfx.card();return drawVillage()}const b=e.target.closest('[data-t]');if(b&&!b.disabled){S.terr=+b.dataset.t;v18Undot('terr:'+b.dataset.t);save();sfx.card();drawVillage()}});
+$('go').onclick=()=>vPrep?startRun(vPick):mentorPicker();$('eqb').onclick=()=>equipScreen();$('trb').onclick=()=>treeScreen();if($('matb'))$('matb').onclick=()=>{v18Undot('mat');matScreen()};
 $('settings').onclick=()=>{const o=ov('<div class="pan box"><h2>Ajustes</h2><button class="btn cy" id="uxGuide">Cómo funciona la aldea</button><button class="btn" id="fs">Pantalla completa</button><button class="btn" id="mute">Sonido: '+(muted?'no':'sí')+'</button><button class="btn" id="rst">Empezar de cero</button><button class="btn" id="home">Volver al inicio</button><button class="btn" id="ovx">Cerrar</button></div>','v13-ald-ui v13-settings');o.onclick=e=>{const id=e.target.id;if(id==='uxGuide'){closeOv();uxVillageIntro(true);return}if(id==='fs'){try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{})}catch(e){}}if(id==='mute'){muted=!muted;S.mute=muted;save();music(!muted,0);e.target.textContent='Sonido: '+(muted?'no':'sí')}if(id==='rst')resetAll();if(id==='home'){closeOv();show('title');drawTitleRes();land($('tland'),TERR[0],'vill')}if(id==='ovx')closeOv()}}
+// ==== V18 aldea y mentores ====
+// Dos estados de la aldea en el mismo sitio: construir (panel del edificio) y preparar la salida
+// (la escena presenta a los tres mentores, abajo su regla, sus dos cartas y el territorio).
+let vPrep=false,vPick=null,v18Building=false;
+const V18_MDECK={rastreadora:['piedra','esquiva'],forjador:['embestida','hacha'],chaman:['antorcha','incendio']};
+const v18GS=()=>window.gsap&&!reduced()?window.gsap:null;
+function v18Stage(){
+ if(!vPrep)return '';
+ return '<div class="v18-stage" role="radiogroup" aria-label="Elige quién caza contigo"><h2 class="v18-stageT">¿Quién caza contigo?</h2>'+Object.entries(MENTORS).map(([k,m],i)=>'<button class="v18-mentor'+(k===vPick?' on':'')+'" data-mentor="'+k+'" role="radio" aria-checked="'+(k===vPick)+'" aria-label="'+m.n+'. '+m.d+'" style="--i:'+i+'"><span class="v18-mglow" aria-hidden="true"></span><img alt="" draggable="false" src="art/mentor_'+k+'.webp"><b>'+m.n+'</b></button>').join('')+'</div>';
+}
+function v18VillagePanel(dots){
+ const vp=$('vpanel'),vil=$('village');
+ let pick=$('v18pick');
+ if(!pick){pick=document.createElement('div');pick.id='v18pick';pick.setAttribute('aria-live','polite');vp.insertBefore(pick,$('terrs'));
+  const back=document.createElement('button');back.id='v18back';back.type='button';back.textContent='Volver a la aldea';vp.append(back);back.onclick=v18PrepOut}
+ vil.classList.toggle('v18-prep',vPrep);
+ $('go').setAttribute('aria-label',vPrep?'Salir de cacería con '+(MENTORS[vPick]?.n||'tu mentor'):'Salir de cacería');
+ const m=vPrep&&MENTORS[vPick];
+ pick.innerHTML=m?'<div class="v18-pickInfo"><div class="v18-pickName">'+ico(m.ic,1.3)+'<b>'+m.n+'</b></div><p>'+m.d+'</p><small>Empiezas con</small></div><div class="v18-pickCards">'+V18_MDECK[vPick].map(id=>cardHTML(mkCard(id))).join('')+'</div>':'';
+ // Puntos de "nuevo": el Tapete, y Salir de cacería si hay un territorio nuevo por mirar.
+ const mark=(el,on)=>{if(!el)return;let d=el.querySelector(':scope>.v18-dot');if(on&&!d){d=document.createElement('span');d.className='v18-dot';d.setAttribute('aria-label','Nuevo');el.append(d)}if(!on&&d)d.remove()};
+ mark($('matb'),dots.has('mat'));mark($('go'),!vPrep&&[...dots].some(k=>k.startsWith('terr:')||k==='asc'));
+ if(!vPrep)setTimeout(v18CheckUnlocks,0);
+}
+function v18PickMentor(k){
+ if(!MENTORS[k]||!vPrep)return;
+ if(k===vPick){const b=$('scene').querySelector('[data-mentor="'+k+'"] img');b&&v18Bump(b);return}
+ vPick=k;sfx.card();
+ $('scene').querySelectorAll('[data-mentor]').forEach(x=>{const on=x.dataset.mentor===k;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+ v18VillagePanel(v18Dots());
+ const g=v18GS(),img=$('scene').querySelector('[data-mentor="'+k+'"] img');
+ if(g&&img)g.fromTo(img,{y:6,scale:.92},{y:0,scale:1,duration:.42,ease:'back.out(2.4)',clearProps:'transform'});
+ if(g)g.fromTo('#v18pick>*',{opacity:0,y:8},{opacity:1,y:0,duration:.28,stagger:.06,ease:'power2.out',clearProps:'transform,opacity'});
+}
+function v18Bump(el){const g=v18GS();if(g)g.fromTo(el,{scale:1},{scale:1.08,duration:.12,yoyo:true,repeat:1,ease:'power2.out',clearProps:'transform'})}
+// Entrar a preparar: la escena se apaga, los mentores suben uno detrás de otro; el panel cambia en escalera.
+function v18PrepIn(){
+ const g=v18GS();if(!g)return;
+ g.fromTo('#scene .v18-stage',{opacity:0},{opacity:1,duration:.25,ease:'power1.out'});
+ g.fromTo('#scene .v18-mentor',{y:40,opacity:0},{y:0,opacity:1,duration:.5,stagger:.09,ease:'back.out(1.6)',delay:.05,clearProps:'transform,opacity'});
+ g.fromTo('#scene .v18-stageT',{y:-12,opacity:0},{y:0,opacity:1,duration:.35,ease:'power2.out',delay:.1,clearProps:'transform,opacity'});
+ g.fromTo(['#v18pick','#terrs','#vpanel .go','#v18back'],{y:18,opacity:0},{y:0,opacity:1,duration:.34,stagger:.06,ease:'power2.out',clearProps:'transform,opacity'});
+}
+function v18PrepOut(){
+ if(!vPrep)return;vPrep=false;sfx.card();drawVillage();
+ const g=v18GS();if(g)g.fromTo(['#binfo','#vpanel .go','#vpanel .vnav'],{y:14,opacity:0},{y:0,opacity:1,duration:.3,stagger:.05,ease:'power2.out',clearProps:'transform,opacity'});
+}
+
+// Vida de los edificios construidos: humo, chispas o destellos, más con más nivel.
+const V18_LIFE={hoguera:['fire',50,44],choza:['smoke',47,30],totem:['glint',50,22],taller:['smoke',62,24],muro:['glint',50,36],despensa:['glint',48,40]};
+function v18Life(id,l,max){
+ if(!l)return '';const [k,x,y]=V18_LIFE[id],n=Math.min(6,2+Math.ceil(l/max*4));
+ return '<span class="v18-life '+k+'" aria-hidden="true" style="--x:'+x+'%;--y:'+y+'%">'+Array.from({length:n},(_,i)=>'<i style="--d:'+(-i*(k==='glint'?.7:.45)).toFixed(2)+'s;--o:'+((i*37)%21-10)+'"></i>').join('')+'</span>';
+}
+
+// Construir o mejorar: los recursos salen de la barra, vuelan en arco al edificio y la barra baja
+// mientras llegan; al final el edificio sube con un destello. Sin GSAP: un pulso corto.
+function v18BuildFX(b,old,cost,before,done){
+ const el=$('scene').querySelector('[data-b="'+b.id+'"]'),g=v18GS();
+ if(!el||!g){anim(el,'pop2');return done()}
+ v18Building=true;
+ // Tope: si la pestaña se duerme a media animación, la aldea no se queda bloqueada.
+ let over=false;const fin=()=>{if(over)return;over=true;clearTimeout(guard);v18Building=false;done()},guard=setTimeout(()=>{document.querySelectorAll('.v18-fly').forEach(f=>f.remove());el.classList.remove('v18-off');el.classList.add('v18-on');fin()},4000);
+ const tag=el.querySelector('.v12-tag'),tagHTML=tag.innerHTML,tagCls=tag.className;
+ if(!old){el.classList.remove('v18-on','v18-max');el.classList.add('v18-off');tag.className='v12-tag v18-build';tag.innerHTML='<img alt="" src="art/i_axe.webp">'}else tag.textContent='Nv '+old;
+ const life=el.querySelector('.v18-life');if(life)life.style.opacity='0';
+ const er=el.getBoundingClientRect(),tx=er.left+er.width/2,ty=er.top+er.height*.55;
+ const shown={...before},spans={};
+ Object.keys(cost).forEach(k=>{const sp=$('vres').querySelector('[data-r="'+k+'"]');if(sp){spans[k]=sp;sp.lastChild.textContent=before[k]}});
+ const tl=g.timeline({onComplete:land});let t=0,total=0;
+ Object.entries(cost).forEach(([k,v])=>{
+  const sp=spans[k];if(!sp||!v)return;
+  const src=sp.querySelector('img'),r=src.getBoundingClientRect(),n=Math.min(5,Math.max(2,Math.ceil(v/5)));
+  for(let i=0;i<n;i++){
+   const f=document.createElement('img');f.src=src.src;f.className='v18-fly';f.alt='';
+   f.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';document.body.append(f);
+   const dx=tx-r.left-r.width/2+(i-(n-1)/2)*6,dy=ty-r.top-r.height/2,share=i===n-1?v-Math.floor(v/n)*(n-1):Math.floor(v/n);
+   tl.to(f,{x:dx,duration:.62,ease:'power1.inOut'},t)
+     .to(f,{y:dy,duration:.62,ease:'back.in(2.2)'},t)
+     .to(f,{rotation:(i%2?1:-1)*(160+i*40),scale:.62,duration:.62,ease:'none'},t)
+     .add(()=>{f.remove();shown[k]-=share;sp.lastChild.textContent=Math.max(S.res[k],shown[k]);g.fromTo(el,{scale:1},{scale:1.035,duration:.07,yoyo:true,repeat:1,clearProps:'transform'})},t+.62);
+   t+=.07;total++;
+  }
+  g.fromTo(sp,{scale:1},{scale:1.14,duration:.1,yoyo:true,repeat:1,clearProps:'transform'});
+ });
+ if(!total){tl.kill();return land()}
+ function land(){
+  Object.keys(spans).forEach(k=>spans[k].lastChild.textContent=S.res[k]);
+  const fl=document.createElement('span');fl.className='v18-flash';el.append(fl);
+  const ring=document.createElement('span');ring.className='v18-ring';el.append(ring);
+  el.classList.remove('v18-off');el.classList.add('v18-on');if(S.lv[b.id]>=b.max)el.classList.add('v18-max');
+  tag.className=tagCls;tag.innerHTML=tagHTML;if(life)life.style.opacity='';
+  sfx.win?.();
+  const sparks=Array.from({length:12},(_,i)=>{const s=document.createElement('i');s.className='v18-spark';el.append(s);return s});
+  g.timeline({onComplete:()=>{fl.remove();ring.remove();sparks.forEach(s=>s.remove());fin()}})
+   .fromTo(fl,{opacity:0},{opacity:1,duration:.09,ease:'power2.out'})
+   .to(fl,{opacity:0,duration:.45,ease:'power2.in'})
+   .fromTo(el,{y:0,scale:1},{y:-7,scale:1.09,duration:.16,ease:'power2.out'},0)
+   .to(el,{y:0,scale:1,duration:.5,ease:'elastic.out(1,.45)',clearProps:'transform'},.16)
+   .fromTo(ring,{scale:.3,opacity:.95},{scale:1.5,opacity:0,duration:.6,ease:'power2.out'},0)
+   .fromTo(tag,{scale:1.7},{scale:1,duration:.45,ease:'back.out(3)',clearProps:'transform'},.1)
+   .add(sparks.map((s,i)=>{const a=i/12*Math.PI*2,d=28+(i%3)*14;return g.fromTo(s,{x:0,y:0,opacity:1,scale:1},{x:Math.cos(a)*d,y:Math.sin(a)*d*.7-10,opacity:0,scale:.4,duration:.55+(i%3)*.08,ease:'power3.out'})}),0);
+ }
+}
+
+// Desbloqueos: lo nuevo sale en una pantalla "¡Nuevo!" al volver a la aldea, y queda un punto
+// encima de donde se usa (territorio, Tapete, Luna de sangre, edificios) hasta que lo miras.
+function v18OpenLevel(){let n=1;while(n<8&&!villageGate(n+1))n++;return n}
+function v18UnlockKeys(){const k=[];for(let i=1;i<S.un;i++)k.push('terr:'+i);MATS.forEach(m=>{if(m.un>1&&S.un>=m.un)k.push('mat:'+m.id)});newCardsUnlocked().forEach(c=>k.push('card:'+c));if(S.ascMax)k.push('asc:'+S.ascMax);const lv=v18OpenLevel();if(lv>=2)k.push('lvl:'+lv);return k}
+function v18Dots(){return new Set(Array.isArray(S.v18dots)?S.v18dots:[])}
+function v18Undot(k){if(!Array.isArray(S.v18dots)||!S.v18dots.includes(k))return false;S.v18dots=S.v18dots.filter(x=>x!==k);save();const d=k==='mat'?$('matb')?.querySelector('.v18-dot'):null;if(d)d.remove();return true}
+function v18CheckUnlocks(){
+ if(!Array.isArray(S.v18seen)){S.v18seen=v18UnlockKeys();save();return false}
+ if(vPrep||v18Building||S.initiationPending||$('ov').classList.contains('on')||!$('village').classList.contains('on'))return false;
+ const now=v18UnlockKeys(),nw=now.filter(k=>!S.v18seen.includes(k));if(!nw.length)return false;
+ S.v18seen=[...new Set([...S.v18seen,...now])];
+ const dots=v18Dots();
+ nw.forEach(k=>{const [t,v]=k.split(':');
+  if(t==='terr')dots.add(k);if(t==='mat')dots.add('mat');if(t==='asc')dots.add('asc');
+  if(t==='lvl')BLD.forEach(b=>{if(S.lv[b.id]===+v-1&&+v<=b.max)dots.add('b:'+b.id)})});
+ S.v18dots=[...dots];save();v18NewScreen(nw);return true;
+}
+// En el mapa, el mentor va detrás de tu ficha.
+if(window.MutationObserver)new MutationObserver(()=>{const h=$('geoHero');if(!h||!run||!mentor()||h.querySelector('.v18mapMate'))return;h.insertAdjacentHTML('afterbegin','<img class="v18mapMate" alt="" src="art/mentor_'+run.mentor+'.webp">')}).observe($('mapw'),{childList:true});
+const V18_WORLD=['art/v12/world_b.webp','art/bg_tundra_horizontal_nuevo.webp','art/bg_volcan_horizontal_nuevo.webp'];
+function v18NewScreen(keys){
+ const by=t=>keys.filter(k=>k.startsWith(t+':')).map(k=>k.split(':')[1]);
+ const item=(kind,pic,b)=>'<div class="v18ni"><div class="v18niPic">'+pic+'</div><span>'+kind+'</span><b>'+b+'</b></div>';
+ let html=by('terr').map(i=>item('Territorio','<img alt="" src="'+V18_WORLD[i]+'">',TERR[i].n)).join('')
+  +by('mat').map(id=>{const m=MATS.find(x=>x.id===id);return item('Tapete','<img alt="" src="'+SRC('mat_'+id)+'">',m.n)}).join('')
+  +by('asc').map(n=>item('Dificultad',ico('reloj',3),'Luna de sangre '+n)).join('')
+  +by('lvl').map(n=>item('Edificios',ico('mejora',3),'Hasta nivel '+n)).join('');
+ const cards=by('card');
+ const o=ov('<div class="v18new"><span class="v18newRays" aria-hidden="true"></span><h2>¡Nuevo!</h2>'+(html?'<div class="v18niList">'+html+'</div>':'')+(cards.length?'<div class="v18newCards"><span>'+(cards.length>1?'Cartas nuevas en el botín':'Carta nueva en el botín')+'</span><div>'+cards.slice(0,3).map(id=>cardHTML(mkCard(id))).join('')+'</div>'+(cards.length>3?'<small>y '+(cards.length-3)+' más</small>':'')+'</div>':'')+'<button class="primaryAction" id="v18newOk">¡Genial!</button></div>','v18newView');
+ sfx.win?.();
+ const g=v18GS();
+ if(g){g.fromTo(o.querySelector('h2'),{scale:2.2,opacity:0,rotation:-8},{scale:1,opacity:1,rotation:0,duration:.55,ease:'back.out(2.2)'});
+  g.fromTo(o.querySelectorAll('.v18ni,.v18newCards .card'),{y:30,opacity:0,scale:.8},{y:0,opacity:1,scale:1,duration:.45,stagger:.12,delay:.25,ease:'back.out(1.8)',clearProps:'transform,opacity'});
+  g.fromTo(o.querySelector('#v18newOk'),{opacity:0},{opacity:1,duration:.3,delay:.5})}
+ o.onclick=e=>{if(e.target.closest('#v18newOk')){closeOv();drawVillage()}};
+}
 /* ---------- equipment ---------- */
 function equip(id){const sl=ITEMS[id].sl;S.eq[sl]=S.eq[sl]===id&&sl!=='arma'?null:id;if(run){const m=maxHp();run.hp=Math.max(1,Math.min(m,run.hp+m-run.max));run.max=m}save()}
 function equipScreen(open,after){
@@ -388,7 +534,7 @@ function equipScreen(open,after){
   const names=['Común','Raro','Épico','Ultrarraro'],cost=upCost(lv(k));
   const tile=id=>`<button data-s="${id}" title="${ITEMS[id].n}" aria-label="${ITEMS[id].n}" class="it r${ITEMS[id].t} ${S.items.includes(id)?'':'no'} ${has(id)?'on':''} ${id===k?'sel':''}" style="background-image:url(${SRC('o_'+id)})">${S.items.includes(id)?`<i>${lv(id)}</i>`:''}</button>`;
   const rows=SLOTS.map(([sl,label])=>`<div class="sl">${S.eq[sl]?tile(S.eq[sl]):'<div class="it"></div>'}${label}</div>`).join('');
-  const o=ov(`<h2>Equipo y provisiones</h2><div class="loot">${resLine(S.res)}</div>
+  const o=ov(`<h2>Equipo y provisiones</h2><div class="loot">${resLine(Object.fromEntries(RES.map(([k])=>[k,S.res[k]||'0'])))}</div>
   <div class="inv"><div class="pan v13-doll"><div class="doll">${heroHTML(1.55)}${rows}</div>
   <div class="sts"><div>Vida máxima <b>${maxHp()}</b></div><div>Bloqueo inicial <b>${S.lv.muro*3+(iv('craneo')?3+2*iv('craneo'):0)}</b></div></div></div>
   <div class="pan bagp"><h3>Inventario · ${S.items.length}/13</h3><div class="bag">${Object.keys(ITEMS).sort((a,b)=>ITEMS[a].t-ITEMS[b].t).map(tile).join('')}</div>
@@ -446,10 +592,11 @@ function bossLawText(t=run?.t){const r=BOSS_RULES[TERR[t]?.boss[0]];return r?r.n
 const lawHit=d=>bossLaw('mamut')&&d>0&&d<6?0:d;
 // Mamut de lava: la Quema que pones te quema la mitad.
 function lawBurn(n){if(!bossLaw('mamutL')||n<=0)return;const b=Math.ceil(n/2);F.pburn+=b;pop($('pl'),'Sangre de lava · Quema '+b,'#ff9a2a')}
+// V18: el mentor se elige en la propia aldea (la escena presenta a los tres), sin pantalla aparte.
 function mentorPicker(){
- let selected='rastreadora';
- const o=ov('<div class="v15mentorPick v15select"><img class="v15mentorHeader" src="art/mentor_header.webp" alt="Elige tu mentor. Cambia tu forma de cazar">'+Object.entries(MENTORS).map(([k,m])=>'<button class="v15mentor" data-mentor="'+k+'" aria-pressed="'+(k===selected)+'"><span class="v15mentorArt"><img src="art/mentor_'+k+'.webp" alt=""></span><span class="v15mentorText"><b>'+m.n+'</b><small>'+m.d+'</small><em>'+m.deck+'</em></span></button>').join('')+'<small class="v15chooseNote">Los otros se quedan en la aldea.</small><button class="v15hunt" id="v15start" aria-label="Salir de cacería"><span class="srTitle">Salir de cacería</span></button><button class="btn" id="v15back">Volver</button></div>','v15mentorView');
- o.onclick=e=>{const b=e.target.closest('[data-mentor]');if(b){selected=b.dataset.mentor;o.querySelectorAll('[data-mentor]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));sfx.card()}else if(e.target.closest('#v15start')){closeOv();startRun(selected)}else if(e.target.closest('#v15back'))closeOv()};
+ if(!$('village').classList.contains('on')){show('village')}
+ const was=vPrep;vPrep=true;vPick=MENTORS[vPick]?vPick:MENTORS[S.lastMentor]?S.lastMentor:'rastreadora';
+ drawVillage();if(!was)v18PrepIn();sfx.card();
 }
 function v15CombatBadge(){
  const b=$('v15rule'),m=mentor(),r=bossActive();
@@ -571,6 +718,7 @@ function pendingRun(){
 function startRun(role){
   if(S.initiationPending)return initiation(()=>startRun(role));
   if(!MENTORS[role])return mentorPicker();
+  vPrep=false;S.lastMentor=role;
   run={balance:6,mentor:role,newCards:newCardsUnlocked(),t:S.terr,asc:S.terr===2?S.asc:0,step:0,hp:maxHp(),max:maxHp(),deck:openingDeck(true,role),loot:{c:0,m:0,p:0,h:0},path:[]};
   genMap();S.runs++;sfx.buy();music(true,run.t+1);
   const go=()=>{checkpoint('map');show('map');drawMap()};
@@ -1359,6 +1507,46 @@ function drawPl(){
   el.innerHTML=heroHTML(L.pp,'spr');
   const pi=$('plinfo');
   pi.innerHTML=`<div class="nm">Tú</div>${hpHTML(run,F?F.block:0,1)}${F?stHTML({fury:F.fury,weak:F.weak,burn:F.pburn,psn:F.psn,th:F.thorns+F.thornsT,trap:F.trap,sharp:F.sharp}):''}`;alignHealth();
+
+  v18MentorFight();
+}
+// ==== V18 mentor en pelea ====
+// El mentor elegido va detrás del héroe, más pequeño. Cuando su regla actúa, brilla y suelta su icono:
+// Chamán (la Quema del rival no bajó), Forjador (conservó tu Bloqueo), Rastreadora (abarató una carta).
+function v18MentorFight(){
+ let el=$('v18mate');const m=mentor(),pl=$('pl');
+ if(!m||!F||!pl){if(el)el.hidden=true;return}
+ if(!el){el=document.createElement('div');el.id='v18mate';el.className='v18mate';el.setAttribute('aria-hidden','true');pl.parentNode.insertBefore(el,pl)}
+ if(el.dataset.k!==run.mentor){el.dataset.k=run.mentor;el.innerHTML='<img alt="" src="art/mentor_'+run.mentor+'.webp"><span class="v18mateFx">'+ico(m.ic,1.4)+'</span>'}
+ el.hidden=false;
+ // Más pequeño y en el plano de atrás. En vertical el héroe está pegado al borde: el mentor se pone
+ // detrás, en el hueco entre héroe y rival, sin pisar a ninguno (ni las barras de arriba).
+ // En horizontal hay sitio a la espalda del héroe.
+ const H=pl.offsetHeight||120,fo=$('foe'),heroR=pl.offsetLeft+pl.offsetWidth,gap=(fo?fo.offsetLeft:L.W)-heroR;
+ let h=Math.round(H*(L.lnd?.6:.46)),x,y;
+ const behind=()=>[Math.max(2,pl.offsetLeft-h*.62),pl.offsetTop+H-h-H*.04];
+ if(L.lnd||gap<h*.62)[x,y]=behind();
+ else{
+  // La Racha (y lo que salga ahí) manda: si ocupa el hueco, el mentor baja al suelo del héroe o se va detrás.
+  h=Math.round(Math.min(h,gap*1.25));const cx=heroR+gap/2-h/2-gap*.08,fr=$('fight').getBoundingClientRect();
+  const busyR=[$('racha')].filter(e=>e&&e.classList.contains('on')&&e.offsetWidth).map(e=>{const r=e.getBoundingClientRect();return {l:r.left-fr.left-4,t:r.top-fr.top-4,r:r.right-fr.left+4,b:r.bottom-fr.top+4}});
+  const free=(x,y)=>!busyR.some(q=>x<q.r&&x+h>q.l&&y<q.b&&y+h>q.t);
+  const c=[[cx,pl.offsetTop+H*.7-h],[cx,pl.offsetTop+H*.99-h]].find(([x,y])=>free(x,y));
+  [x,y]=c||behind();
+ }
+ el.style.width=el.style.height=h+'px';el.style.left=Math.round(x)+'px';el.style.top=Math.round(y)+'px';
+ const st=F._v18m||(F._v18m={turn:F.turn,kept:F.keptUsed});
+ if(F.turn!==st.turn){st.turn=F.turn;
+  if(F.turn>1&&!F.enemyTurn){if(run.mentor==='forjador'&&F.block>0)v18MateReact();if(run.mentor==='chaman'&&foe()?.burn>0)v18MateReact()}}
+ if(run.mentor==='rastreadora'&&F.keptUsed&&!st.kept)v18MateReact();
+ st.kept=F.keptUsed;
+}
+function v18MateReact(tries=0){
+ const el=$('v18mate');if(!el||el.hidden)return;
+ // Nunca encima de un banner ("Tu turno"): espera a que se vaya.
+ if($('banner')?.classList.contains('show')&&tries<16){clearTimeout(el._w);el._w=setTimeout(()=>v18MateReact(tries+1),150);return}
+ el.classList.remove('react');void el.offsetWidth;el.classList.add('react');
+ clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('react'),1100);
 }
 function alignHealth(){
  const h=$('pl').getBoundingClientRect(),f=$('foe').getBoundingClientRect();if(!h.height||!f.height)return;
