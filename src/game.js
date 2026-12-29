@@ -187,7 +187,7 @@ window.claude?.hot?.snapshot?.(()=>({save:S}));
 const R=n=>Math.floor(Math.random()*n),pick=a=>a[R(a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
 const resLine=(o,cls)=>RES.filter(([k])=>o[k]).map(([k,i])=>`<span class="${cls&&cls(k)||''}">${ico(i,2)}${o[k]}</span>`).join('');
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function show(id){const next=$(id),prev=document.querySelector('.scr.on:not(#'+id+')'),was=next?.classList.contains('on'),disp=prev&&GS()?getComputedStyle(prev).display:'';document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));if(next&&!was)v18screen(prev,next,disp)}
 const has=id=>Object.values(S.eq).includes(id);
 const iv=id=>has(id)?(S.ilv[id]||1):0;
 const TREE=[
@@ -842,17 +842,18 @@ $('meq').onclick=()=>equipScreen(null,drawMap);
 /* ---------- overlays ---------- */
 let restoreFocus;
 function ov(html,cls=''){
-  const o=$('ov');
-  if(!o.classList.contains('on'))restoreFocus=document.activeElement;
+  const o=$('ov'),was=o.classList.contains('on');
+  if(!was)restoreFocus=document.activeElement;
   o.className='ov on '+cls;delete o.dataset.chosen;o.innerHTML=html;o.onclick=null;o.scrollTop=0;
   o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
   o.setAttribute('aria-label',o.querySelector('h2,.card b,h3')?.textContent||'Opciones');
   o.tabIndex=-1;o.focus({preventScroll:true});
   document.querySelectorAll('.scr').forEach(el=>el.inert=true);
+  v18ovIn(o,!was);
   return o;
 }
 function closeOv(){
-  $('ov').className='ov';$('ov').onclick=null;
+  v18ovOut($('ov'));$('ov').className='ov';$('ov').onclick=null;
   document.querySelectorAll('.scr').forEach(el=>el.inert=false);
   if(restoreFocus?.isConnected)restoreFocus.focus({preventScroll:true});
   restoreFocus=null;
@@ -1041,9 +1042,10 @@ function cardChoice(title,extra,then,minR=0,pending){
   const cs=pending||opts.map(k=>mkCard(k));
   checkpoint(minR===2?'gift':'reward',cs);
   const back=()=>cardChoice(title,extra,then,minR,cs);
-  const take=k=>{run.deck.push(cs[k]);sfx.buy();const card=CARDS[cs[k].id];then();uxToast(card.n+' entra a tu mazo'+(card.r===2?' · Rara ✦':''))};
+  const take=k=>{run.deck.push(cs[k]);sfx.buy();const card=CARDS[cs[k].id];v18rewardFly(k);then();uxToast(card.n+' entra a tu mazo'+(card.r===2?' · Rara ✦':''))};
   const detail=k=>inspectDeck(cs,k,take,"Premio",back);
   const o=ov(`<section class="rewardSummary">${title}</section><section class="rewardPick altarPick"><div class="rewardLabel">${themedTitle('ofrenda','span')}<b>Elige una carta</b><small><span class="v13p-old-hint">Toca para examinar · Mazo actual: ${run.deck.length}</span><span class="v13p-new-hint">Elige 1 de ${cs.length}</span></small></div><div class="grid static rewardCards">${cs.map((c,i)=>`<button data-i="${i}" aria-pressed="false">${cardHTML(c)}<span class="rewardRarity ${CARDS[c.id].r===2?'rare':CARDS[c.id].r===1?'uncommon':''}">${CARDS[c.id].r===2?'✦ Rara':CARDS[c.id].r===1?'◆ Poco común':'Común'}</span></button>`).join('')}</div><div class="v13p-caption" aria-live="polite"><b>Selecciona una carta</b><small>Elige lo que necesita tu mazo</small></div><div class="offerActions"><button id="applyCard" class="v13p-confirm" disabled aria-label="Añadir al mazo">Añadir al mazo</button><button id="v13pDetail" class="secondaryAction v13p-examine" disabled>Ver carta</button>${cs.length>=2?'<button class="secondaryAction" id="compareLoot">Comparar cartas</button>':''}<button class="secondaryAction skip" id="ovx">Saltar premio ›</button></div><div class="v13p-count">Mazo: ${run.deck.length} cartas</div></section>`,extra+' rewardView altarReward');
+  v18reveal(o);
   let v13pChosen=-1,v13pCommitted=false;
   o.onclick=e=>{
     if(e.target.closest('#ovx')){closeOv();return then()}
@@ -1209,12 +1211,13 @@ function damageBadge(target,damage,blocked){
  e.className='damageBadge '+(damage?'hurtBadge':'blockBadge');e.dataset.target=id;
  e.style.left=Math.max(50,Math.min(innerWidth-50,r.left+r.width*.54))+'px';
  e.style.top=Math.max(70,r.top+r.height*.38)+'px';
+ if(GS()&&v18badge(e,target,damage,blocked,r))return;
  e.innerHTML='<img alt="" src="art/fx_'+(damage?'hit_burst':'block_burst')+'.webp"><strong>'+(damage?'−'+damage:'0')+'</strong><span>'+(damage?'VIDA':'BLOQUEADO')+(blocked&&damage?' · '+blocked+' bloqueado':!damage?' · '+blocked:'')+'</span>';
  e.setAttribute('role','status');e.setAttribute('aria-label',(damage?damage+' de vida':'Sin daño')+(blocked?', '+blocked+' absorbido por el bloqueo':''));
  $('fx').appendChild(e);setTimeout(()=>e.remove(),1150);
 }
 function shuffleVisual(target,key='shuffle_burst'){
- if(!target)return;const r=target.getBoundingClientRect(),img=document.createElement('img');img.className='shuffleEffect';img.src='art/fx_'+key+'.webp';img.alt='';img.style.left=(r.left+r.width/2)+'px';img.style.top=(r.top+r.height/2)+'px';$('fx').appendChild(img);setTimeout(()=>img.remove(),660);
+ if(!target)return;if(target.id==='pdraw'&&key==='shuffle_burst')v18shuffle();const r=target.getBoundingClientRect(),img=document.createElement('img');img.className='shuffleEffect';img.src='art/fx_'+key+'.webp';img.alt='';img.style.left=(r.left+r.width/2)+'px';img.style.top=(r.top+r.height/2)+'px';$('fx').appendChild(img);setTimeout(()=>img.remove(),660);
 }
 function combatState(){
   const f=foe();
@@ -1364,14 +1367,16 @@ function drawOne(){
   return F.draw.pop();
 }
 function deal(n){
-  let k=0;
+  let k=0,extra=0;const g=GS(),fresh=[];
   for(let i=0;i<n;i++){
-    if(F.hand.length>=(quickBalance()?8:10))break;const c=drawOne();if(!c)break;F.hand.push(c);
-    const w=document.createElement('div');w.innerHTML=cardHTML(c,1);const el=w.firstChild;c._el=el;el.tabIndex=0;el.setAttribute('role','button');
-    el.style.opacity='0';$('hand').appendChild(el);const hand=$('hand').getBoundingClientRect(),pile=$('pdraw')?.getBoundingClientRect()||{left:L.W*.12,top:L.H-L.handH,width:36,height:36};
+    if(F.hand.length>=(quickBalance()?8:10))break;const tired=F.tired,c=drawOne();if(!c)break;F.hand.push(c);
+    if(g&&F.tired>tired){shuffleVisual($('pdraw'));extra=.42}
+    const w=document.createElement('div');w.innerHTML=cardHTML(c,1);const el=w.firstChild;c._el=el;el.tabIndex=0;el.setAttribute('role','button');el.remove=v18cardRemove;
+    el.style.opacity='0';$('hand').appendChild(el);if(g){fresh.push({el,extra});continue}const hand=$('hand').getBoundingClientRect(),pile=$('pdraw')?.getBoundingClientRect()||{left:L.W*.12,top:L.H-L.handH,width:36,height:36};
     el.style.transform=`translate(${pile.left+pile.width/2-hand.left-L.cw/2}px,${pile.top-hand.bottom+L.cw*1.1}px) rotate(-21deg) scale(.42)`;
     const delay=k++*75;setTimeout(()=>{if(!el.isConnected)return;el.style.opacity='';layHand();sfx.deal()},35+delay);
   }
+  v18deal(fresh);
 }
 // Climas que pegan cada 3 turnos: se avisan el turno anterior.
 function weatherSoon(){return F&&['viento','ventisca','ceniza'].includes(F.env)&&(F.turn+1)%3===0?ENV[F.env]:null}
@@ -1406,17 +1411,268 @@ async function startTurn(){
 }
 function checkAuto(){if(!F)return;clearTimeout(F._auto);if(busy||skillReady()||$('ov').classList.contains('on'))return;if(!playable().length&&!(tribal()&&F.hand.length&&!F.volDiscard)){F._auto=setTimeout(()=>{if(F&&!busy&&!$('ov').classList.contains('on')&&!playable().length)$('endt').click()},650)}}
 function rectOf(el){return el.getBoundingClientRect()}
-function pop(at,txt,col){const r=rectOf(at);const p=document.createElement('div');p.className='pop';p.style.color=col;p.textContent=txt;p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height*.2)+'px';$('fx').appendChild(p);setTimeout(()=>p.remove(),900)}
+function pop(at,txt,col){if(GS())return v18pop(at,txt,col);const r=rectOf(at);const p=document.createElement('div');p.className='pop';p.style.color=col;p.textContent=txt;p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height*.2)+'px';$('fx').appendChild(p);setTimeout(()=>p.remove(),900)}
 function sparks(at,col,n=10){if(reduced())return;const r=rectOf(at);for(let i=0;i<n;i++){const p=document.createElement('div');p.className='spk';const a=Math.random()*Math.PI*2,d=40+Math.random()*70;p.style.background=col;p.style.left=(r.left+r.width/2)+'px';p.style.top=(r.top+r.height*.45)+'px';p.style.setProperty('--dx',Math.cos(a)*d+'px');p.style.setProperty('--dy',Math.sin(a)*d+'px');$('fx').appendChild(p);setTimeout(()=>p.remove(),600)}}
 function flash(col){const f=$('flash');f.style.background=col;anim(f,'go')}
-async function hitstop(ms=70){$('fight').classList.add('freeze');await wait(ms);$('fight').classList.remove('freeze')}
-function flyCard(el,to){
+async function hitstop(ms=70){v18hitstop(ms);$('fight').classList.add('freeze');await wait(ms);$('fight').classList.remove('freeze')}
+function flyCard(el,to,o={}){
+  if(GS())return v18fly(el,to,o);
   const r=rectOf(el),t=rectOf(to);const cl=el.cloneNode(true);cl.classList.add('flyc');cl.style.visibility='visible';cl.removeAttribute('tabindex');cl.setAttribute('aria-hidden','true');cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.transform='none';cl.style.transition='none';$('fx').appendChild(cl);
   const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
   if(reduced()){cl.remove();return Promise.resolve()}
   const a=cl.animate?cl.animate([{transform:'translate(0,-20px) scale(1.1) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy}px) scale(.35) rotate(${dx>0?25:-25}deg)`,opacity:.2}],{duration:115,easing:'cubic-bezier(.5,0,.9,.6)'}):null;
   return new Promise(res=>{if(a)a.onfinish=()=>{cl.remove();res()};setTimeout(()=>{cl.remove();res()},155)});
 }
+// ==== V18 animaciones ====
+// Motor: GSAP 3 (+CustomEase). Si GSAP no cargó o el sistema pide menos movimiento, GS() es null y
+// cada función usa su camino viejo (CSS/WAAPI). Las reglas del juego no esperan a estas animaciones más de lo que ya esperaban.
+const GS=()=>window.gsap&&!reduced()?window.gsap:null;
+const v18=(()=>{
+ const st={pops:[],shake:null,shakeAmp:0,shakeAt:0,stopUntil:0,ready:false};
+ // El tiempo de las animaciones sigue al reloj real aunque un cuadro tarde (la lógica del turno no se queda esperando).
+ if(window.gsap){try{gsap.ticker.lagSmoothing(0)}catch(e){}try{if(window.CustomEase){gsap.registerPlugin(CustomEase);
+   // Llegada con un rebote corto (carta que asienta) y golpe que acelera hasta el impacto.
+   CustomEase.create('tfLand','M0,0 C0.16,0.62 0.3,1.1 0.56,1.07 0.74,1.04 0.86,0.99 1,1');
+   CustomEase.create('tfStrike','M0,0 C0.3,0.04 0.6,0.42 1,1');st.ready=true}}catch(e){}}
+ st.land=()=>st.ready?'tfLand':'back.out(1.5)';st.strike=()=>st.ready?'tfStrike':'power2.in';
+ const sync=()=>document.documentElement.classList.toggle('v18gs',!!GS());sync();
+ try{matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',sync)}catch(e){}
+ return st})();
+// Una promesa de animación nunca retiene el juego más de lo previsto (pestaña en segundo plano, equipo lento).
+const v18cap=(pr,ms)=>Promise.race([pr,wait(ms)]);
+const v18phone=()=>Math.min(innerWidth,innerHeight)<560;
+const v18lerp=(a,b,t)=>a+(b-a)*t;
+// Propiedades CSS independientes (translate/scale) para no pisar el transform que ya usa cada elemento.
+function v18indep(el,from,to,o={}){const g=GS();if(!g||!el)return null;const p={...from};
+ const put=()=>{if(p.x!=null||p.y!=null)el.style.translate=(p.x||0)+'px '+(p.y||0)+'px';if(p.sx!=null||p.s!=null)el.style.scale=p.s!=null?String(p.s):(p.sx+' '+p.sy);if(p.o!=null)el.style.opacity=String(p.o)};
+ put();return g.to(p,{...to,duration:o.d??.3,ease:o.ease||'power2.out',delay:o.delay||0,onUpdate:put,onComplete:()=>{if(o.keep!==true){if('x' in from||'y' in from)el.style.translate='';if('s' in from||'sx' in from)el.style.scale='';if('o' in from)el.style.opacity=''}o.done?.()}})}
+// Transform que layHand deja en cada carta: translate(xpx,ypx) rotate(rdeg).
+function v18parseT(t){const m=/translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)\s*rotate\(([-\d.e]+)deg\)/.exec(t||'');return m?{x:+m[1],y:+m[2],r:+m[3]}:null}
+const v18center=r=>({x:r.left+r.width/2,y:r.top+r.height/2});
+// --- Robar: del mazo al abanico en arco, con giro, escala y un rebote al aterrizar.
+function v18deal(list){
+ const g=GS();if(!g||!list.length)return;layHand();
+ const hand=$('hand').getBoundingClientRect(),pile=$('pdraw')?.getBoundingClientRect(),pc=pile&&pile.width?v18center(pile):{x:hand.left+40,y:hand.top-20};
+ list.forEach(({el,extra},i)=>{
+  const w=el.offsetWidth||L.cw,h=el.offsetHeight||L.cw*1.5,cx0=hand.left+el.offsetLeft+w/2,cy0=hand.top+el.offsetTop+h/2;
+  const sx=pc.x-cx0,sy=pc.y-cy0,p={u:0};el.style.transition='none';el.style.opacity='0';
+  const end0=v18parseT(el._t)||{x:0,y:0,r:0},dist=Math.hypot(end0.x-sx,end0.y-sy),arc=Math.min(95,26+dist*.14);
+  const kill=()=>{el.style.transition='';el.style.opacity='';if(!el.classList.contains('sel')&&el._t)el.style.transform=el._t};
+  g.to(p,{u:1,duration:.5,delay:i*.085+(extra||0),ease:'power3.out',
+   onStart:()=>{if(el.isConnected)sfx.deal()},
+   onUpdate(){if(!el.isConnected||el.classList.contains('sel')||el.classList.contains('origin')){this.kill();kill();return}
+    const e=v18parseT(el._t)||end0,u=p.u,s=u<.8?v18lerp(.34,1.08,u/.8):v18lerp(1.08,1,(u-.8)/.2);
+    el.style.opacity=String(Math.min(1,u*4));
+    el.style.transform=`translate(${v18lerp(sx,e.x,u)}px,${v18lerp(sy,e.y,u)-arc*4*u*(1-u)}px) rotate(${v18lerp(-32,e.r,u)}deg) scale(${s})`},
+   onComplete:kill})});
+}
+// Barajar: unos reversos saltan del descarte al mazo.
+function v18shuffle(delay=0){
+ const g=GS(),a=$('pdisc'),b=$('pdraw');if(!g||!a||!b)return;const ra=a.getBoundingClientRect(),rb=b.getBoundingClientRect();if(!ra.width||!rb.width)return;
+ const A=v18center(ra),B=v18center(rb),w=Math.max(22,ra.width*.62);
+ for(let i=0;i<6;i++){const c=document.createElement('i');c.className='v18back';c.style.width=w+'px';c.style.height=w*1.45+'px';c.style.left=(A.x-w/2)+'px';c.style.top=(A.y-w*.72)+'px';$('fx').appendChild(c);const p={u:0},dx=B.x-A.x,dy=B.y-A.y,sp=(i%2?1:-1)*(16+i*5);
+  g.to(p,{u:1,duration:.34,delay:delay+i*.05,ease:'power2.inOut',onUpdate:()=>{c.style.opacity=String(Math.min(1,p.u*5,(1-p.u)*5+.2));c.style.transform=`translate(${dx*p.u}px,${dy*p.u-60*4*p.u*(1-p.u)}px) rotate(${sp*Math.sin(p.u*Math.PI)}deg)`},onComplete:()=>c.remove()})}
+ g.delayedCall(delay+.3,()=>{const r=$('pdraw');if(r)v18indep(r,{s:1.25},{s:1},{d:.35,ease:'back.out(3)'})});
+}
+// Una carta que sale de la mano sin jugarse (descarte voluntario o fin de turno) vuela al descarte.
+function v18toDiscard(el,delay=0){
+ const g=GS();if(!g||!el?.isConnected)return null;const r=el.getBoundingClientRect(),t=$('pdisc')?.getBoundingClientRect();if(!t||!t.width||!r.width)return null;
+ const cl=el.cloneNode(true);cl.classList.remove('sel','origin');cl.classList.add('flyc');cl.removeAttribute('tabindex');cl.setAttribute('aria-hidden','true');
+ Object.assign(cl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',transform:'none',transition:'none',translate:'',scale:'',opacity:''});$('fx').appendChild(cl);
+ const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
+ return g.timeline({delay,onComplete:()=>{cl.remove();const d=$('pdisc');if(d)v18indep(d,{s:1.22},{s:1},{d:.3,ease:'back.out(3)'})}})
+  .to(cl,{y:-14,scale:1.04,duration:.09,ease:'power2.out'})
+  .to(cl,{x:dx,y:dy,scale:.22,rotation:-38,opacity:.55,duration:.3,ease:'power2.in'});
+}
+// Rastro de la carta soltada con el dedo: así vuela desde donde la soltaste y no desde la mano.
+let v18drop=null;
+addEventListener('pointerup',e=>{const gh=document.querySelector('#fx .card.moving');v18drop=gh?{r:gh.getBoundingClientRect(),t:performance.now()}:null},true);
+// --- Jugar: anticipación, arco al blanco y la carta se deshace en el impacto.
+function v18fly(el,to,o){
+ const g=GS(),r0=v18drop&&performance.now()-v18drop.t<400?v18drop.r:null;v18drop=null;
+ const r=r0||el.getBoundingClientRect(),t=to.getBoundingClientRect();
+ const cl=el.cloneNode(true);cl.classList.remove('sel','origin','no','ok');cl.classList.add('flyc','v18fly');cl.removeAttribute('tabindex');cl.setAttribute('aria-hidden','true');
+ Object.assign(cl.style,{left:r.left+'px',top:r.top+'px',transform:'none',transition:'none',visibility:'visible',translate:'',scale:'',opacity:''});$('fx').appendChild(cl);
+ const atk=o.atk,tx=t.left+t.width/2-(r.left+r.width/2),ty=t.top+t.height*(atk?.42:.5)-(r.top+r.height/2);
+ const rot=r0?0:(v18parseT(el._t)?.r||0),p={u:0},lift=v18phone()?-22:-30,arc=Math.min(120,40+Math.hypot(tx,ty)*.16),endS=atk?.5:.42,spin=atk?(tx>0?16:-16):-8;
+ g.set(cl,{rotation:rot,transformOrigin:'50% 50%'});
+ return v18cap(new Promise(res=>{
+  const tl=g.timeline();
+  tl.to(cl,{y:lift,scale:1.12,rotation:0,duration:.09,ease:'power2.out'})
+   .to(p,{u:1,duration:.2,ease:v18.strike(),onUpdate:()=>g.set(cl,{x:tx*p.u,y:v18lerp(lift,ty,p.u)-arc*4*p.u*(1-p.u),scale:v18lerp(1.12,endS,p.u),rotation:spin*p.u})})
+   .add(()=>{res();
+     // Impacto: un destello y la carta se deshace (las quemadas se apagan en naranja).
+     const hold=Math.max(0,v18.stopUntil-performance.now())/1000;
+     g.timeline({delay:hold,onComplete:()=>cl.remove()})
+      .to(cl,{scale:endS*(atk?1.45:1.25),opacity:0,filter:o.exh?'sepia(1) saturate(4) brightness(1.3)':'brightness(2.2)',duration:atk?.17:.24,ease:'power2.out'});
+     if(!o.exh)g.delayedCall(.05,()=>{const d=$('pdisc');if(d)v18indep(d,{s:1.22},{s:1},{d:.3,ease:'back.out(3)'})})});
+ }),420);
+}
+// --- Golpe: el sprite se aplasta, retrocede y vuelve con elástico (después de que drawFoe/drawPl lo redibujen).
+function v18recoil(host,n,guard){
+ const g=GS();if(!g||!host)return;
+ requestAnimationFrame(()=>{const spr=host.querySelector('.spr');if(!spr)return;
+  const k=guard?.25:Math.min(1,.38+n/16),dir=host.id==='pl'?-1:1,hold=Math.max(0,v18.stopUntil-performance.now())/1000;
+  if(!guard)anim(spr,'hit');
+  g.killTweensOf(spr._v18p||{});const p=spr._v18p={x:dir*(5+12*k),sx:1+.12*k,sy:1-.14*k};
+  const put=()=>{spr.style.translate=p.x+'px 0';spr.style.scale=p.sx+' '+p.sy};put();
+  g.to(p,{x:0,sx:1,sy:1,duration:.5,delay:hold,ease:'elastic.out(1,.42)',onUpdate:put,onComplete:()=>{spr.style.translate='';spr.style.scale=''}});
+ });
+}
+// --- Sacudida de pantalla proporcional al daño, suave. Las llamadas seguidas se funden en una sola.
+function v18shake(n){
+ const g=GS(),f=$('fight');if(!g||!f||n<3)return;const amp=Math.min(v18phone()?7:10,1.4+n*.34),now=performance.now();
+ if(v18.shake&&now-v18.shakeAt<160&&amp<=v18.shakeAmp)return;v18.shake?.kill();v18.shakeAmp=amp;v18.shakeAt=now;
+ const p={k:1},a=Math.random()*6.28;v18.shake=g.to(p,{k:0,duration:.18+amp*.018,ease:'power2.out',onUpdate:()=>{const t=(performance.now()-now)/1000*46;f.style.translate=(Math.cos(a+t)*amp*p.k).toFixed(1)+'px '+(Math.sin(a*1.7+t*1.3)*amp*.7*p.k).toFixed(1)+'px'},onComplete:()=>{f.style.translate='';v18.shake=null}});
+}
+// Las sacudidas viejas por clase (fase de jefe, golpes grandes del rival) pasan por la nueva para no sumarse.
+new MutationObserver(()=>{const f=$('fight');if(f.classList.contains('shake')&&GS())v18shake(14)}).observe($('fight'),{attributes:true,attributeFilter:['class']});
+// --- Zonas que un número nunca tapa: banner, carta del rival, textos de estado y barras de vida.
+function v18busyRects(){
+ const out=[],add=(el,pad=4)=>{if(!el)return;const r=el.getBoundingClientRect();if(r.width>2&&r.height>2)out.push({l:r.left-pad,t:r.top-pad,r:r.right+pad,b:r.bottom+pad,el})};
+ const b=$('banner');if(b.classList.contains('show')){const r=b.getBoundingClientRect();out.push({l:-9e3,t:r.top-6,r:9e3,b:r.bottom+6,el:b})}
+ const ec=$('ecard');if(ec.classList.contains('on')||ec.classList.contains('v18on'))add(ec.querySelector('.card')||ec,6);
+ const fb=$('feedback');if(fb?.classList.contains('reveal'))add(fb);
+ ['env','foeinfo','plinfo','elast','v15rule'].forEach(id=>{const e=$(id);if(e&&!e.hidden&&getComputedStyle(e).visibility!=='hidden'&&+getComputedStyle(e).opacity>.05&&e.textContent.trim())add(e,3)});
+ const r=$('racha');if(r?.classList.contains('on'))add(r,3);
+ add(document.querySelector('#foe .v18sum'),3);add(document.querySelector('#fight .ftop'),2);
+ return out;
+}
+const v18hit=(a,b)=>a.l<b.r&&a.r>b.l&&a.t<b.b&&a.b>b.t;
+const v18area=(a,b)=>Math.max(0,Math.min(a.r,b.r)-Math.max(a.l,b.l))*Math.max(0,Math.min(a.b,b.b)-Math.max(a.t,b.t));
+// Busca, cerca del punto pedido, un sitio donde la caja (más su recorrido de subida/caída) no pise nada.
+function v18place(x,y,w,h,up=40,down=18,skip,extra=[]){
+ const busy=v18busyRects().filter(z=>z.el!==skip).concat(extra),W=innerWidth,H=innerHeight,step=Math.max(18,h*.75);let best=null;
+ const offs=[[0,0],[0,1],[0,-1],[0,2],[1,0],[-1,0],[0,3],[1,1],[-1,1],[0,-2],[0,4],[1,2],[-1,2],[0,5],[0,6],[1,-1],[-1,-1],[0,-3]];
+ for(const [i,j] of offs){const cx=Math.max(w/2+6,Math.min(W-w/2-6,x+i*(w*.8+12))),cy=y+j*step,env={l:cx-w/2-3,t:cy-h/2-up,r:cx+w/2+3,b:cy+h/2+down};
+  if(env.t<4||env.b>H-4)continue;const ov=busy.reduce((s,z)=>s+v18area(env,z),0);if(!ov)return {x:cx,y:cy};if(!best||ov<best.ov)best={x:cx,y:cy,ov}}
+ return best||{x,y};
+}
+// Si un banner o un texto aparece encima de números que ya están en pantalla, los números se apartan.
+function v18clear(){
+ if(!GS())return;const busy=v18busyRects();if(!busy.length)return;
+ document.querySelectorAll('#fx .v18pop,#fx .damageBadge,#fx .v18remate').forEach(e=>{const r=e.getBoundingClientRect();if(!r.width)return;const me={l:r.left,t:r.top,r:r.right,b:r.bottom};
+  if(!busy.some(z=>z.el!==e&&v18hit(me,z)))return;const topEdge=e.classList.contains('v18pop'),cy=r.top+r.height/2;
+  const pos=v18place(r.left+r.width/2,cy,r.width,r.height,8,8,e);const dy=pos.y-cy,dx=pos.x-(r.left+r.width/2);
+  gsap.to(e,{left:(parseFloat(e.style.left)||0)+dx,top:(parseFloat(e.style.top)||0)+dy,duration:.07,ease:'power2.out',overwrite:'auto'});void topEdge})}
+
+['banner','ecard','feedback','racha'].forEach(id=>{const e=$(id);if(e)new MutationObserver(()=>requestAnimationFrame(v18clear)).observe(e,{attributes:true,attributeFilter:['class']})});
+// --- Números: saltan con escala y caen. Tamaño según el daño, color según el tipo.
+function v18pop(at,txt,col){
+ const g=GS(),r=at.getBoundingClientRect(),t=String(txt),m=/^([-−+]?)(\d+)$/.exec(t.trim()),num=!!m,n=num?+m[2]:0,ph=v18phone();
+ const dmg=num&&m[1]!=='+'&&col==='#ff5a5a',heal=num&&m[1]==='+';
+ const size=num?Math.round((ph?30:40)+Math.min(ph?24:32,n*(ph?1.1:1.5))):(ph?18:22);
+ const e=document.createElement('div');e.className='pop v18pop '+(num?'v18n':'v18t')+(n>=12?' v18big':'')+(n>=22?' v18huge':'');e.style.color=col;e.style.fontSize=size+'px';
+ e.textContent=num&&m[1]==='-'?'−'+m[2]:t;e.setAttribute('aria-hidden','true');$('fx').appendChild(e);
+ const now=performance.now();v18.pops=v18.pops.filter(q=>q.e.isConnected&&now-q.t<420);const k=v18.pops.filter(q=>q.at===at).length;
+ const w=e.offsetWidth,h=e.offsetHeight,x0=r.left+r.width/2+(num?(Math.random()*2-1)*14:0)+(k%2?1:-1)*(k?w*.35:0),y0=r.top+r.height*(at.id==='pl'?.34:.3)+k*h*.85;
+ const pos=v18place(x0,y0,w,h,42,16);e.style.left=pos.x+'px';e.style.top=(pos.y-h/2)+'px';v18.pops.push({e,at,t:now});
+ const hold=Math.max(0,v18.stopUntil-now)/1000,rot=num?(Math.random()*2-1)*9:0;
+ g.timeline({onComplete:()=>e.remove()}).set(e,{xPercent:-50,transformOrigin:'50% 70%'})
+  .fromTo(e,{scale:.2,y:10,rotation:rot,opacity:0},{scale:n>=22?1.45:n>=12?1.34:1.24,y:-22,opacity:1,duration:.12,ease:'back.out(3)'})
+  .to(e,{scale:1,y:-32,rotation:0,duration:.18,ease:'power2.out'})
+  .to(e,{y:-36,duration:.2+hold+(n>=12?.1:0)})
+  .to(e,{y:dmg?-8:-54,opacity:0,scale:dmg?.9:1,duration:.32,ease:dmg?'power2.in':'power1.in'});
+ if((at.id==='pl'||at.id==='foe')&&num&&!heal&&m[1]!=='+'){v18recoil(at,n);if(dmg)v18shake(n)}
+ else if((at.id==='pl'||at.id==='foe')&&/^Bloque/.test(t))v18recoil(at,0,1);
+}
+// Insignia de daño total: si repite el único número que ya saltó, sobra; si no, se pone donde no tape nada.
+function v18badge(e,target,damage,blocked){
+ const now=performance.now(),live=v18.pops.filter(q=>q.at===target&&q.e.isConnected&&now-q.t<800&&q.e.classList.contains('v18n'));
+ if(!blocked&&damage&&live.length===1&&live[0].e.textContent==='−'+damage)return true;
+ const sz=matchMedia('(orientation:landscape) and (max-height:420px)').matches?77:97,extra=live.map(q=>{const r=q.e.getBoundingClientRect();return {l:r.left-4,t:r.top-30,r:r.right+4,b:r.bottom+8,el:q.e}});
+ const pos=v18place(parseFloat(e.style.left),parseFloat(e.style.top),sz*.9,sz*.8,sz*.25,6,null,extra);e.style.left=pos.x+'px';e.style.top=pos.y+'px';return false;
+}
+function v18hitstop(ms){v18.stopUntil=Math.max(v18.stopUntil,performance.now()+ms)}
+// --- Carta del rival: sale boca abajo de su pila, se voltea, se queda para leerla y golpea.
+async function v18enemyCard(c,f){
+ const g=GS(),ec=$('ecard');
+ ec.innerHTML='<div class="v18ecFlip"><div class="v18ecFace">'+ecHTML(c,f,1)+'</div><div class="v18ecBack '+(c.t||'atk')+'"></div></div>';
+ ec.className='ecard v18on';const flip=ec.firstChild;
+ g.set(ec,{xPercent:-50,yPercent:-50,x:0,y:0});const er0=ec.getBoundingClientRect(),er={width:er0.width,height:er0.height},stack=document.querySelector('#foe .v18stack')||$('foe'),sr=stack.getBoundingClientRect(),S0=v18center(sr),E=v18center(er0);
+ const s0=Math.max(.18,Math.min(.6,(sr.height||60)/(er.height||300))),txt=ecText(c).length;
+ const hit=c.a||c.psn||c.brn||c.wk||c.sap||c.thief||c.curse,to=(hit?$('pl'):$('foe')).getBoundingClientRect(),T=v18center(to);
+ // Sitio de lectura: el centro de la escena, pero sin tapar las barras de vida ni el aviso; en celular, algo más pequeña.
+ let rs=v18phone()?.82:1,ry=0;const bot=$('bot')?.getBoundingClientRect(),bars=['plinfo','foeinfo','env'].map(id=>$(id)?.getBoundingClientRect()).filter(r=>r&&r.width);
+ const box=()=>({l:E.x-er.width*rs/2,r:E.x+er.width*rs/2,t:E.y+ry-er.height*rs/2,b:E.y+ry+er.height*rs/2});
+ for(const z of bars){const b=box();if(b.l<z.right&&b.r>z.left&&b.t<z.bottom+6&&b.b>z.top)ry+=z.bottom+6-b.t}
+ const lim=bot&&bot.height?bot.top-6:innerHeight-6;if(box().b>lim){const t0=box().t;rs=Math.max(.55,(lim-t0)/er.height);ry=t0+er.height*rs/2-E.y}
+ g.set(ec,{x:S0.x-E.x,y:S0.y-E.y,scale:s0,rotation:10,opacity:1,transformOrigin:'50% 50%'});g.set(flip,{rotationY:180,transformPerspective:900});
+ sfx.flip();
+ const read=.5+Math.min(.4,txt*.008);
+ await v18cap(new Promise(res=>{g.timeline({onComplete:res})
+  .to(ec,{x:0,y:ry,scale:rs*1.04,rotation:-2,duration:.34,ease:'power3.out'},0)
+  .to(flip,{rotationY:0,duration:.34,ease:'power2.inOut'},0)
+  .to(ec,{scale:rs,duration:.16,ease:'power1.out'},.34)
+  .to({},{duration:read})}),(1+read)*1000);
+ await v18cap(new Promise(res=>{g.timeline({onComplete:res})
+  .to(ec,{y:'-=14',scale:rs*1.06,duration:.08,ease:'power2.out'})
+  .to(ec,{x:T.x-E.x,y:T.y-E.y-to.height*.08,scale:.42,rotation:hit?-22:14,opacity:.15,duration:.17,ease:v18.strike()})}),380);
+ g.set(ec,{clearProps:'transform,opacity'});ec.className='ecard';ec.innerHTML='';
+}
+// --- Pantallas: fundido cruzado; el paisaje de fondo se asienta con una leve escala.
+function v18screen(prev,next,disp){
+ const g=GS();if(!g)return;
+ const reset=s=>{g.killTweensOf(s);s.classList.remove('v18leave');s.style.display=s.style.opacity=s.style.zIndex='';s._v18tok=null};
+ document.querySelectorAll('.scr.v18leave').forEach(s=>{if(s!==prev)reset(s)});
+ const o0=prev?+getComputedStyle(prev).opacity||1:1;reset(next);const tok=next._v18tok={};next.style.zIndex='2';
+ const fin=()=>{if(next._v18tok!==tok)return;g.killTweensOf(next);next.style.opacity=next.style.zIndex='';next._v18tok=null};
+ g.fromTo(next,{opacity:0},{opacity:1,duration:.34,ease:'power2.out',onComplete:fin});setTimeout(fin,700);
+ const land=next.querySelector(':scope>canvas.land');if(land)v18indep(land,{s:1.035},{s:1},{d:.6,ease:'power2.out'});
+ if(prev&&disp&&disp!=='none'){reset(prev);const pt=prev._v18tok={};prev.classList.add('v18leave');prev.style.display=disp;prev.style.zIndex='1';
+  const out=()=>{if(prev._v18tok===pt)reset(prev)};g.fromTo(prev,{opacity:o0},{opacity:0,duration:.24,ease:'power1.in',onComplete:out});setTimeout(out,600)}
+}
+// --- Overlays: el fondo entra en fundido y el contenido sube en escalera; al cerrar, una copia se desvanece encima.
+function v18ovIn(o,fresh){
+ const g=GS();if(!g)return;g.killTweensOf(o);
+ if(fresh){g.fromTo(o,{opacity:0},{opacity:1,duration:.22,ease:'power1.out',onComplete:()=>o.style.opacity=''});setTimeout(()=>{if(o.style.opacity!==''){g.killTweensOf(o);o.style.opacity=''}},600)}
+ [...o.children].slice(0,6).forEach((c,i)=>v18indep(c,{y:fresh?18:10,o:0},{y:0,o:1},{d:fresh?.36:.24,delay:(fresh?.05:0)+i*.05,ease:'power3.out'}));
+}
+function v18ovOut(o){
+ const g=GS();if(!g||!o.classList.contains('on'))return;document.querySelectorAll('.v18ovGhost').forEach(x=>x.remove());
+ const gh=o.cloneNode(true);gh.classList.add('v18ovGhost');gh.setAttribute('aria-hidden','true');gh.inert=true;gh.onclick=null;gh.style.pointerEvents='none';
+ gh.style.zIndex=getComputedStyle(o).zIndex;gh.scrollTop=o.scrollTop;document.body.appendChild(gh);gh.scrollTop=o.scrollTop;
+ g.to(gh,{opacity:0,duration:.2,ease:'power1.in',onComplete:()=>gh.remove()});
+}
+// --- Premio: las cartas se revelan una por una (volteo) y la elegida vuela al mazo.
+function v18reveal(o){
+ const g=GS();if(!g)return;const bs=[...o.querySelectorAll('.rewardCards>button')];if(!bs.length)return;o.classList.add('v18reveal');
+ const tl=g.timeline({delay:.28});
+ bs.forEach((b,i)=>{const c=b.querySelector('.card'),lab=b.querySelector('.rewardRarity');if(!c)return;const back=document.createElement('i');back.className='v18cback';c.appendChild(back);
+  g.set(c,{transformPerspective:800,transformOrigin:'50% 50%'});if(lab)g.set(lab,{opacity:0,y:6});
+  const at=i*.24;tl.fromTo(c,{y:24,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.22,ease:'power2.out'},at*.5)
+   .to(c,{rotationY:90,duration:.13,ease:'power2.in',onStart:()=>sfx.flip()},.3+at)
+   .add(()=>back.remove(),.43+at)
+   .fromTo(c,{rotationY:-90},{rotationY:0,duration:.24,ease:'back.out(1.8)',immediateRender:false},.43+at)
+   .fromTo(c,{y:0},{y:-10,duration:.12,yoyo:true,repeat:1,ease:'power1.out',immediateRender:false},.43+at);
+  if(lab)tl.to(lab,{opacity:1,y:0,duration:.2,ease:'power2.out'},.56+at)});
+ tl.add(()=>bs.forEach(b=>{const c=b.querySelector('.card');c?.querySelector('.v18cback')?.remove();if(c)g.set(c,{clearProps:'transform,opacity'})}));
+ const skip=()=>{tl.progress(1)};o.addEventListener('pointerdown',skip,{once:true,capture:true});
+}
+function v18rewardFly(k){
+ const g=GS();if(!g)return;const gh=document.querySelector('.v18ovGhost');if(!gh)return;
+ let src=gh.querySelector('.rewardCards>button[data-i="'+k+'"] .card');
+ if(!src){let a=0;gh.querySelectorAll('.card').forEach(c=>{const r=c.getBoundingClientRect(),s=r.width*r.height;if(s>a){a=s;src=c}})}
+ if(!src)return;const r=src.getBoundingClientRect();if(!r.width)return;
+ const cl=src.cloneNode(true);cl.classList.add('v18flycard');Object.assign(cl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+ let layer=$('v18fly');if(!layer){layer=document.createElement('div');layer.id='v18fly';document.body.appendChild(layer)}layer.appendChild(cl);src.style.visibility='hidden';
+ requestAnimationFrame(()=>{const d=$('mdeck'),dr=d&&d.offsetParent!==null?d.getBoundingClientRect():null,T=dr&&dr.width?v18center(dr):{x:innerWidth/2,y:innerHeight-30},C=v18center(r),p={u:0},dx=T.x-C.x,dy=T.y-C.y,arc=Math.min(160,60+Math.hypot(dx,dy)*.15);
+  g.timeline({onComplete:()=>{cl.remove();if(dr)v18indep(d,{s:1.18},{s:1},{d:.32,ease:'back.out(3)'})}})
+   .to(cl,{scale:1.08,y:-12,duration:.14,ease:'power2.out'})
+   .to(p,{u:1,duration:.5,ease:'power2.inOut',onUpdate:()=>g.set(cl,{x:dx*p.u,y:-12+(dy+12)*p.u-arc*4*p.u*(1-p.u),scale:v18lerp(1.08,.16,p.u),rotation:14*p.u,opacity:p.u>.85?(1-p.u)/.15:1})})});
+}
+// --- Botones: respuesta al presionar (y al pasar el ratón en PC), con escala independiente del transform propio.
+(()=>{const SEL='button,.btn,[role=button]',down=new Set(),skip=e=>!!e.closest('#hand,.rewardCards')||e.disabled||e.getAttribute('aria-disabled')==='true';
+ const to=(e,s,d,ease)=>{const g=GS();if(!g)return;const p=e._v18s=e._v18s||{s:1};g.killTweensOf(p);g.to(p,{s,duration:d,ease,onUpdate:()=>e.style.scale=String(p.s),onComplete:()=>{if(p.s===1)e.style.scale=''}})};
+ const hov=()=>matchMedia('(hover:hover)').matches;
+ addEventListener('pointerdown',ev=>{const e=ev.target.closest?.(SEL);if(e&&!skip(e)){down.add(e);to(e,.93,.08,'power2.out')}},true);
+ const up=()=>{down.forEach(b=>to(b,b.isConnected&&hov()&&b.matches(':hover')?1.04:1,.34,'back.out(3)'));down.clear()};
+ addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);
+ addEventListener('pointerover',ev=>{if(ev.pointerType!=='mouse')return;const e=ev.target.closest?.(SEL);if(e&&!skip(e)&&!e._v18hov){e._v18hov=1;to(e,1.04,.16,'power2.out')}},true);
+ addEventListener('pointerout',ev=>{if(ev.pointerType!=='mouse')return;const e=ev.target.closest?.(SEL);if(e&&e._v18hov&&!e.contains(ev.relatedTarget)){e._v18hov=0;if(!down.has(e))to(e,1,.18,'power2.out')}},true);
+})();
+// Una carta de la mano que se quita sin jugarse (descarte voluntario) vuela al descarte antes de irse.
+function v18cardRemove(){if(GS()&&F&&this.isConnected&&!this._v18done&&!F.hand.some(c=>c._el===this))v18toDiscard(this);Element.prototype.remove.call(this)}
 function vfxSpark(at,key){if(reduced()||!at)return;const r=at.getBoundingClientRect();const p=document.createElement('img');p.className='vfxSpark '+key;p.src=SRC('vfx_'+key);p.alt='';p.setAttribute('aria-hidden','true');p.style.left=(r.left+r.width*.5)+'px';p.style.top=(r.top+r.height*.48)+'px';p.style.setProperty('--vfxSize',Math.min(142,Math.max(68,r.width*.9))+'px');$('fx').appendChild(p);setTimeout(()=>p.remove(),420)}
 function hitFoe(f,amt,pierce){
   const el=$('foe');let a=amt;if(f.block&&!pierce){const b=Math.min(f.block,a);f.block-=b;a-=b}
@@ -1594,10 +1850,12 @@ async function playHandCard(el){
   busy=true;clearTimeout(F._auto);F.energy-=cost;if(F.free&&costNow(c)>0)F.free=0;if(costNow(c)<baseCost(c))F.keptUsed=1;sfx.card();
   F.hand.splice(i,1);el.style.visibility='hidden';layHand();const before=combatState();
   const tgt=d.t==='atk'||['incendio','brasa','avivar'].includes(c.id)?$('foe'):$('pl');
-  await flyCard(el,tgt);el.remove();c._el=null;
-  const f=foe(),p=$('pl');
+  const p=$('pl'),gs=GS();el._v18done=1;
+  if(gs&&d.t==='atk')gs.delayedCall(.21,()=>anim(p,'lungeU'));
+  await flyCard(el,tgt,{atk:d.t==='atk',exh:!!d.ex});el.remove();c._el=null;
+  const f=foe();
   if(d.t==='atk'){
-    anim(p,'lungeU');if(!reduced())await wait(50);
+    if(!gs){anim(p,'lungeU');if(!reduced())await wait(50)}
     if(c.id==='lanza'&&f.block){f.block=0;f.keep=0;pop($('foe'),'¡Rompe!','#ffd93d')}
     const hits=attackHits(c,v),base=attackBase(c,v,f);
     for(let h=0;h<hits;h++){const dm=dmgOut(base,c.id,h>0),real=lawHit(dm),wall=f.hp+f.block;if(real<dm){pop($('foe'),'Lana gruesa · 0','#cfe6ff');sfx.block()}else hitFoe(f,real);F.hitT=1;drawFoe();if(f.hp<=0){remate(real-wall);break}if(hits>1)await wait(75)}
@@ -1626,7 +1884,8 @@ async function playHandCard(el){
   busy=false;checkpoint('fight');checkAuto();
 }
 async function discardHand(){
-  const els=F.hand.map(c=>c._el).filter(Boolean);
+  const els=F.hand.map(c=>c._el).filter(Boolean);els.forEach(el=>el._v18done=1);
+  if(GS()&&els.length){els.forEach((el,i)=>{v18toDiscard(el,i*.04);el.style.visibility='hidden'});F.disc.push(...F.hand.map(c=>{c._el=null;return c}));F.hand=[];await wait(150+els.length*40);els.forEach(el=>el.remove());return}
   els.forEach(el=>{el.style.transition='transform .14s ease-in,opacity .14s';el.style.transform=`translate(${L.W}px,${L.cw}px) rotate(40deg) scale(.5)`;el.style.opacity='0'});
   F.disc.push(...F.hand.map(c=>{c._el=null;return c}));F.hand=[];await wait(140);els.forEach(el=>el.remove());
 }
@@ -1661,7 +1920,7 @@ async function foePlay(f,cid,c,p,el){
     f.disc.push(cid);
   }
 }
-async function showEnemyCard(c,f){const ec=$('ecard');ec.innerHTML=ecHTML(c,f,1);ec.className='ecard on';sfx.flip();await wait(290);ec.className='ecard go';await wait(90);ec.className='ecard';$('elast').innerHTML=`Jugó: <b>${c.n}</b>`}
+async function showEnemyCard(c,f){if(GS()){await v18enemyCard(c,f);$('elast').innerHTML=`Jugó: <b>${c.n}</b>`;return}const ec=$('ecard');ec.innerHTML=ecHTML(c,f,1);ec.className='ecard on';sfx.flip();await wait(290);ec.className='ecard go';await wait(90);ec.className='ecard';$('elast').innerHTML=`Jugó: <b>${c.n}</b>`}
 $('endt').onclick=async()=>{
   if(busy||!F)return;busy=true;clearTimeout(F._auto);
   {const fc=foeForecast(foe());F._ann=fc.dmg;F._annN=fc.n;F._took=0}

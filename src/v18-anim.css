@@ -1,0 +1,35 @@
+/* V18 · Animaciones (GSAP). Todo lo de aquí solo cambia cómo se mueve; el arte y la composición son los de siempre.
+   html.v18gs = GSAP cargó y el sistema no pide menos movimiento. Sin esa clase manda el CSS viejo. */
+
+/* Números: los mueve GSAP; el CSS solo da la letra y el contorno. */
+.pop.v18pop{animation:none!important;transform:none;opacity:0;line-height:1;will-change:transform,opacity;z-index:47}
+.pop.v18pop.v18n{font-family:var(--t);letter-spacing:.5px;text-shadow:var(--out),0 3px 0 #2a0d12,0 0 12px #000c}
+.pop.v18pop.v18big{text-shadow:var(--out),0 4px 0 #2a0d12,0 0 16px #000,0 0 22px currentColor}
+.pop.v18pop.v18huge{text-shadow:var(--out),0 5px 0 #2a0d12,0 0 18px #000,0 0 32px currentColor}
+.pop.v18pop.v18t{font-family:var(--b);font-weight:800;letter-spacing:-.2px;text-shadow:var(--out),0 2px 0 #1b0d14,0 0 8px #000}
+
+/* La sacudida vieja por clase se pasa a la nueva (más suave y proporcional) para no sumarse. */
+html.v18gs #fight.shake{animation:none}
+
+/* Carta que vuela al jugarse o al descartarse. */
+.flyc.v18fly{will-change:transform,opacity}
+#fx .v18back{position:absolute;pointer-events:none;background:url(art/cb_yo.webp) center/100% 100% no-repeat;border-radius:4px;filter:drop-shadow(0 2px 2px #0009);will-change:transform,opacity}
+
+/* Carta del rival: volteo 3D desde su reverso. */
+#ecard.v18on{transition:none;opacity:1;transform:none}
+#ecard .v18ecFlip{position:relative;transform-style:preserve-3d}
+#ecard .v18ecFace,#ecard .v18ecBack{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#ecard .v18ecBack{position:absolute;inset:0;transform:rotateY(180deg);background:center/100% 100% no-repeat;border-radius:6px;filter:drop-shadow(0 4px 4px #0008)}
+#ecard .v18ecBack.atk{background-image:url(art/cb_atk.webp)}
+#ecard .v18ecBack.def{background-image:url(art/cb_def.webp)}
+#ecard .v18ecBack.skl{background-image:url(art/cb_skl.webp)}
+
+/* Pantallas: la que se va queda debajo, sin recibir toques, mientras se desvanece. */
+.scr.v18leave{pointer-events:none}
+.v18ovGhost{pointer-events:none!important}
+
+/* Premio: el reverso tapa la carta hasta que se voltea; sin la entrada vieja para no hacer las dos. */
+html.v18gs #ov.v18reveal .rewardCards>button{animation:none}
+.rewardCards .card .v18cback{position:absolute;inset:0;z-index:9;background:url(art/cb_yo.webp) center/100% 100% no-repeat;border-radius:6px;pointer-events:none}
+#v18fly{position:fixed;inset:0;z-index:70;pointer-events:none}
+#v18fly .v18flycard{position:fixed;margin:0;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 6px 8px #000a)}
