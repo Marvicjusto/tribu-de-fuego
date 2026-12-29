@@ -29,7 +29,7 @@ async function makeGame({seed=1,profile:prof='fresh',T:terr=0}={}){
  // El juego solo escribe estilos (posiciones, colores); ninguna regla los lee.
  const cs=require('cssstyle');cs.CSSStyleDeclaration=class{constructor(){}set cssText(v){}get cssText(){return ''}setProperty(){}removeProperty(){}getPropertyValue(){return ''}item(){return ''}get length(){return 0}};
  const {JSDOM}=require('jsdom');
- const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+ const html=fs.readFileSync(process.env.SIM_HTML||path.join(__dirname,'..','index.html'),'utf8');
  // PRNG con semilla (mulberry32) para Math.random del juego y del bot.
  let s=seed>>>0;const rnd=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296};
  const pending=new Set(),errs=[];

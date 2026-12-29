@@ -430,7 +430,7 @@ const BAL={
  stepHp:.04,stepDm:.08,   // cuánto sube la vida y el daño rival en cada paso (V18: daño .05)
  forjKeep:1,              // Forjador: parte del Bloqueo que conserva al empezar el turno (V18: la mitad)
  bossHp:[1.25,.94,.94],   // jefes: vida (Bosque, Tundra, Volcán)
- normDm:[1.4,1,1],eliteDm:[1,1,1],bossDm:[.7,1,1], // daño de las cartas rivales por territorio
+ normDm:[1.4,1,1],eliteDm:[1,1,.65],bossDm:[.7,1,1], // daño de las cartas rivales por territorio (V18: todo 1)
  clanFury:1,              // Ley del clan: Furia que gana el jefe si juegas 3+ cartas (V18: 2)
  drums:2,                 // Tambores de guerra: el jefe gana 1 Furia cada N turnos (V18: 1)
  winHeal:3,               // vida que recuperas al ganar cualquier pelea (V18: 0)
