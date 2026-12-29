@@ -1,0 +1,4 @@
+/* Intro V18: video nuevo vertical (720x1280) */
+#introV16{background-image:url(art/video/intro-poster-v2.webp)}
+#introV16 video{object-fit:cover}
+@media (orientation:landscape){#introV16 video{object-fit:contain}}
