@@ -37,3 +37,5 @@
 | Dic 29 (V18) | Los números se colocan lejos de banners y textos y se apartan si un banner llega después | Bug visto: el "−18" tapaba "¡El volcán despierta!" en la pelea del Mamut de lava |
 | Dic 29 (V18) | La insignia de daño total solo sale si dice algo que el número no dice | Con un solo golpe sin bloqueo eran dos "−6" encima del rival |
 | Dic 29 (V18) | Transiciones de pantalla solo con opacidad (más escala del paisaje de fondo) | Escalar o mover la pantalla entera falseaba las medidas que el juego toma al dibujarla |
+| Dic 29 (V18) | Fondos: nunca `100% 100%`; lo que sobra se rellena con margen generado del mismo arte (reflejo corto + oscurecido en escalones) | Estirar deformaba portada y escenas; las franjas de otra imagen se veían como recorte roto |
+| Dic 29 (V18) | El premio de carta en PC usa el altar como fondo entero con el altar al 64 % del ancho | Las cartas quedan sobre el altar en cualquier recorte, sin caja |

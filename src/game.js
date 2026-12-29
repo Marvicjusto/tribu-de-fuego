@@ -272,7 +272,7 @@ function landImg(cv,t,mode){
   const c=cv.getContext('2d');c.imageSmoothingEnabled=false;
   const iw=im.naturalWidth,ih=im.naturalHeight;
   if(cv.id!=='vland'&&cv.id!=='fland'){
-    const s=Math.max(W/iw,H/ih);c.drawImage(im,(W-iw*s)/2,H-ih*s,iw*s,ih*s);return true;
+    const s=Math.max(W/iw,H/ih);c.drawImage(im,(W-iw*s)/2,cv.id==='tland'?v18TitleTop(H,ih*s):H-ih*s,iw*s,ih*s);return true;
   }
   const cut=Math.round(ih*({bg_aldea:.62,bg_bosque:.635,bg_tundra:.68,bg_volcan:.68,bg_aldea_horizontal_nuevo:.32,bg_aldea_vertical_nuevo:.28,bg_bosque_horizontal_nuevo:.41,bg_bosque_vertical_nuevo:.33,bg_tundra_horizontal_nuevo:.42,bg_tundra_vertical_nuevo:.32,bg_volcan_horizontal_nuevo:.46,bg_volcan_vertical_nuevo:.31}[key]||.65));
   let horizon;
@@ -316,6 +316,11 @@ function land(cv,t,mode){
     for(let i=0;i<10;i++){const x=(i*41+7)%W,y=hz+6+((i*23)%(gh-8));if(Math.abs(x-W*.46)<10)continue;c.fillStyle='#7a8098';c.fillRect(x,y,3,2);c.fillStyle='#4a4e64';c.fillRect(x,y+2,3,1)}
     const g=c.createRadialGradient(W*.46,H*.8,2,W*.46,H*.8,80);g.addColorStop(0,'rgba(255,140,26,.35)');g.addColorStop(1,'rgba(255,140,26,0)');c.fillStyle=g;c.fillRect(0,0,W,H)}
 }
+// ==== V18 fondos ====
+// Portada en PC/horizontal (tland, bg_aldea 1536x1024): antes se anclaba abajo y en pantallas
+// anchas (844x390) se perdía todo el cielo y la luna. Ahora el horizonte del dibujo (~60 % de su
+// alto) queda al 58 % de la pantalla, sin salirse nunca del borde de la imagen.
+function v18TitleTop(H,h){return Math.round(Math.min(0,Math.max(H-h,H*.58-h*.60)))}
 function ambient(el,kind){const col={bosque:'#7dff9a',tundra:'#e8f4ff',volcan:'#ff9a2a'}[kind];el.className='amb '+kind;el.innerHTML=Array.from({length:16},(_,i)=>`<i style="left:${(i*53)%100}%;top:${(i*37)%90}%;background:${col};animation-delay:-${(i*0.7)%6}s;animation-duration:${5+(i%5)}s"></i>`).join('')}
 
 /* ---------- title ---------- */

@@ -1,0 +1,65 @@
+/* ==== V18 fondos ====
+   Cada fondo conserva su proporción (nada de 100% 100%) y lo que sobra alrededor se rellena con
+   márgenes generados a partir del mismo arte (tools/v18_fondos.py → art/v18/), no con franjas vacías.
+   Va al final del <head>: pisa v13/v14/v15/v17 sin editarlos. */
+
+/* ---------- Portada vertical: proporción fija 879:1790 ----------
+   En V17 title_bg se estiraba a la pantalla (en un iPhone real con barras ~20 %). Ahora #title es
+   una caja con la proporción del diseño, centrada y tan grande como quepa; todas las piezas
+   (logo, botones, héroe) siguen posicionadas en % de esa caja, así que no se mueven entre sí.
+   Lo que sobra a los lados o arriba/abajo lo cubre portada_v18_ext (margen 300/220 px). */
+body:not(.land) #title.v13-title.on{
+  inset:auto;left:50%;top:50%;overflow:visible;
+  width:min(100vw,calc(100vh * 879 / 1790));width:min(100vw,calc(100dvh * 879 / 1790));
+  height:auto;aspect-ratio:879/1790;transform:translate(-50%,-50%);
+  background:#160e1d;isolation:isolate
+}
+body:not(.land) #title.v13-title.on::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:-34.130%;top:-12.291%;width:168.259%;height:124.581%;
+  background:url(art/v18/portada_v18_ext.webp) 0 0/100% 100% no-repeat
+}
+body:not(.land):has(#title.on){background:#160d1f}
+
+/* ---------- Aldea: la escena nunca deja franjas ----------
+   La composición (scene.webp + edificios en %) ocupa todo el ancho de su zona. Si la zona es más
+   ancha que la escena, se recorta arriba/abajo (cielo y follaje, como mucho 22 %); si es más alta,
+   o más ancha de 1.46:1, el margen generado aldea_v18_ext (128 px por lado, mismo arte reflejado
+   y oscurecido) continúa la escena. El ::before va dentro de la composición: escala con ella. */
+#village.v12-village #scene{background:#1b111b}
+#village.v12-village #scene .v17-sceneComposition{width:min(100cqw,146cqh)}
+#village.v12-village #scene .v17-sceneComposition::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:-14.562%;top:-16.580%;width:129.124%;height:133.161%;
+  background:url(art/v18/aldea_v18_ext.webp) 0 0/100% 100% no-repeat
+}
+
+/* ---------- Pantallas encima (premios, eventos, mentor, objeto) en PC y horizontal ----------
+   Antes: cajas pequeñas sobre un color plano. Ahora detrás va el paisaje del lugar donde estás
+   (aldea o territorio de la cacería), oscurecido para que el texto se lea. */
+body{--v18-ovbg:url(art/bg_aldea.webp)}
+body:has(#fight.on[data-v13-zone="bosque"]),body:has(#map.on .geoViewport.biome0){--v18-ovbg:url(art/bg_bosque.webp)}
+body:has(#fight.on[data-v13-zone="tundra"]),body:has(#map.on .geoViewport.biome1){--v18-ovbg:url(art/bg_tundra.webp)}
+body:has(#fight.on[data-v13-zone="volcan"]),body:has(#map.on .geoViewport.biome2){--v18-ovbg:url(art/bg_volcan.webp)}
+
+body.land #ov.on.immersiveStory,body.land #ov.on.v15mentorView,body.land #ov.on.gearView,body.land #ov.on.runSummary,body.land #ov.on.rewardFinish{
+  background:linear-gradient(90deg,#120c18d1,#120c1880 50%,#120c18c4),var(--v18-ovbg) center 62%/cover no-repeat
+}
+body.land #ov.immersiveStory .sceneDialogue{background:linear-gradient(90deg,#1b151a8c,#15121866 70%,#15121800)}
+body.land #ov.v15mentorView .v15select{background:none}
+
+/* Premio de carta: el altar cuadrado se extendió a 2:1 con el altar en el 64 % del ancho, que es
+   donde quedan las cartas; con background-position 64% el altar cae bajo las cartas en cualquier
+   recorte. La caja del altar se quita: el altar es el fondo entero. */
+body.land #ov.altarReward.on{
+  background:linear-gradient(90deg,#110f16f0 0%,#110f16c4 22%,#110f1600 44%),url(art/v18/premio_v18_horizontal.webp) 64% 78%/cover no-repeat
+}
+body.land #ov.altarReward .rewardPick.altarPick{background:none;box-shadow:none;border-radius:0}
+body.land #ov.altarReward .rewardPick.altarPick::before{display:none}
+
+/* ---------- Mapa en PC/horizontal ----------
+   Debajo del visor del mapa asomaba #mland (map_*.webp, otro dibujo y otra escala) en la franja de
+   abajo y detrás de la barra de arriba: parecía un recorte roto. Ahí ahora va un color liso oscuro
+   que hace de barra. (El terreno del visor lo dibuja drawMap con --mapArt: no se toca aquí.) */
+body.land #map.v13-map{background:#1b1419}
+body.land #map.v13-map #mland{visibility:hidden}
