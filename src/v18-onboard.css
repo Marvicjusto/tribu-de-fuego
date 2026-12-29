@@ -107,3 +107,10 @@ body:not(.land) #title.v13-title .tmenu .mb[data-v18="story"]{left:6.7%;top:93.2
 #v18coach.cardpick .v18ring:not(.two){opacity:0}
 #hand .card.v18pick{filter:drop-shadow(0 0 0 #ffd257) drop-shadow(0 0 7px #ffc23a) drop-shadow(0 0 14px #ff9a2a);animation:v18cardGlow 1.2s ease-in-out infinite}
 @keyframes v18cardGlow{50%{filter:drop-shadow(0 0 2px #fff1b8) drop-shadow(0 0 11px #ffd257) drop-shadow(0 0 20px #ff9a2a)}}
+/* Horizontal bajito: línea más compacta para que quepa en la franja libre del campo. */
+@media (max-height:520px){
+ .v18line b{font-size:18px}.v18line p{font-size:13.5px;line-height:1.25;margin-top:.25em}
+ .v18coachBtns{margin-top:6px;gap:0}.v18coachBtns .v18next{min-height:38px;font-size:15px;min-width:140px}
+ .v18skip{min-height:28px;padding:5px 10px;font-size:12.5px}
+ .v18ico img{width:15px;height:15px}
+}

@@ -25,4 +25,9 @@
 | Dic 29 (V18) | Rastreadora: solo la primera carta guardada por turno | Con todas las guardadas ganaba 69% de cacerías contra 13-19% de los otros |
 | Dic 29 (V18) | Caza rápida por turnos (2/3/3) y el reloj muestra turnos | El reloj contaba segundos pero el bono era por turnos; con ≤3 salía casi siempre |
 | Dic 29 (V18) | Tambor: la carta enseña su coste real y el aviso va en el panel | Poner 0 en toda la mano mentía: solo una sale gratis |
+| Dic 29 (V18) | El tutorial va en la primera pelea real, no en una de práctica | Una pelea extra antes de cazar alarga el arranque; la primera pelea del Bosque es fácil y enseña lo mismo |
+| Dic 29 (V18) | El tutorial escucha el resultado (cartas jugadas, turno del rival), no el gesto | El gesto para jugar cambia (arrastrar, clic, toque-toque); el texto del gesto vive en TUTO_PLAY |
+| Dic 29 (V18) | Onboarding apagado bajo automatización salvo ?tuto=1 | Las pruebas de los otros agentes y los bots no deben chocar con marcas ni viñetas |
+| Dic 29 (V18) | La Historia se conserva aparte de la cinemática V16 | La cinemática no se toca (es de Marvic); la Historia explica quién eres, la amenaza y la meta |
+| Dic 29 (V18) | Jugadores con partida guardada también ven Historia y tutorial una vez | No tenían ni uno ni otro; ambos se saltan con un toque |
 

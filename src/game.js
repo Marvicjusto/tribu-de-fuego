@@ -1905,7 +1905,7 @@ function coachLoop(){
  CO.raf=requestAnimationFrame(coachLoop);
  if(!CO.el||!CO.el.classList.contains('on'))return;
  const W=innerWidth,H=innerHeight,a=placeRing(CO.ring,CO.target,6),a2=placeRing(CO.ring2,CO.target2,4);CO.el.classList.toggle('free',!a);
- const ln=CO.line,lw=Math.min(380,W-24);ln.style.width=lw+'px';const lh=ln.offsetHeight;
+ const ln=CO.line,lw=Math.min(H<520?300:380,W-24);ln.style.width=lw+'px';const lh=ln.offsetHeight;
  // Obstáculos: el elemento señalado y la carta ampliada (vista previa), para no tapar lo que se explica.
  const pk=$('peek'),obs=[a,a2].filter(Boolean);
  for(const el of CO.avoid||[]){if(!el||!el.isConnected||el===CO.target||CO.target&&(CO.target instanceof Node&&el.contains(CO.target)||CO.target.contains(el)))continue;const r=el.getBoundingClientRect();if(r.width&&r.height)obs.push({x:r.left,y:r.top,w:r.width,h:r.height})}
@@ -1951,7 +1951,7 @@ const TSTEPS=[
   skipIf:()=>!(F.lastT==='atk'?(hasCard(c=>CARDS[c.id].t==='def')||hasCard(c=>cardKind(c)!=='atk'&&cardKind(c)!=='cur')):hasCard(c=>CARDS[c.id].t==='atk'))},
  {id:'racha',info:1,dim:1,el:()=>$('racha').classList.contains('on')?$('racha'):null,t:()=>F.racha>0?'¡Racha +'+Math.min(3,F.racha)+'!':'La Racha',s:()=>'Sube 1 cada vez que juegas una carta de otro tipo que la anterior (ataque, defensa, habilidad). Suma daño a tus golpes de este turno, hasta +3.'},
  {id:'fin',el:()=>$('endt'),t:()=>'Termina tu turno',s:()=>'Toca Fin de turno. El rival juega lo que anunció. Las cartas que no jugaste se quedan en tu mano.'},
- {id:'listo',info:1,el:()=>null,next:'¡A cazar!',t:()=>'¡Así se pelea!',s:()=>'Cada turno: mira lo que trae el rival, gasta tu energía y alterna ataque y defensa.'}
+ {id:'listo',info:1,dim:1,el:()=>null,next:'¡A cazar!',t:()=>'¡Así se pelea!',s:()=>'Cada turno: mira lo que trae el rival, gasta tu energía y alterna ataque y defensa.'}
 ];
 function tutoDone(){TU.started=false;onbMark('combat');coachHide()}
 function tutoTick(){
