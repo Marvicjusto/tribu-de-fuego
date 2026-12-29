@@ -25,4 +25,5 @@
 | Dic 29 (V18) | Rastreadora: solo la primera carta guardada por turno | Con todas las guardadas ganaba 69% de cacerías contra 13-19% de los otros |
 | Dic 29 (V18) | Caza rápida por turnos (2/3/3) y el reloj muestra turnos | El reloj contaba segundos pero el bono era por turnos; con ≤3 salía casi siempre |
 | Dic 29 (V18) | Tambor: la carta enseña su coste real y el aviso va en el panel | Poner 0 en toda la mano mentía: solo una sale gratis |
-
+| Dic 29 (V18) | Fondos: nunca `100% 100%`; lo que sobra se rellena con margen generado del mismo arte (reflejo corto + oscurecido en escalones) | Estirar deformaba portada y escenas; las franjas de otra imagen se veían como recorte roto |
+| Dic 29 (V18) | El premio de carta en PC usa el altar como fondo entero con el altar al 64 % del ancho | Las cartas quedan sobre el altar en cualquier recorte, sin caja |

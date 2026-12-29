@@ -14,7 +14,7 @@ Todo el juego es una sola página. `tools/build.py` copia `src/game.css` dentro 
 | data | `RES`, `CARDS` (30 tuyas), `START`, `EC` (cartas rivales), `ecCost`, `FOES` (mazo de cada rival y fase 2 de jefes), `ENV` (clima), `TERR` (territorios), `ITEMS`, `SLOTS`, `BLD` (edificios) |
 | save | `KEY`, `fresh()`, `save()`, `load()` |
 | helpers | `R`, `pick`, `shuffle`, `show(pantalla)`, `TREE` + `TP(id)` + `treeScreen()`, `AM()` (luna de sangre), `DM()` (dificultad por paso), `jmax()`, `maxHp()` |
-| landscape | `BGI` (fondos PNG), `landImg()` (dibuja el fondo alineando el suelo), `land()` (fondo dibujado por código si no hay PNG), `ambient()` |
+| landscape | `BGI` (fondos PNG), `landImg()` (dibuja el fondo alineando el suelo; la portada horizontal usa `v18TitleTop()` para dejar el horizonte al 58 %), `land()` (fondo dibujado por código si no hay PNG), `ambient()`. Los fondos CSS de V18 (portada vertical, aldea, pantallas encima) están en `src/v18-fondos.css`; sus imágenes nuevas salen de `tools/v18_fondos.py` → `art/v18/` |
 | title | menú del inicio, `resetAll()`, `drawTitleRes()` |
 | village | `drawVillage()`, edificios y botones |
 | equipment | `equip()`, `equipScreen()`, `itemPop()`, `dropItem()` |

@@ -79,3 +79,29 @@ La publicación de Vercel ejecuta `index.html` autocontenido. Los módulos `src/
 6. Algunos PNG de generación nuevos y el atlas de equipamiento no se recuperaron. Sus nombres conocidos están anotados donde corresponde. Las imágenes que sí se incluyen son originales comprobables; los fondos actuales comprimidos permanecen en `art/`. No se hacen pasar derivados por originales.
 
 **Alcance:** este commit añade solamente `notas-fondos/`. No cambia `index.html`, recursos de juego, balance, código existente ni la publicación de Vercel. 
+
+## 6. V18 · Fondos: qué quedó resuelto y qué falta (Dic 29, 2026)
+
+Revisado contra el código y las imágenes, en 390×844, 360×740, 390×664 (iPhone con barras), 844×390, 1440×900 y 1920×1080. Hojas antes/después: `qa/v18-fondos/hojas/` (fuera del repo, en la máquina de trabajo). Las notas de arriba eran de otra IA; esto es lo que se comprobó.
+
+**Correcciones a las notas de arriba**
+- `src/game.js` y `src/game.css` sí son ahora la fuente (desde V18 `index.html` se arma con `tools/build.py`); los bloques `v13-*`, `v14-*`, `v15-*`, `v17-proportions` siguen solo dentro de `index.html` y se pisan desde `src/v18-*.css`.
+- `art/v12/scene.webp` y `art/v13-ald-ui/title_bg.webp` tienen huecos con alfa donde van las piezas; debajo del alfa hay basura de color (restos del recorte). No se puede usar su RGB tal cual: hay que componer sobre un color o sobre las piezas.
+- La escena de la aldea NO es un recorte de `bg_aldea.webp` ni de los `*_nuevo` (comparado por correlación): solo coincide con el diseño de referencia `exec-fd8ac67d…`, cuyo cielo de arriba trae pintada la cabecera. Por eso el margen se generó del borde de la propia escena.
+
+**Resuelto (V18)**
+1. Ningún fondo se estira. La portada vertical estaba a `100% 100%`: en 390×664 se deformaba ~20 %. Ahora `#title` mantiene 879:1790 y `art/v18/portada_v18_ext.webp` (1479×2230, margen 300/220 px) cubre lo que sobra.
+2. Aldea: franjas de `bg_aldea_vertical_nuevo` (otro dibujo, otra escala) arriba en PC y a los lados en horizontal. Ahora `art/v18/aldea_v18_ext.webp` (1135×1028, escena + edificios + 128 px por lado) va dentro de la composición (`::before`), así que escala con ella; si la zona es más ancha, se recorta cielo/follaje (máx. 22 %).
+3. Portada PC/horizontal: `landImg()` la anclaba abajo; en 844×390 no había cielo. `v18TitleTop()` deja el horizonte al 58 %.
+4. Premio de carta PC/horizontal: caja con foto del altar sobre color plano. Ahora `art/v18/premio_v18_horizontal.webp` (2048×1024, altar al 64 %) es el fondo entero y cae bajo las cartas.
+5. Fogata, cueva/eventos, mentor, objeto nuevo, resumen de cacería en PC/horizontal: color plano → paisaje del lugar (`bg_aldea/bosque/tundra/volcan.webp`) oscurecido, elegido por CSS (`:has(#fight.on[data-v13-zone])` / `.geoViewport.biomeN`).
+6. Mapa PC/horizontal: asomaba `map_*.webp` en la franja de abajo; ahora barra lisa oscura.
+- Cómo se generan: `python3 tools/v18_fondos.py` (reflejo corto de la orilla y oscurecido en escalones de 4 px para que siga siendo pixel art; no es desenfoque).
+
+**Pendiente**
+- Mapa en PC: `fitWorld()` hace el mundo tan ancho como la pantalla (`width=max(W,H*ratio)`), así que `overworld_*.webp` (508×1024) se amplía ×2.8 en 1440 y ×3.8 en 1920 y se ve blando (el WebP original ya es blando; `image-rendering:pixelated` ya estaba). Hace falta, en la lógica del mapa: limitar la ampliación (p. ej. alto del mundo ≤ 2× el visor y centrar) o un terreno horizontal nuevo a 1672×941 generado en ChatGPT. No se tocó porque `fitWorld/drawMap` es de otro agente.
+- En 1920×1080 las pantallas encima (mentor, fogata, cueva, objeto, resumen) siguen siendo cajas pequeñas en el centro: el fondo ya no es plano, pero el contenido no escala. Es maquetación, no fondo.
+- Mentor en 844×390: los textos de las tres tarjetas se montan unos sobre otros (maquetación V15, no fondo).
+- Pelea en 844×390: la zona libre mide ~185 px; en tundra y volcán se pierde casi todo el cielo (la aurora). Para verlo haría falta un fondo panorámico más ancho que 16:9 (≈ 21:9) generado aparte.
+- Eventos en vertical: el dibujo cuadrado arriba y debajo marrón liso; la referencia `exec-f703286f…` (panel derecho) pone la escena a pantalla completa con el texto encima. Requiere cambiar la maquetación de `immersiveScene`.
+- Los `*_vertical_nuevo` tienen dos tercios de suelo vacío; en peleas verticales solo se ve el tercio de arriba más algo de suelo, bien, pero si se usan en otra pantalla vertical quedará un suelo enorme sin detalle.

@@ -1,4 +1,12 @@
 # Versiones
+- **V18 · Fondos (Dic 29, 2026):**
+  - Regla nueva: ningún fondo se estira (`100% 100%` fuera). Lo que sobra alrededor de una ilustración se rellena con márgenes generados del mismo arte (`tools/v18_fondos.py` → `art/v18/`), nunca con franjas vacías.
+  - Portada vertical: mantiene la proporción del diseño (879:1790); antes se deformaba hasta ~20 % en un iPhone real con barras. Margen generado `portada_v18_ext.webp` (cielo nocturno con estrellas arriba, follaje reflejado y oscurecido a los lados y abajo). Logo, botones y héroe siguen en su sitio.
+  - Portada PC/horizontal: el fondo ya no se ancla abajo; el horizonte queda al 58 % y en 844×390 se ve el atardecer y la luna (antes solo suelo).
+  - Aldea: la escena ocupa todo el ancho de su zona; sobra arriba/abajo → margen generado `aldea_v18_ext.webp` (escena con los edificios, orilla reflejada y oscurecida por escalones de 4 px); falta → recorta cielo y follaje (máx. 22 %). Se acabaron las franjas de otro dibujo arriba (PC) y a los lados (horizontal).
+  - Premio de carta en PC/horizontal: el altar es el fondo entero (`premio_v18_horizontal.webp`, 2:1 con el altar al 64 %, justo bajo las cartas); antes era una caja con foto sobre color plano.
+  - Fogata, cueva/eventos, mentor, objeto nuevo y resumen de cacería en PC/horizontal: detrás va el paisaje de donde estás (aldea, bosque, tundra o volcán), oscurecido; antes color plano.
+  - Mapa en PC/horizontal: fuera la franja de `map_*.webp` que asomaba abajo y detrás de la barra.
 - **V18 · Jugabilidad (Dic 29, 2026):**
   - Intención completa del rival: al empezar tu turno el rival arma la cadena que podrá pagar (hasta 3 cartas) y sobre él ves el total: daño (ya con Furia y Carga), Bloqueo, cuántas cartas trae e iconos de efectos (veneno, quema, débil...). Las cartas siguen boca abajo, solo se ve el color de cada reverso. Se recalcula si cambias algo (Débil, Furia del jefe). Bots: 0 de 1085 turnos rivales pegaron más de lo anunciado (antes 23%, hasta +36).
   - Racha: sube 1 solo si juegas una carta de otro tipo que la anterior (ataque, defensa, habilidad/poder). Debajo dice "Otro tipo: +1"; las cartas que la suben brillan en rosa; al subir sale "¡Racha +N!".
