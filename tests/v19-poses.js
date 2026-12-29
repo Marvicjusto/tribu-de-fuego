@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.join(__dirname,'..'),src=fs.readFileSync(path.join(root,'src/game.js'),'utf8');
+const start=src.indexOf('const V19_HERO_POSES='),end=src.indexOf('function v18sprite(',start);
+assert(start>=0&&end>start);
+const S={eq:{arma:'garrote',cabeza:null,cuerpo:null,collar:null}};
+const {v19HeroPose,v19HeroPoseSrc}=new Function('S',src.slice(start,end)+'\nreturn {v19HeroPose,v19HeroPoseSrc};')(S);
+assert.equal(v19HeroPose('guard','cuero').length,2);
+assert.equal(v19HeroPose('heal','asado').length,3);
+assert.deepEqual(v19HeroPose('heal','hierbas'),[]);
+assert.deepEqual(v19HeroPose('guard','esquiva'),[]);
+for(const n of [...v19HeroPose('guard','cuero'),...v19HeroPose('heal','asado')])assert(fs.existsSync(path.join(root,v19HeroPoseSrc(n))));
+S.eq.arma='lanza';assert.deepEqual(v19HeroPose('guard','cuero'),[]);S.eq.arma='garrote';S.eq.cuerpo='piel';assert.deepEqual(v19HeroPose('heal','asado'),[]);
+assert.equal(v19HeroPoseSrc('atk'),null);
+console.log('V19 poses: cinco recursos existentes, fallback de equipo, cartas específicas OK. Sin validación visual.');

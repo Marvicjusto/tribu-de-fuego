@@ -36,3 +36,8 @@ Todo el juego es una sola página. `tools/build.py` copia `src/game.css` dentro 
 - `window.__tribu` (final de la sección fight en game.js): gancho de pruebas con S, run, F, busy, play, forecast, startRun, startFight, drawMap. `window.__tribuStats` (solo si existe) recibe una fila por turno rival y por pelea.
 - `arbol.js`: compra un nodo del árbol. `reset.js`: prueba Empezar de cero.
 - Corren en jsdom con los temporizadores acelerados; no prueban cómo se ve.
+
+## V19 integrada
+V19 incluye src/v19-mundo.css y src/v18-v19-cartas.css; tools/build.py recoge módulos v18 y v19. Los contratos de recursos y etiquetas de nodo usan V19_WORLD_ART/V19_NODE_TAGS y los de carta V19_CARD_ART/TAGS para evitar colisiones. run.v19 habilita rutas, clima y keywords nuevos; run.v19collection migra la colección del mazo legado. tests/mundo.js valida mapas y compatibilidad de combate; tests/v19-cartas.js colección, límites, migración, economía y cartas; tests/sim.js ejecuta cacerías reales con medidas 390×844 sin esperas. No simula renderizado visual ni gestos táctiles.
+
+Los cinco cuadros V19 de Piel de oso y Carne asada se usan mediante v19HeroPose/v19HeroPoseSrc, solo si no hay arma no compatible o piezas de equipo que se desalinearían. Fuentes PNG en notas-fondos/nuevas y las referencias originales en notas-fondos/referencias-google.

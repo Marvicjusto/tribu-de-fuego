@@ -1,0 +1,52 @@
+/* Mochila V19: pantalla vertical. Usa el mismo pergamino, iconos y paleta del juego;
+   no altera la composición de combate ni el tamaño/posición de sus personajes. */
+#village.v12-village .vnav.v19nav4{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#village.v12-village .vnav #v19mb{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;background:url(art/ui_menu_v6.webp) center/100% 100% no-repeat;color:#ffe3ac;font:700 clamp(9px,2.7vw,13px)/1.1 var(--b);text-shadow:0 1px 2px #1c100c}
+#village.v12-village .vnav #v19mb img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated}
+#ov.v19mochila.on{padding:max(10px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));overflow:hidden;justify-content:flex-start}
+#ov.v19mochila>.v19m{min-height:0;width:100%;max-width:480px;height:100%;flex:1;display:flex;flex-direction:column;gap:7px;color:#fff0d3;background:#24171a;border:1px solid #875832;border-radius:10px;box-sizing:border-box;padding:9px;box-shadow:0 3px 16px #0009}
+.v19m button{font:700 13px/1.15 var(--b);color:#ffebc1;background:#39251f;border:1px solid #8f6240;border-radius:7px;padding:5px;min-height:38px}
+.v19m button:disabled{opacity:.45;filter:grayscale(.7)}
+.v19m-head{position:relative;flex:none}
+.v19m-head h2{margin:0 36px 6px 0;text-align:left;font-size:24px}
+.v19m-head .v19m-close{position:absolute;top:0;right:0;width:36px;height:36px;min-height:36px;font-size:23px}
+.v19m-count{display:flex;gap:5px;align-items:baseline;font-size:14px}
+.v19m-count>b{font-size:22px;color:#ffda81}.v19m-count>span{margin-left:auto;font-size:12px;color:#d8b58d}
+.v19m-bar{position:relative;height:8px;background:#100b0d;border:1px solid #8c634a;border-radius:5px;overflow:hidden;margin-top:4px}
+.v19m-bar i{display:block;height:100%;background:#d99739}.v19m-bar u{position:absolute;top:0;bottom:0;border-left:2px solid #fff0d0}
+.v19m-sub,.v19m-savehint{margin:5px 0 0;text-align:left;font:500 12px/1.2 var(--b);color:#dabd9f}
+.v19m-savehint{font-size:10px;color:#b89b83}.v19m-sub img{vertical-align:middle;margin-right:3px}
+.v19m-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;flex:none}
+.v19m button.on{background:#6b4027;border-color:#ffc36c;color:#fff4cf}
+.v19m-filt{display:flex;gap:4px;overflow-x:auto;padding:2px 0 5px;flex:none;scrollbar-width:thin}
+.v19m-filt button{display:flex;align-items:center;gap:3px;white-space:nowrap;flex:none;padding:4px 7px;min-height:30px;font-size:11px}
+.v19m-filt .on{border-color:var(--tg,#ffd578)}.v19m-filt img{max-width:20px;max-height:20px;object-fit:contain}
+.v19m-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px}
+.v19m-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:start}
+.v19m-grid .v19m-c{display:flex;min-width:0;flex-direction:column;align-items:center;padding:3px;container-type:inline-size}
+.v19m-grid .card{--cw:100cqw;flex:none}.v19m-grid .v19m-c.sel,.v19m-row.sel{border-color:#ffe3a0;box-shadow:inset 0 0 0 1px #ffe3a0}
+.v19m-grid .v19m-c.learn .card{filter:brightness(.78)}.v19m-dots,.v19m-price{display:flex;align-items:center;gap:3px;min-height:16px;font:700 11px/1 var(--b)}
+.v19m-dots i{width:7px;height:7px;border-radius:50%;border:1px solid #be9a77}.v19m-dots i.on{background:#f6cb75}
+.v19m-empty{grid-column:1/-1;text-align:center;color:#d6ae84;padding:15px 0}
+.v19m-list{display:flex;flex-direction:column;gap:5px}.v19m-list .v19m-row{display:flex;align-items:center;gap:8px;min-height:42px;text-align:left;padding-inline:9px}
+.v19m-co{color:#ffd48d;flex:none}.v19m-x{margin-left:auto}.v19m-rt{display:flex;gap:2px}.v19m-note{font-size:12px;color:#c6a287}
+.v19m-pick{display:flex;align-items:center;gap:4px;padding:5px 0;min-width:0}.v19m-pinfo{flex:1;min-width:0;text-align:left}.v19m-pinfo b,.v19m-pinfo small{display:block;overflow-wrap:anywhere}.v19m-pinfo small{font-size:10px;color:#bea086}
+.v19m-pick .v19m-pm{width:35px;flex:none;font-size:20px}.v19m-pick .v19m-learn{display:flex;flex-direction:column;align-items:center;min-width:46px;font-size:11px}.v19m-learn span{font-size:9px}.v19m-pick .v19m-see{min-width:34px}
+.v19m-foot{flex:none}.v19m-foot .v19m-done{width:100%;margin:0;min-height:42px;background:url(art/ui_gold_n.webp) center/100% 100% no-repeat;color:#ffe4ad;font-size:17px}
+.v19m-looks h3{font-size:15px;margin:6px 0}.v19m-lrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.v19m-look{display:flex;min-width:0;flex-direction:column;align-items:center;gap:4px;container-type:inline-size}
+.v19m-look small{font-size:11px;line-height:1.2}.v19bprev{display:block;width:62%;container-type:inline-size}.v19bprev .card{--cw:100cqw;position:relative}
+.v19pprev{height:80px;display:grid;place-items:center;overflow:hidden;width:100%}.v19pprev .hero{transform:scale(.65);transform-origin:center}
+.v19tags{position:absolute;left:11%;bottom:50%;display:flex;gap:2px;z-index:3;pointer-events:none}
+.v19tag{width:calc(var(--cw,100px)*.17);height:calc(var(--cw,100px)*.17);display:inline-grid;place-items:center;background:#17101de8;border:1px solid var(--tg);border-radius:3px;box-sizing:border-box}
+.v19tag img{width:90%;height:90%;object-fit:contain;image-rendering:pixelated}.v19m-rt .v19tag{width:18px;height:18px}
+.v19tagline{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.v19tagline span{display:flex;gap:3px;align-items:center}
+.v19m-c .v19tag{width:calc(var(--cw)*.18);height:calc(var(--cw)*.18)}
+/* Borde provisional, hasta recibir los marcos originales. La vista previa no hereda el borde equipado. */
+body.v19b-bosque .card:not(.v19bprev .card) .fr,.v19bprev.v19b-bosque .fr{box-shadow:inset 0 0 0 3px #559a5c;border-radius:6px}
+body.v19b-tundra .card:not(.v19bprev .card) .fr,.v19bprev.v19b-tundra .fr{box-shadow:inset 0 0 0 3px #88cde8;border-radius:6px}
+body.v19b-volcan .card:not(.v19bprev .card) .fr,.v19bprev.v19b-volcan .fr{box-shadow:inset 0 0 0 3px #e67b37;border-radius:6px}
+/* Variaciones provisionales por tono del sprite existente, sin incorporar capas sobre el rostro. */
+body.v19p-bosque #pl .hero img,.v19pprev.v19p-bosque .hero img{filter:sepia(.16) hue-rotate(36deg) saturate(1.2)}
+body.v19p-tundra #pl .hero img,.v19pprev.v19p-tundra .hero img{filter:hue-rotate(155deg) saturate(.75)}
+body.v19p-volcan #pl .hero img,.v19pprev.v19p-volcan .hero img{filter:sepia(.28) saturate(1.45)}

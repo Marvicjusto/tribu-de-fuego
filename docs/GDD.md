@@ -55,3 +55,6 @@ Costos: nivel 1 ~3 hueso + 6 de otro recurso; nivel 2 ~6 hueso + 10 y 6; nivel 3
 
 ## Empezar de cero
 Botón en el menú del inicio y arriba en la aldea. Pide confirmar y borra todo el guardado.
+
+## V19 (prueba, mundo y cartas)
+Las cacerías nuevas tienen nueve etapas en tres tramos; minijefe obligatorio en etapa seis y jefe final en nueve. La elección de senda compromete rutas posteriores. Clima por tramo, nuevos enemigos con palabras clave y ataques especiales; tótem de rescate limitado. Mochila en la aldea: colección persistente y mazo de 10–16 cartas, más dos técnicas del mentor. Recursos con función principal diferenciada: madera para edificios, piedra para equipo, hueso para aprender cartas, carne para curación. La rama de historia nueva no forma parte de esta entrega. Los guardados V18 en curso conservan sus reglas anteriores de mapa y se migran sin regalar el mazo inicial.

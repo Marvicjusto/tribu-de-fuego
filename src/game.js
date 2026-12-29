@@ -86,6 +86,65 @@ const CARDS={
  maldicion:{n:'Maldición',t:'cur',c:1,ic:'skull',v:[0],u:[0],d:'No hace nada. Juégala para quitarla',ex:1,r:9}
 };
 const START=['garrote','garrote','garrote','garrote','piedra','cuero','cuero','cuero','contra','hierbas'];
+// ==== V19 cartas ====
+// Etiquetas (palabras clave): cada carta lleva 1 o 2. Se ven en la carta como iconos de color
+// y mandan en la Mochila (filtros), en Rastrear y en el premio de cada nodo (run.nodeTag).
+const TAGS={fuego:{n:'Fuego',c:'#ff8a2a',ic:'flame'},bloqueo:{n:'Bloqueo',c:'#45b8ff',ic:'escudo'},vida:{n:'Vida',c:'#52e88a',ic:'heart'},piedra:{n:'Piedra',c:'#e2c8a2',ic:'stone'},bestia:{n:'Bestia',c:'#ff5a78',ic:'claw'},veneno:{n:'Veneno',c:'#b4ff3c',ic:'veneno'}};
+const TAGK=Object.keys(TAGS);
+// Cartas nuevas (ids v19*). Arte de relleno: un k_* existente con un filtro de color (fx). El arte final va en V19_CARD_ART (480×318).
+Object.assign(CARDS,{
+ v19congelar:{n:'Congelar',t:'skl',c:1,uc:0,ic:'wind',v:[1],u:[1],d:'Su próximo turno: −{0} energía',r:1,art:'k_esquiva',fx:'hue-rotate(150deg) saturate(1.5) brightness(1.15)',ft:1,h:'El rival tendrá 1 energía menos: juega menos cartas. Lo ves en su intención.'},
+ v19quemar:{n:'Quemar carta',t:'skl',c:1,ic:'flame',v:[2],u:[4],d:'Destruye su próxima carta. Quema {0}',ex:1,r:2,art:'k_incendio',fx:'hue-rotate(-25deg) saturate(1.7) contrast(1.1)',ft:1,h:'La primera carta que el rival iba a jugar se pierde. Su intención se recalcula.'},
+ v19sangre:{n:'Sangre por energía',t:'skl',c:0,ic:'heart',v:[2,1],u:[1,1],d:'Pierdes {0} vida. +{1} energía',r:1,art:'k_pintura',fx:'hue-rotate(-50deg) saturate(1.9) brightness(.95)',h:'La vida se pierde aunque tengas Bloqueo. Nunca te deja por debajo de 1.'},
+ v19vaciar:{n:'Vaciar la mano',t:'skl',c:0,ic:'up',v:[5,2],u:[7,2],d:'Si es tu última carta: roba {1} y Bloqueo {0}',r:1,art:'k_danza',fx:'hue-rotate(190deg) saturate(1.3)',h:'Juega primero el resto de tu mano. Si quedan otras cartas, no hace nada.'},
+ v19rastrear:{n:'Rastrear',t:'skl',c:0,ic:'eye',v:[1],u:[2],d:'Roba {0} de tu etiqueta principal',r:1,art:'k_ojo',fx:'hue-rotate(70deg) saturate(1.4)',h:'Busca en la pila de robo cartas de la etiqueta que más tienes. Si no quedan, no roba.'},
+ v19emboscada:{n:'Emboscada',t:'atk',c:1,ic:'spear',v:[4,4],u:[6,5],d:'Daño {0}. Primera del turno: +{1}',r:0,art:'k_lanza',fx:'hue-rotate(95deg) saturate(1.2) brightness(.9)',h:'Ábrela antes que cualquier otra carta del turno.'},
+ v19paso:{n:'Paso atrás',t:'def',c:1,ic:'wind',v:[6,1],u:[8,2],d:'Bloqueo {0}. Tras un ataque: roba {1}',r:0,art:'k_esquiva',fx:'hue-rotate(-60deg) saturate(1.3)',h:'Golpea primero y luego retrocede: así robas.'},
+ v19cicuta:{n:'Dardo de cicuta',t:'atk',c:1,ic:'poison',v:[3,2,2],u:[4,3,3],d:'Daño {0}. Veneno {1}, +{2} tras un ataque',r:1,art:'k_boleadora',fx:'hue-rotate(60deg) saturate(1.8)',h:'El Veneno le quita vida al rival al empezar su turno y baja en uno.'},
+ v19caldo:{n:'Caldo de hueso',t:'skl',c:1,ic:'meat',v:[5,4],u:[7,6],d:'Cura {0}. Bloqueo {1}',r:1,art:'k_asado',fx:'hue-rotate(25deg) saturate(1.2) brightness(1.08)',h:'Cura y te cubre a la vez.'},
+ v19huellas:{n:'Huellas frescas',t:'skl',c:1,uc:0,ic:'drum',v:[2],u:[2],d:'Roba {0}',r:0,art:'k_danza',fx:'hue-rotate(40deg) saturate(1.1) brightness(1.05)',h:'Afilada cuesta 0. La mano llega hasta 8 cartas.'}
+});
+// Arte que se espera para las cartas nuevas y para los marcos (lista de pedidos a Marvic).
+const V19_CARD_ART={v19congelar:'v19/carta_congelar.webp',v19quemar:'v19/carta_quemar.webp',v19sangre:'v19/carta_sangre.webp',v19vaciar:'v19/carta_vaciar.webp',v19rastrear:'v19/carta_rastrear.webp',v19emboscada:'v19/carta_emboscada.webp',v19paso:'v19/carta_paso_atras.webp',v19cicuta:'v19/carta_cicuta.webp',v19caldo:'v19/carta_caldo.webp',v19huellas:'v19/carta_huellas.webp',
+ tags:'v19/etiqueta_{tag}.webp (96×96)',borde:'v19/borde_{bosque|tundra|volcan}.webp',pintura:'v19/pintura_{bosque|tundra|volcan}.webp'};
+Object.entries({garrote:['piedra'],piedra:['piedra'],doble:['bestia'],antorcha:['fuego'],colmillo:['bestia'],lanza:['piedra'],hacha:['piedra','bloqueo'],boleadora:['piedra'],embestida:['bloqueo','bestia'],frenesi:['bestia'],lluvia:['piedra'],mazazo:['piedra'],
+ cuero:['bloqueo'],esquiva:['bloqueo'],contra:['bloqueo','veneno'],trampa:['veneno','bloqueo'],muralla:['bloqueo'],grito:['bestia'],hierbas:['vida','veneno'],asado:['vida','fuego'],danza:['bestia'],tambor:['bestia'],afilar:['piedra'],ojo:['bestia'],
+ incendio:['fuego'],pintura:['bestia'],totem:['fuego'],cardo:['veneno'],rugido:['bestia'],brasa:['fuego'],avivar:['fuego'],lanza_ignea:['fuego','piedra'],ascendente:['bestia'],rugido_cazador:['bestia'],torbellino:['bestia','piedra'],
+ guardia:['bloqueo'],pua:['veneno','bloqueo'],fortaleza:['bloqueo','veneno'],martillo_esquirlas:['piedra'],maldicion:[],
+ v19congelar:['bloqueo'],v19quemar:['fuego'],v19sangre:['vida','bestia'],v19vaciar:['bloqueo'],v19rastrear:['bestia'],v19emboscada:['bestia','piedra'],v19paso:['bloqueo'],v19cicuta:['veneno'],v19caldo:['vida','bloqueo'],v19huellas:['bestia']}).forEach(([k,t])=>{if(CARDS[k])CARDS[k].tags=t});
+const cardTags=id=>(CARDS[id]&&CARDS[id].tags)||[];
+const tagIcons=id=>cardTags(id).map(t=>'<i class="v19tag" style="--tg:'+TAGS[t].c+'" title="'+TAGS[t].n+'"><img alt="" src="'+SRC('i_'+TAGS[t].ic)+'"></i>').join('');
+// Etiqueta que más se repite en el mazo de la cacería (Rastrear).
+function v19mainTag(cards){const n={};(cards||run?.deck||[]).forEach(c=>cardTags(c.id).forEach(t=>n[t]=(n[t]||0)+1));return TAGK.reduce((a,t)=>(n[t]||0)>(n[a]||0)?t:a,TAGK[0])}
+// Recursos: cada uno con su uso, dicho en una línea.
+const RES_USE={c:'Carne: curarte y raciones',m:'Madera: edificios',p:'Piedra: armas y equipo',h:'Hueso: cartas y desbloqueos'};
+// ---- Colección y Mochila ----
+// S.col = cartas que tienes (id → copias). S.moch = las que llevas a la cacería (10 a 16). El mentor añade sus 2.
+const V19_BASE=['garrote','garrote','piedra','doble','lanza','cuero','cuero','contra','hierbas','antorcha'];
+const V19_MIN=10,V19_MAX=16;
+const v19copyMax=id=>CARDS[id].r===2?2:3;
+const v19price=id=>[3,5,8][CARDS[id].r||0];
+function v19col(){
+ if(!S.col||typeof S.col!=='object'||Array.isArray(S.col)){S.col={};[...V19_BASE,'garrote','cuero','colmillo'].forEach(id=>S.col[id]=(S.col[id]||0)+1)}
+ for(const id of Object.keys(S.col)){if(!CARDS[id]||id==='maldicion'||!Number.isFinite(S.col[id])||S.col[id]<=0)delete S.col[id];else S.col[id]=Math.min(v19copyMax(id),Math.floor(S.col[id]))}
+ // La base siempre está disponible para que nunca quede una mochila inutilizable.
+ for(const id of V19_BASE)S.col[id]=Math.max(S.col[id]||0,V19_BASE.filter(x=>x===id).length);
+ S.v19look??={b:'',p:''};return S.col
+}
+function v19validDeck(ids){if(!Array.isArray(ids)||ids.length<V19_MIN||ids.length>V19_MAX)return false;const col=v19col(),n={};return ids.every(id=>CARDS[id]&&id!=='maldicion'&&(n[id]=(n[id]||0)+1)<=Math.min(col[id]||0,v19copyMax(id)))}
+function v19deck(){v19col();return v19validDeck(S.moch)?S.moch.slice():V19_BASE.slice()}
+// Cartas que puedes aprender con hueso fuera de la cacería: las mismas que podrían salir de botín.
+function v19learnable(id){const d=CARDS[id];if(!d||id==='maldicion'||(d.r||0)>=9)return false;if(d.v5)return newCardsUnlocked().includes(id);return (d.r||0)<=Math.max(1,S.lv.taller)}
+// Las cartas ganadas en la cacería se quedan en la colección (también las de eventos y tesoros).
+// Los guardados de V18 no tenían marcas: esas cartas no son premios nuevos.
+function v19migrateRun(){if(run&&!run.v19collection){run.deck.forEach(c=>c.o=1);run.v19collection=1}}
+function v19sweep(){if(!run)return;v19migrateRun();const col=v19col();run.deck.forEach(c=>{if(c.o||c.m||c.id==='maldicion'||!CARDS[c.id])return;c.o=1;col[c.id]=Math.min(v19copyMax(c.id),(col[c.id]||0)+1)});}
+// Se persiste junto con el siguiente checkpoint, nunca antes del avance del premio.
+// ---- Desbloqueos visuales por mundo completado ----
+const V19_WORLDS=[['bosque','Bosque','#56e06a'],['tundra','Tundra','#8fdcff'],['volcan','Volcán','#ff7a2a']];
+const v19done=i=>i===0?S.un>=2:i===1?S.un>=3:S.ascMax>=1;
+function v19applyLook(){if(!S||!document.body)return;v19col();const b=document.body;V19_WORLDS.forEach(([k],i)=>{b.classList.toggle('v19b-'+k,S.v19look.b===k&&v19done(i));b.classList.toggle('v19p-'+k,S.v19look.p===k&&v19done(i))})}
+setTimeout(function v19wait(){if(S)v19applyLook();else setTimeout(v19wait,250)},0);
 // enemy cards: t atk/def/skl
 const EC={
  mord:{n:'Mordisco',t:'atk',ic:'claw',a:6},desg:{n:'Desgarrar',t:'atk',ic:'claw',a:3,x:2},aull:{n:'Aullido',t:'skl',ic:'up',fu:1},
@@ -131,21 +190,96 @@ const FOES={
  mamut:{n:'Mamut lanudo',s:'mamut',hp:102,k:'a',boss:1,d:['piso','carga','barr','lana','piso'],p2:{at:.5,txt:'¡El mamut entra en estampida!',add:['piso2','carga'],env:'avalancha'}},
  mamutL:{n:'Mamut de lava',s:'mamutL',hp:120,k:'a',boss:1,d:['piso','lava','carga','lana','barr'],p2:{at:.5,txt:'¡El volcán despierta!',add:['piso2','lava'],env:'erupcion'}}
 };
+// ==== V19 mundo ====
+// Arte que falta: cuando llegue, basta con añadir el archivo (art/<ruta>.webp) a ART y el juego lo usa en vez del relleno teñido.
+const V19_WORLD_ART={serpiente:'serpiente-gigante',anciano:'anciano-mamut',sacerdote:'sacerdote-brasa',jabaliA:'v19/jabali_acorazado',loboM:'v19/lobo_joven',escarabajoE:'v19/escarabajo_puas',guerreroV:'v19/guardian_brasa',totem:'totem-vida',ulti_jefe:'v19/ulti_colmillo',ulti_mamut:'v19/ulti_mamut',ulti_mamutL:'v19/ulti_volcan'};
+// Cartas nuevas del rival (contrato: prefijo v19). ice congela, burnCard quema una carta de tu mano, blind cubre tu mano, self se hiere para ganar Furia, ulti es el golpe definitivo del jefe.
+Object.assign(EC,{
+ v19dent:{n:'Dentellada',t:'atk',ic:'claw',a:4,c:1},
+ v19cuero:{n:'Coraza de cuero',t:'def',ic:'shield',b:8,c:1},
+ v19puas:{n:'Púas',t:'atk',ic:'claw',a:3,x:2,c:2},
+ v19llama:{n:'Llama ritual',t:'atk',ic:'flame',a:5,brn:3,c:2},
+ v19constr:{n:'Constreñir',t:'atk',ic:'claw',a:6,wk:1,c:2},
+ v19mudar:{n:'Mudar la piel',t:'def',ic:'shield',b:8,heal:6,c:2},
+ v19colm:{n:'Colmillos de veneno',t:'atk',ic:'poison',a:3,x:2,psn:2,c:2},
+ v19colmV:{n:'Colmillo viejo',t:'atk',ic:'up',a:10,c:2},
+ v19paci:{n:'Paciencia',t:'def',ic:'pelt',b:10,keep:1,fu:1,c:2},
+ v19memo:{n:'Congelar',t:'skl',ic:'wind',ice:1,wk:1,c:1},
+ v19sacr:{n:'Sacrificio',t:'skl',ic:'skull',self:5,fu:3,c:1},
+ v19quemaC:{n:'Quemar una carta',t:'skl',ic:'flame',burnCard:1,c:1},
+ v19cegar:{n:'Cegar tu mano',t:'skl',ic:'eye',blind:1,c:1},
+ v19u_jefe:{n:'Furia del Colmillo',t:'atk',ic:'claw',a:9,x:3,c:0,ulti:1},
+ v19u_mamut:{n:'Estampida final',t:'atk',ic:'up',a:30,c:0,ulti:1},
+ v19u_mamutL:{n:'Corazón del volcán',t:'atk',ic:'flame',a:20,brn:6,c:0,ulti:1}
+});
+// Versiones de rivales y minijefes (ids nuevos; los viejos no cambian). art: clave de V19_WORLD_ART; tint: relleno con el sprite viejo.
+Object.assign(FOES,{
+ loboM:{n:'Lobo joven',s:'lobo',art:'loboM',hp:10,k:'a',pk:1,d:['mord','v19dent','aull','v19dent'],tint:'saturate(.55) brightness(1.15)'},
+ jabaliA:{n:'Jabalí acorazado',s:'jabali',art:'jabaliA',hp:24,k:'a',d:['emb','v19cuero','hoc','carga'],tint:'grayscale(.55) brightness(.9) contrast(1.25)'},
+ escarabajoE:{n:'Escarabajo de púas',s:'escarabajo',art:'escarabajoE',hp:22,k:'a',d:['pinza','v19puas','capa','v19puas'],tint:'hue-rotate(150deg) saturate(1.3)'},
+ guerreroV:{n:'Guardián de la Brasa',s:'guerreroF',art:'guerreroV',hp:26,k:'t',d:['garr','v19cuero','v19llama','gritoE'],tint:'hue-rotate(-25deg) saturate(1.6) brightness(1.05)'},
+ serpiente:{n:'Serpiente gigante',s:'vibora',art:'serpiente',hp:44,k:'a',el:1,mini:1,d:['v19constr','vmord','v19mudar','v19colm','vesc'],tint:'hue-rotate(55deg) saturate(1.4) brightness(1.08)'},
+ anciano:{n:'Anciano del Mamut',s:'mamut',art:'anciano',hp:50,k:'a',el:1,mini:1,d:['v19colmV','v19paci','v19memo','v19colmV','barr'],tint:'grayscale(.65) sepia(.35) brightness(1.12)'},
+ sacerdote:{n:'Sacerdote de la Brasa',s:'chaman',art:'sacerdote',hp:48,k:'t',el:1,mini:1,d:['v19llama','v19sacr','v19quemaC','v19cegar','lava'],tint:'hue-rotate(-35deg) saturate(1.9) brightness(1.1)'}
+});
+// Palabra clave por rival: cambia cómo se juega contra él. s = texto corto del chip, d = guía.
+const KW={
+ manada:{n:'Manada',ic:'horn',col:'#ffb347',s:v=>'Al caer, el siguiente +'+v+' Furia',d:v=>'Llegan uno tras otro, sin descanso: tu vida y tu Bloqueo no se recuperan entre ellos. Cada uno que cae le da +'+v+' de Furia al siguiente.'},
+ coraza:{n:'Coraza',ic:'escudo',col:'#3ab0ff',s:v=>'+'+v+' Bloqueo cada ronda',d:v=>'Gana '+v+' de Bloqueo al final de cada turno suyo. Rómpelo con un golpe grande o con la Lanza.'},
+ ladron:{n:'Ladrón',ic:'claw',col:'#ffd93d',s:()=>'Se lleva tu mejor carta',d:()=>'Cada 2 turnos se lleva la carta más cara de tu mano. La recuperas si lo vences.'},
+ veneno:{n:'Veneno',ic:'veneno',col:'#7dff4a',s:v=>'Cada golpe: Veneno '+v,d:v=>'Cada golpe suyo que te entra suma Veneno '+v+'. El Bloqueo lo frena; Hierbas lo limpia.'},
+ furia:{n:'Furia',ic:'furia',col:'#ff8c1a',s:v=>'+'+v+' Furia cada ronda',d:v=>'Gana '+v+' de Furia al empezar cada turno suyo: cada ronda pega más. Mátalo rápido.'},
+ espinas:{n:'Espinas',ic:'espinas',col:'#4ee07a',s:v=>'Pegarle te quita '+v,d:v=>'Cada golpe tuyo que le entra te devuelve '+v+' de daño. Mejor pocos golpes grandes que muchos pequeños.'},
+ escarcha:{n:'Escarcha',ic:'wind',col:'#9ae0ff',s:()=>'Congela una carta tuya',d:()=>'Al final de su turno congela una carta de tu mano: ese turno no la puedes jugar.'}
+};
+[['lobo','manada',1],['loboB','manada',1],['loboM','manada',2],['murcielago','manada',1],['jabali','furia',1],['jabaliF','furia',1],['guerreroF','furia',1],['tigre','furia',1],['tigreF','furia',2],['sacerdote','furia',1],
+ ['jabaliA','coraza',3],['lanzador','coraza',2],['escarabajo','coraza',3],['oso','coraza',4],['osoB','coraza',5],['guerreroV','coraza',4],
+ ['guerrero','espinas',2],['escarabajoF','espinas',2],['escarabajoE','espinas',2],['vibora','veneno',1],['viboraB','veneno',2],['serpiente','veneno',1],
+ ['mono','ladron',1],['chaman','ladron',1],['guerreroB','escarcha',1],['murcielagoB','escarcha',1],['anciano','escarcha',1]
+].forEach(([id,k,v])=>{FOES[id].kw=k;FOES[id].kv=v});
+// Lo que suelta cada rival además de carne o madera/piedra (contrato con economía: FOES[id].drop).
+// grasa = flechas de fuego, colmillo = puntas, piel = abrigo, palo = astas y mangos, ceniza/ambar/escama = raros.
+const DROPS={lobo:'colmillo',loboB:'piel',loboM:'colmillo',tigre:'colmillo',tigreF:'colmillo',jabali:'grasa',jabaliA:'piel',jabaliF:'grasa',guerrero:'palo',guerreroB:'piel',guerreroF:'palo',guerreroV:'ceniza',lanzador:'palo',chaman:'palo',vibora:'escama',viboraB:'escama',mono:'palo',escarabajo:'caparazon',escarabajoE:'caparazon',escarabajoF:'caparazon',murcielago:'grasa',murcielagoB:'grasa',oso:'grasa',osoB:'piel',serpiente:'escama',anciano:'ambar',sacerdote:'ceniza',jefe:'colmillo',mamut:'piel',mamutL:'grasa'};
+Object.keys(FOES).forEach(id=>FOES[id].drop??=DROPS[id]||'palo');
+const MINIBOSS=['serpiente','anciano','sacerdote'];
+const ULTI={jefe:'v19u_jefe',mamut:'v19u_mamut',mamutL:'v19u_mamutL'};
+const FACTION=['Clan Colmillo','Pueblo del Mamut','Culto de la Brasa'];
+// Tres tramos por mundo: camino, guarida del minijefe y base del jefe.
+const TRAMO=[['Linde del bosque','Nido de la Serpiente','Cerro del Colmillo'],['Llanura blanca','Círculo del Anciano','Cumbre del Mamut'],['Campos de ceniza','Altar de la Brasa','Corazón del volcán']];
+// Clima elemental por tramo (uno por tramo, el orden cambia en cada cacería).
+const V19WX=[['viento','lluvia','tormenta'],['ventisca','helada','aurora'],['ceniza','v19erup','calor']];
+const WXIC={viento:'wind',lluvia:'herb',tormenta:'up',ventisca:'wind',helada:'wind',aurora:'heart',ceniza:'quema',v19erup:'flame',calor:'furia',tambores:'drum',avalancha:'wind',erupcion:'flame'};
+// Etiqueta de carta y recurso por rival (contrato: node.tag / node.res).
+const TAGOF={lobo:'bestia',loboB:'bestia',loboM:'bestia',tigre:'bestia',tigreF:'fuego',jabali:'vida',jabaliA:'bloqueo',jabaliF:'fuego',guerrero:'bloqueo',guerreroB:'bloqueo',guerreroF:'fuego',guerreroV:'fuego',lanzador:'piedra',chaman:'fuego',vibora:'veneno',viboraB:'veneno',mono:'piedra',escarabajo:'bloqueo',escarabajoE:'piedra',escarabajoF:'fuego',murcielago:'vida',murcielagoB:'vida',oso:'vida',osoB:'bloqueo',serpiente:'veneno',anciano:'bloqueo',sacerdote:'fuego',jefe:'bestia',mamut:'bloqueo',mamutL:'fuego'};
+const V19_NODE_TAGS={fuego:['flame','Fuego','#ff9a2a'],bloqueo:['escudo','Bloqueo','#3ab0ff'],vida:['heart','Vida','#4ee07a'],piedra:['stone','Piedra','#cfc6b8'],bestia:['claw','Bestia','#ffb347'],veneno:['veneno','Veneno','#7dff4a']};
+const RESOF={c:['meat','Carne'],m:['log','Madera'],p:['stone','Piedra'],h:['bone','Hueso']};
+const v19=()=>!!run?.v19;
+const v19spr=d=>d.art&&ART[V19_WORLD_ART[d.art]]?V19_WORLD_ART[d.art]:d.s;
+// Las cartas sin ilustración definitiva conservan el arte del movimiento equivalente.
+const V19_WORLD_FALLBACK={v19dent:'e_mord',v19cuero:'e_capa',v19puas:'e_pinza',v19llama:'e_brasa',v19constr:'e_vmord',v19mudar:'e_vesc',v19colm:'e_vmord',v19colmV:'e_mord',v19paci:'e_lana',v19memo:'e_helado',v19sacr:'e_gritoE',v19quemaC:'e_brasa',v19cegar:'e_burla',v19u_jefe:'e_jdob',v19u_mamut:'e_piso2',v19u_mamutL:'e_lava'};
+const v19tint=d=>d.tint&&v19spr(d)===d.s?'filter:'+d.tint:'';
 const ENV={
  viento:{n:'Viento del bosque',d:'Cada 3 turnos robas 1 carta más'},
  ventisca:{n:'Ventisca',d:'Cada 3 turnos los dos pierden el bloqueo y reciben 2 de daño'},
  ceniza:{n:'Lluvia de ceniza',d:'Cada 3 turnos los dos reciben Quema 3'},
  tambores:{n:'Tambores de guerra',d:'Cada turno el jefe gana 1 Furia'},
  avalancha:{n:'Avalancha',d:'Cada turno los dos reciben 3 de daño'},
- erupcion:{n:'Erupción',d:'Cada turno los dos reciben Quema 2'}
+ erupcion:{n:'Erupción',d:'Cada turno los dos reciben Quema 2'},
+ // V19: clima por tramo.
+ lluvia:{n:'Lluvia',d:'Cada 3 turnos apaga toda la Quema de los dos'},
+ tormenta:{n:'Tormenta',d:'Cada 3 turnos un rayo hace 4 de daño a los dos'},
+ helada:{n:'Helada',d:'Cada 3 turnos se congela una carta tuya y el rival pierde su Bloqueo'},
+ aurora:{n:'Aurora',d:'Cada 3 turnos los dos curan 5 de vida'},
+ v19erup:{n:'Erupción',d:'Cada 3 turnos cae roca ardiente: 3 de daño y Quema 2 a los dos'},
+ calor:{n:'Calor',d:'Cada 3 turnos los dos ganan 1 de Furia'}
 };
 const TERR=[
  {n:'Bosque Verde',sky:['#160c38','#4a1a6a','#8a2a6a'],mt:['#2a1858','#173a4a'],gr:['#1c5a40','#123e2e','#2a7050'],tr:'#0a3a30',hm:1,dm:1,lm:1,env:'viento',amb:'bosque',
-  norm:[['lobo'],['jabali'],['guerrero'],['vibora'],['mono'],['lobo','lobo'],['lanzador']],el:[['tigre'],['oso']],boss:['jefe']},
+  norm:[['lobo'],['jabali'],['guerrero'],['vibora'],['mono'],['lobo','lobo'],['lanzador'],['jabaliA'],['loboM','loboM','loboM']],el:[['tigre'],['oso']],boss:['jefe']},
  {n:'Tundra Helada',sky:['#081232','#1c3c7a','#3a7ac0'],mt:['#4a6aa8','#9ac0e8'],gr:['#4a7ab8','#36609a','#6a9ad0'],tr:'#1c3a6a',hm:1.3,dm:1.25,lm:1.7,env:'ventisca',amb:'tundra',
-  norm:[['loboB'],['escarabajo'],['guerreroB'],['chaman'],['murcielagoB','murcielagoB'],['loboB','loboB'],['mono']],el:[['osoB'],['tigre']],boss:['mamut']},
+  norm:[['loboB'],['escarabajo'],['guerreroB'],['chaman'],['murcielagoB','murcielagoB'],['loboB','loboB'],['mono'],['escarabajoE']],el:[['osoB'],['tigre']],boss:['mamut']},
  {n:'Volcán Rugiente',sky:['#1a0610','#5a0e1a','#c0301a'],mt:['#3a0a14','#1c0608'],gr:['#3a1410','#220a08','#5a2014'],tr:'#ff8c1a',hm:1.55,dm:1.45,lm:2.5,env:'ceniza',amb:'volcan',
-  norm:[['jabaliF'],['escarabajoF'],['guerreroF'],['viboraB'],['murcielago','murcielago'],['chaman','guerreroF']],el:[['tigreF'],['oso']],boss:['mamutL']}
+  norm:[['jabaliF'],['escarabajoF'],['guerreroF'],['viboraB'],['murcielago','murcielago'],['chaman','guerreroF'],['guerreroV']],el:[['tigreF'],['oso']],boss:['mamutL']}
 ];
 const ITEMS={
  garrote:{n:'Garrote de roble',sl:'arma',ic:'club',t:-1,d:l=>'Tu arma de siempre',L:'L_garrote'},
@@ -163,15 +297,17 @@ const ITEMS={
  sol:{n:'Disco del sol',sl:'collar',ic:'sun',t:2,d:l=>`+${l>=3?2:1} energía en tu primer turno${l>=2?', +1 carta':''}`,L:'L_sol'}
 };
 const SLOTS=[['arma','Arma'],['cabeza','Cabeza'],['cuerpo','Cuerpo'],['collar','Collar']];
-const FORGE={p:21,m:16,h:8};const upCost=l=>({p:Math.ceil(12*l*1.5**(l-1)),m:Math.ceil(9*l*1.5**(l-1)),h:Math.ceil(5*l*1.5**(l-1))});const JERKY=10;
+// V19: Piedra = armas y equipo. Forjar y mejorar equipo solo pide piedra (antes piedra, madera y hueso).
+const FORGE={p:30};const upCost=l=>({p:Math.ceil(17*l*1.5**(l-1))});const JERKY=10;
 const C125=(b,l)=>Math.round(b*l*1.37**l);
 const rankCost=(b,l)=>Math.ceil(b*l*1.18*1.5**(l-1));
 const BLD=[
  {id:'hoguera',n:'Hoguera',s:'b_fire',max:8,x:46,row:0,cost:l=>({c:C125(8,l),m:C125(6,l)}),fx:l=>`Vida máxima ${40+8*l}`},
- {id:'choza',n:'Choza del chamán',s:'b_hut',max:3,x:16,row:0,cost:l=>({c:rankCost(8,l),h:rankCost(3,l)}),fx:l=>['Sin efecto aún','Eliges entre 4 cartas de botín','Además curas 6 al ganar cada pelea','Además empiezas cada cacería eligiendo una carta rara'][l]},
- {id:'totem',n:'Tótem del sol',s:'b_totem',max:3,x:86,row:0,cost:l=>({c:rankCost(8,l),p:rankCost(8,l),h:rankCost(4,l)}),fx:l=>['Sin efecto aún','+1 energía en tu primer turno','Además manos de 5 cartas','En Volcán, +1 energía en turnos impares'][l]},
+ // V19: Madera = edificios. Choza y Tótem piden madera y hueso; Taller, madera y piedra. Choza 2 ya no cura (eso lo da el Árbol): cambia un premio.
+ {id:'choza',n:'Choza del chamán',s:'b_hut',max:3,x:16,row:0,cost:l=>({m:rankCost(8,l),h:rankCost(3,l)}),fx:l=>['Sin efecto aún','Eliges entre 4 cartas de botín','Además cambias un premio de cartas por cacería','Además empiezas cada cacería eligiendo una carta rara'][l]},
+ {id:'totem',n:'Tótem del sol',s:'b_totem',max:3,x:86,row:0,cost:l=>({m:rankCost(9,l),h:rankCost(4,l)}),fx:l=>['Sin efecto aún','+1 energía en tu segundo turno','Además manos de 5 cartas','En Volcán, +1 energía en turnos impares'][l]},
  {id:'muro',n:'Empalizada',s:'b_wall',max:6,x:20,row:1,cost:l=>({m:C125(12,l),p:C125(5,l)}),fx:l=>`Empiezas cada pelea con ${3*l} bloqueo`},
- {id:'taller',n:'Taller de piedra',s:'b_forge',max:3,x:53,row:1,cost:l=>({p:rankCost(12,l),m:rankCost(6,l),h:l>1?rankCost(2,l):0}),fx:l=>['Sin efecto aún','Desbloquea Brasa viva y Guardia firme; botín poco común desde temprano','Desbloquea cartas nuevas tras descubrir Tundra; botín raro','Desbloquea Lanza ígnea y Torbellino en Tundra; Fortaleza ancestral en Volcán'][l]},
+ {id:'taller',n:'Taller de piedra',s:'b_forge',max:3,x:53,row:1,cost:l=>({m:rankCost(9,l),p:rankCost(9,l)}),fx:l=>['Sin efecto aún','Desbloquea Brasa viva y Guardia firme; botín poco común desde temprano','Desbloquea cartas nuevas tras descubrir Tundra; botín raro','Desbloquea Lanza ígnea y Torbellino en Tundra; Fortaleza ancestral en Volcán'][l]},
  {id:'despensa',n:'Despensa',s:'b_rack',max:6,x:82,row:1,cost:l=>({c:C125(10,l),m:C125(10,l)}),fx:l=>`+${12*l}% de recursos. Llevas hasta ${Math.min(5,2+(l>>1))} carnes secas`}
 ];
 
@@ -330,7 +466,7 @@ function ambient(el,kind){const col={bosque:'#7dff9a',tundra:'#e8f4ff',volcan:'#
 $('title').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;if(b.dataset.m==='reset')return resetAll();ac();music(true,0);const m=b.dataset.m;if(S.active)return m==='play'?continueRun():pendingRun();
   if(m==='play'){show('village');drawVillage();if(!uxVillageIntro())startRun();return}show('village');drawVillage();if(m==='eq')equipScreen();else if(m==='tree')treeScreen();else uxVillageIntro()};
 function resetAll(){const o=ov(`<h2>¿Empezar de cero?</h2><p>Se borra todo: recursos, edificios, objetos, árbol de la tribu y victorias. No se puede deshacer.</p><div class="row"><button class="btn red" id="rsy">Borrar todo</button><button class="btn" id="rsn">Cancelar</button></div>`,'lose v13-ald-ui v13-reset');
-  o.onclick=e=>{if(e.target.id==='rsn'){closeOv();return}if(e.target.id!=='rsy')return;try{localStorage.removeItem(KEY)}catch(x){}S=fresh();save();run=null;F=null;closeOv();show('title');drawTitleRes();sfx.card()}}
+  o.onclick=e=>{if(e.target.id==='rsn'){closeOv();return}if(e.target.id!=='rsy')return;try{localStorage.removeItem(KEY)}catch(x){}S=fresh();run=null;F=null;v19applyLook();save();closeOv();show('title');drawTitleRes();sfx.card()}}
 function drawTitleRes(){const b=document.querySelector('#title .tplay');b.textContent=S.active?'CONTINUAR':'JUGAR';b.dataset.resume=String(!!S.active);const r=$('tres');if(r){r.innerHTML=resLine(Object.fromEntries(RES.map(([k])=>[k,S.res[k]||'0'])));r.querySelectorAll('span').forEach((e,i)=>{e.dataset.digits=Math.min(4,String(S.res[RES[i][0]]||0).length);e.setAttribute('aria-label',(S.res[RES[i][0]]||0)+' '+RES[i][2])})}}
 
 /* ---------- village ---------- */
@@ -635,13 +771,16 @@ function pantryMult(){return 1+(rebalanced()?.12:.25)*S.lv.despensa}
 function energyLimit(){return S.un>=3?5:4}
 function newEnergy(){
  const base=3+(S.lv.totem>=3&&S.un>=3&&F.turn%2?1:0);
- const first=F.turn===1&&(S.lv.totem>=1||TP('en1')||iv('sol'))?1:0;
+ // V19: el Tótem 1 da su energía en el segundo turno (la del primero ya la dan Chispa y el Disco del sol).
+ const first=F.turn===1&&(TP('en1')||iv('sol'))?1:0;
+ const second=F.turn===2&&S.lv.totem>=1?1:0;
  const sustained=TP('en3')&&F.turn===3?1:0;
- return Math.max(0,Math.min(energyLimit(),base+first+sustained+Math.min(1,F.extraE))-F.sap);
+ return Math.max(0,Math.min(energyLimit(),base+first+second+sustained+Math.min(1,F.extraE))-F.sap);
 }
 
 const lengthOfRun=()=>run?.map?.length||STEPS;
-function openingDeck(quick=false,role=null){const ids=quick?['garrote','garrote','piedra','doble','lanza','cuero','cuero','contra','hierbas','antorcha']:[...START];if(TP('fu1'))ids[0]='grito';if(TP('su1'))ids[5]='contra';if(TP('en1'))ids[1]='antorcha';if(role==='rastreadora'){ids[0]='piedra';ids[5]='esquiva'}if(role==='forjador'){ids[0]='embestida';ids[2]='hacha'}if(role==='chaman'){ids[0]='antorcha';ids[2]='incendio'}return ids.map(id=>mkCard(id))}
+// V19: en las cacerías nuevas el mazo es tu Mochila (o el mazo inicial si no la armaste) más las 2 cartas del mentor.
+function openingDeck(quick=false,role=null){if(quick){v19applyLook();return [...v19deck().map(id=>({...mkCard(id),o:1})),...(V18_MDECK[role]||[]).map(id=>({...mkCard(id),m:1}))]}const ids=quick?['garrote','garrote','piedra','doble','lanza','cuero','cuero','contra','hierbas','antorcha']:[...START];if(TP('fu1'))ids[0]='grito';if(TP('su1'))ids[5]='contra';if(TP('en1'))ids[1]='antorcha';if(role==='rastreadora'){ids[0]='piedra';ids[5]='esquiva'}if(role==='forjador'){ids[0]='embestida';ids[2]='hacha'}if(role==='chaman'){ids[0]='antorcha';ids[2]='incendio'}return ids.map(id=>mkCard(id))}
 function firstTalentOptions(){return ['fu1','su1','en1'].filter(id=>!TP(id))}
 function grantFirstTalent(id){if(!S.initiationPending||!firstTalentOptions().includes(id))return false;S.tree??={};S.tree[id]=1;S.initiationPending=false;S.initiationDone=true;save();return true}
 function initiation(then){const choices=TREE.filter(n=>firstTalentOptions().includes(n.id));if(!choices.length){S.initiationPending=false;S.initiationDone=true;save();return then()}const o=ov('<h2>La tribu aprende de tu caída</h2><p>Elige una mejora pasiva permanente. No tienes que pagar por esta primera lección.</p><div class="row initiationChoices">'+choices.map(n=>'<button class="btn cy" data-init="'+n.id+'">'+ico(n.ic,2)+'<b>'+n.n+'</b><span>'+n.d+'</span></button>').join('')+'</div>','win');o.onclick=e=>{const b=e.target.closest('[data-init]');if(b&&grantFirstTalent(b.dataset.init)){closeOv();then()}}}
@@ -651,6 +790,7 @@ function mkCard(id,up){return {id,up:!!up||(id==='garrote'&&S.lv.taller>=3)}}
 const snapshot=o=>JSON.parse(JSON.stringify(o,(k,v)=>k.startsWith('_')||k==='d'?undefined:v));
 function checkpoint(stage,cards){
   if(!run)return;
+  v19sweep();
   S.active={version:1,stage,run:snapshot(run),cards};
   if(stage==='fight'){
     S.active.fight=snapshot(F);
@@ -671,7 +811,7 @@ function validCheckpoint(a){
 }
 function continueRun(){
   const a=S.active;if(!validCheckpoint(a))return;
-  run=snapshot(a.run);F=null;busy=false;
+  run=snapshot(a.run);v19migrateRun();F=null;busy=false;
   closeOv();music(true,run.t+1);
   if(a.stage==='fight'){
     F=snapshot(a.fight);F.t0=Date.now()-a.elapsed;
@@ -679,7 +819,7 @@ function continueRun(){
     const hand=F.hand.splice(0);F.draw.push(...hand.slice().reverse());
     prepareFight();deal(hand.length);refresh();layHand();checkAuto();return;
   }
-  if(a.stage==='boss')return endRun(true);
+  if(a.stage==='boss'){run.bossDown=1;return endRun(true)}
   show('map');drawMap();
   if(a.stage==='reward'||a.stage==='gift'){
     const gift=a.stage==='gift';
@@ -719,7 +859,7 @@ function startRun(role){
   if(S.initiationPending)return initiation(()=>startRun(role));
   if(!MENTORS[role])return mentorPicker();
   vPrep=false;S.lastMentor=role;
-  run={balance:6,mentor:role,newCards:newCardsUnlocked(),t:S.terr,asc:S.terr===2?S.asc:0,step:0,hp:maxHp(),max:maxHp(),deck:openingDeck(true,role),loot:{c:0,m:0,p:0,h:0},path:[]};
+  run={balance:6,v19collection:1,mentor:role,newCards:newCardsUnlocked(),t:S.terr,asc:S.terr===2?S.asc:0,step:0,hp:maxHp(),max:maxHp(),deck:openingDeck(true,role),loot:{c:0,m:0,p:0,h:0},path:[]};
   genMap();S.runs++;sfx.buy();music(true,run.t+1);
   const go=()=>{checkpoint('map');show('map');drawMap()};
   if(S.lv.choza>=3)cardChoice('<h2>El chamán te bendice</h2>','win',go,2);else go();
@@ -779,13 +919,114 @@ function expedition(seed,t,events,extended=false){
   });
   return map;
 }
+// ==== V19 mapa en tres tramos ====
+// Tramo 1 (camino) y tramo 2 (guarida del minijefe) van por dos sendas que solo se juntan en el minijefe;
+// el tramo 3 (base del jefe) se vuelve a abrir en dos y se cierra en el jefe. Elegir senda la compromete:
+// dentro de una senda ancha puedes ir de un claro al vecino, nunca a la otra senda.
+const v19tramo=s=>s<3?0:s<6?1:2;
+function v19expedition(seed,t,events){
+  let state=seed>>>0;
+  const random=n=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return Math.floor(state*n/4294967296)};
+  const order=a=>{const out=a.slice();for(let i=out.length-1;i>0;i--){const j=random(i+1);[out[i],out[j]]=[out[j],out[i]]}return out};
+  const ev=()=>random(3)?'cave':'treasure';
+  // Por fila: tipos de la senda A y de la senda B (una lista de 1 o 2 claros), o un solo claro común.
+  const A=[['fight'],order(['fight',ev()]),['fight'],order(['el',ev()]),['camp']];
+  const B=[['fight'],[ev()],order(['el','fight']),['fight'],order(['camp','fight'])];
+  const D=[order(['camp','el']),order(['camp','fight'])];
+  const flip=random(2),flip2=random(2);
+  const rows=[0,1,2,3,4].map(s=>flip?[B[s],A[s]]:[A[s],B[s]]);
+  rows.push([['mini']]);
+  // Tramo 3: una senda de pelea y otra de encuentro; las dos llegan a una fogata antes del jefe.
+  rows.push(flip2?[[ev()],['fight']]:[['fight'],[ev()]]);
+  rows.push(flip2?[D[1],D[0]]:[D[0],D[1]]);
+  rows.push([['boss']]);
+  const bag=order(t.norm),elites=order(t.el),caves=order(Array.from({length:events},(_,i)=>i));
+  let lastEnemy;
+  const encounter=type=>{
+    if(type==='boss')return t.boss;
+    if(type==='mini')return [MINIBOSS[TERR.indexOf(t)]||MINIBOSS[0]];
+    if(type==='el'){if(!elites.length)elites.push(...order(t.el));return elites.pop()}
+    if(type!=='fight')return null;
+    if(!bag.length)bag.push(...order(t.norm));
+    if(bag.at(-1)===lastEnemy&&bag.length>1)bag.unshift(bag.pop());
+    return lastEnemy=bag.pop();
+  };
+  const tagPool=['fuego','bloqueo','vida','piedra','bestia','veneno'];
+  const map=rows.map((lanes,s)=>{
+    const out=[];
+    lanes.forEach((types,lane)=>types.forEach((type,k)=>{
+      const single=lanes.length===1,w=types.length;
+      const x=single?50:lane===0?(w===1?30:[17,40][k]):(w===1?70:[60,83][k]);
+      const foes=encounter(type),node={type,foes,ev:type==='cave'?(caves.length?caves.pop():random(events)):0,lane:single?-1:lane,x};
+      if(foes){const d=FOES[foes[0]];node.res=d.k==='a'?(d.el||d.boss?'h':'c'):(random(2)?'m':'p');node.tag=random(10)<7?TAGOF[foes[0]]||tagPool[random(tagPool.length)]:tagPool[random(6)]}
+      out.push(node);
+    }));
+    return out;
+  });
+  // Enlaces: dentro de la misma senda, o todos hacia un claro común.
+  map.forEach((row,s)=>row.forEach(n=>{const nx=map[s+1];n.next=!nx?[]:nx.length===1||n.lane<0?nx.map((_,j)=>j):nx.map((m,j)=>m.lane===n.lane?j:-1).filter(j=>j>=0)}));
+  return map;
+}
+// Claros a los que todavía puedes llegar desde donde estás (los de la otra senda se ven apagados).
+function v19reach(){
+  if(!run.v19)return ()=>false;
+  const ok=new Set();run.map[run.step].forEach((n,i)=>{if(reachable(run.step,i))ok.add(run.step+':'+i)});
+  for(let s=run.step;s<lengthOfRun()-1;s++)run.map[s].forEach((n,i)=>{if(ok.has(s+':'+i))n.next.forEach(j=>ok.add((s+1)+':'+j))});
+  return (s,i)=>s>=run.step&&!ok.has(s+':'+i);
+}
+const v19wxNow=(s=run.step)=>run.v19&&run.wx?run.wx[v19tramo(s)]:TERR[run.t].env;
+function v19title(){
+  const tr=v19tramo(run.step),wx=ENV[v19wxNow()];
+  return `<small>TERRITORIO DEL ${FACTION[run.t].toUpperCase()} · TRAMO ${tr+1} DE 3</small><b>${TRAMO[run.t][tr]}</b>${wx?`<em class="v19wx">${ico(WXIC[v19wxNow()]||'wind',1)}${wx.n}: ${wx.d.replace(/^Cada 3 turnos /,'cada 3 turnos ')}</em>`:''}`;
+}
+function v19choiceTitle(){
+  if(!run.v19)return 'ELIGE TU CAMINO';
+  const lanes=new Set(run.map[run.step].filter((n,i)=>reachable(run.step,i)).map(n=>n.lane));
+  return lanes.size>1?'ELIGE TU SENDA · NO HAY VUELTA ATRÁS':'ELIGE TU CAMINO';
+}
+// Lo que da el claro: recurso principal y etiqueta de las cartas de premio (iconos de color, sin cajas).
+function v19nodeLine(n){
+  if(!n.res&&!n.tag)return '';
+  const r=RESOF[n.res],t=V19_NODE_TAGS[n.tag];
+  return '<span class="v19node">'+(r?'<i class="v19res">'+ico(r[0],1)+r[1]+'</i>':'')+(t?'<i class="v19tag" style="--tc:'+t[2]+'">'+ico(t[0],1)+t[1]+'</i>':'')+'</span>';
+}
+// ==== V19 tótem de vidas ====
+// Como el Desafío a la muerte: al caer te levantas con la mitad de la vida y el tótem se rompe.
+// 0 al principio; el primero tras vencer al primer jefe; el segundo tras el segundo jefe. Máximo 2 por cacería.
+function v19totemMax(){return Math.min(2,(S.un>=2?1:0)+(S.un>=3?1:0))}
+function v19totemStart(){run.totemMax=v19totemMax();run.totem=run.totemMax}
+function v19totemImg(off){const n=ART[V19_WORLD_ART.totem]?V19_WORLD_ART.totem:'b_totem',d=DS(n),h=18;return `<img class="px v19tot${off?' off':''}" src="${SRC(n)}" width="${Math.round(d[0]*h/d[1])}" height="${h}" alt="">`}
+function v19totemHTML(){
+  if(!run?.v19||!run.totemMax)return '';
+  return `<span class="v19totems" aria-label="Tótems de vida: ${run.totem} de ${run.totemMax}">${Array.from({length:run.totemMax},(_,i)=>v19totemImg(i>=run.totem)).join('')}</span>`;
+}
+async function v19revive(){
+  if(!run?.v19||!(run.totem>0))return false;
+  run.totem--;run.hp=Math.ceil(run.max/2);F.psn=0;F.pburn=0;
+  const p=$('pl');flash('#ffd93d');sfx.heal?.();drawPl();sparks(p,'#ffd93d',22);pop(p,'+'+run.hp,'#4ee07a');
+  banner('¡El tótem se rompe!','Te levantas con '+run.hp+' de vida'+(run.totem?' · Te queda '+run.totem:' · No te quedan tótems'),'red');
+  if(window.__tribuStats)window.__tribuStats.push({k:'revive',t:run.t,step:run.step,type:F.type});
+  await wait(700);return true;
+}
+// En la fogata el tótem roto solo se repara pagando: 4 huesos de la bolsa o 6 de vida máxima.
+function v19totemMend(then){
+  if(!run.v19||!(run.totem<run.totemMax))return then();
+  const bones=run.loot.h>=4;
+  const o=ov(`<div class="pan box v19mend"><h2>El tótem está roto</h2><p>Junto a la fogata puedes rehacerlo. Te levantará otra vez si caes.</p><div class="row"><button class="btn cy" id="v19mB" ${bones?'':'disabled'}>${ico('bone',1.6)} Pagar 4 huesos${bones?'':' · tienes '+run.loot.h}</button><button class="btn red" id="v19mH" ${run.max>20?'':'disabled'}>${ico('heart',1.6)} Pagar 6 de vida máxima</button><button class="btn" id="v19mN">Dejarlo roto</button></div></div>`,'v19mendOv');
+  o.onclick=e=>{const id=e.target.closest('button')?.id;if(!id||e.target.closest('button').disabled)return;
+    if(id==='v19mB'){run.loot.h-=4;run.totem++}
+    if(id==='v19mH'){run.max-=6;run.hp=Math.min(run.hp,run.max);run.totem++}
+    if(['v19mB','v19mH','v19mN'].includes(id)){if(id!=='v19mN')sfx.buy?.();closeOv();checkpoint('map');then()}};
+}
 function genMap(){
   run.seed=Math.floor(Math.random()*4294967296);
+  // V19: mapa en tres tramos con clima por tramo y tótem de vidas.
+  if(tribal()){run.v19=1;run.map=v19expedition(run.seed,TERR[run.t],EVENTS.length);run.wx=shuffle(V19WX[run.t].slice());v19totemStart();return}
   run.map=expedition(run.seed,TERR[run.t],EVENTS.length,modern());
 }
 // El historial del mapa conserva el trofeo al reanudar, sin cambiar el guardado.
 function huntedElite(){
-  return run.map.some((row,s)=>s<run.step&&row[run.path[s]]?.type==='el');
+  return run.map.some((row,s)=>s<run.step&&['el','mini'].includes(row[run.path[s]]?.type));
 }
 const CACHE=8;
 const ashGuard=()=>run.asc&&!huntedElite()?6*run.asc:0;
@@ -824,7 +1065,7 @@ function reachable(s,i){
   return !s||run.map[s-1][run.path[s-1]]?.next.includes(i);
 }
 
-const NODE={fight:['club','Pelea'],el:['elite','Élite'],camp:['flame','Fogata'],treasure:['chest','Tesoro'],cave:['cave','Cueva'],boss:['jefe','Jefe']};
+const NODE={fight:['club','Pelea'],el:['elite','Élite'],camp:['flame','Fogata'],treasure:['chest','Tesoro'],cave:['cave','Cueva'],mini:['crown','Minijefe'],boss:['jefe','Jefe']};
 function foeNames(f){const c={};f.forEach(id=>c[FOES[id].n]=(c[FOES[id].n]||0)+1);return Object.entries(c).map(([n,k])=>k>1?`${k} ${n}`:n).join(' y ')}
 const GEOGRAPHY=[
  ['Entrada del bosque','Ribera verde','Ladera de musgo','Paso de rocas','Colina de los cazadores','Claro de los pinos','Cumbre del río','Refugio alto','Cerro del jefe'],
@@ -834,6 +1075,9 @@ const GEOGRAPHY=[
 const WORLDART=['bosque','tundra','volcan'];
 function placeName(s){const idx=Math.round(s*8/Math.max(1,lengthOfRun()-1));return GEOGRAPHY[run.t][idx]}
 function nodePos(s,i,n){
+  // V19: cada claro trae su columna (senda izquierda, derecha o común).
+  const v19n=run?.v19&&run.map[s]?.[i];
+  if(v19n&&v19n.x!=null){const y=isLand()?90-s*80/Math.max(1,lengthOfRun()-1):86.8-s*72.8/Math.max(1,lengthOfRun()-1)+(v19n.lane<0?0:v19n.lane?-.9:.9);return [isLand()?50+(v19n.x-50)*.8:v19n.x,y]}
   // Portrait map: clearings are staggered along the valley rather than a rigid ladder.
   if(!isLand()){
     const tracks=[[31,68],[27,66],[35,71],[26,65],[27,69],[35,68],[26,65],[32,73],[50,50]];
@@ -862,7 +1106,7 @@ function trail(x,y,a,b,state){
 // Every highlighted path and all available future links use identical shared junction geometry.
 function v13MapLink(st,i,j,state){
   const from=run.map[st],to=run.map[st+1],p0=nodePos(st,i,from.length),p1=nodePos(st+1,j,to.length);
-  if(!isLand()&&from.every(n=>n.next.length===to.length)&&from.length>1&&to.length>1){
+  if(!isLand()&&!run.v19&&from.every(n=>n.next.length===to.length)&&from.length>1&&to.length>1){
     const y0=nodePos(st,0,1)[1],y1=nodePos(st+1,0,1)[1],dx=[-9,7,-5,8,-7,5,-6,3][st%8];
     const a=[50+dx,y0+(y1-y0)*.43],b=[50+dx*.55,y0+(y1-y0)*.60];
     return trail(...p0,...a,state)+trail(...a,...b,state)+trail(...b,...p1,state);
@@ -902,11 +1146,11 @@ function routePreview(n,s){
  if(n.type==='boss'&&tribal())return previewChip('meat',range(20,28))+previewChip('log',range(16,24))+previewChip('stone',range(16,24))+previewChip('bone','6')+previewChip('chest','Equipo*');
  let meat=0,mat=0,bones=0;
  n.foes?.forEach(id=>{const d=FOES[id],k=d.boss?3:d.el?2:1;if(d.k==='a'){meat+=k;if(d.el||d.boss)bones+=d.boss?3:2}else{mat+=k;if(d.el||d.boss)bones+=2}});
- const bonus=n.type==='el'&&!huntedElite()?CACHE:0;
+ const bonus=['el','mini'].includes(n.type)&&!huntedElite()?CACHE:0;
  const meatRange=()=>{const f=TP('be1')?1.25:1;return Math.round(Math.round(3*meat*m)*f)+'–'+Math.round(Math.round(5*meat*m)*f)};
- return (meat?previewChip('meat',meatRange()):'')+(mat||bonus?previewChip('log',range(2*mat,4*mat,bonus))+previewChip('stone',range(2*mat,4*mat,bonus)):'')+(bones?previewChip('bone',range(bones,bones)):'')+(n.type==='boss'?previewChip('chest','Equipo*'):previewChip('mazo',modern()&&(n.type==='el'||s>=6)?'Rara':'Carta',modern()&&(n.type==='el'||s>=6)?'rarePreview':''))
+ return (meat?previewChip('meat',meatRange()):'')+(mat||bonus?previewChip('log',range(2*mat,4*mat,bonus))+previewChip('stone',range(2*mat,4*mat,bonus)):'')+(bones?previewChip('bone',range(bones,bones)):'')+(n.type==='boss'?previewChip('chest','Equipo*'):previewChip('mazo',modern()&&(['el','mini'].includes(n.type)||s>=6)?'Rara':'Carta',modern()&&(['el','mini'].includes(n.type)||s>=6)?'rarePreview':''))
 }
-function landmark(n){return n.foes?img(FOES[n.foes[0]].s,1,'landmarkSprite'):n.type==='camp'?img('b_fire',1,'landmarkSprite'):ico(NODE[n.type][0],2.7)}
+function landmark(n){return n.foes?img(v19spr(FOES[n.foes[0]]),1,'landmarkSprite',v19tint(FOES[n.foes[0]])):n.type==='camp'?img('b_fire',1,'landmarkSprite'):ico(NODE[n.type][0],2.7)}
 let geoZoom=false,mapTravel=false;
 function fitWorld(){
  const w=$('geoViewport'),world=$('geoWorld');if(!w||!world)return;
@@ -984,14 +1228,15 @@ $('mapw').onkeydown=e=>{const b=e.target.closest('[data-n]');if(b&&(e.key==='Ent
 function drawMap(){
   document.body.classList.toggle('land',isLand());
   const portrait=!isLand();
-  $('map').classList.add('v13-map');
+  $('map').classList.add('v13-map');$('map').classList.toggle('v19-map',v19());
   $('pathsGuide').classList.toggle('v13Luna',!!run.asc);
   const t=TERR[run.t];land($('mland'),t,'map');
   $('pathsGuide').textContent=run.asc?'Luna '+run.asc:'Rutas';
   $('pathsGuide').setAttribute('aria-label',run.asc?'Rutas · '+moonHint():'Rutas y objetivo de la aldea');
-  $('mterr').innerHTML='<span class="uxStageTitle">'+t.n+' · Etapa '+(run.step+1)+'/'+run.map.length+'</span><div class="uxMapProgress" role="progressbar" aria-valuemin="0" aria-valuemax="'+run.map.length+'" aria-valuenow="'+run.step+'" aria-label="Etapas completadas">'+run.map.map((row,i)=>'<i class="'+(i<run.step?'done':i===run.step?'now':'')+'"></i>').join('')+'</div>';
-  $('mhp').innerHTML=`${ico('heart',2)}<div class="bar"><i style="width:${run.hp/run.max*100}%"></i></div>${portrait?`<span class="v13hpText">${run.hp}/${run.max}</span>`:`${run.hp}/${run.max}`}`;
+  $('mterr').innerHTML='<span class="uxStageTitle">'+(run.v19?FACTION[run.t]+' · Tramo '+(v19tramo(run.step)+1)+'/3':t.n+' · Etapa '+(run.step+1)+'/'+run.map.length)+'</span><div class="uxMapProgress" role="progressbar" aria-valuemin="0" aria-valuemax="'+run.map.length+'" aria-valuenow="'+run.step+'" aria-label="Etapas completadas">'+run.map.map((row,i)=>'<i class="'+(i<run.step?'done':i===run.step?'now':'')+(run.v19&&(i===2||i===5)?' v19cut':'')+(row[0].type==='mini'?' v19mini':'')+(row[0].type==='boss'?' v19boss':'')+'"></i>').join('')+'</div>';
+  $('mhp').innerHTML=`${ico('heart',2)}<div class="bar"><i style="width:${run.hp/run.max*100}%"></i></div>${portrait?`<span class="v13hpText">${run.hp}/${run.max}</span>`:`${run.hp}/${run.max}`}${v19totemHTML()}`;
   let lines='',futureLines='',nodes='',miniNodes='',destinationCards='';
+  const off=v19reach();
   const pathFor=(st,i,n)=>{
    if(st===0){if(!run.step&&reachable(st,i))lines+=trail(50,97,...nodePos(st,i,run.map[st].length),'nx');else if(run.path[0]===i)lines+=trail(50,97,...nodePos(st,i,run.map[st].length),'go')}
    if(st<lengthOfRun()-1&&run.path[st]===i&&st<run.step)run.map[st+1].forEach((_,j)=>{
@@ -1003,19 +1248,19 @@ function drawMap(){
   run.map.forEach((row,s)=>row.forEach((n,i)=>{
     const [x,y]=nodePos(s,i,row.length);
     pathFor(s,i,n);
-    const cls=s<run.step?(run.path[s]===i?'done':'past'):s===run.step?(reachable(s,i)?'available':'past'):'fut';
+    const cls=(s<run.step?(run.path[s]===i?'done':'past'):s===run.step?(reachable(s,i)?'available':'past'):'fut')+(off(s,i)?' v19off':'');
     const [ic,label]=NODE[n.type],name=n.foes?foeNames(n.foes):n.type==='cave'?EVENTS[n.ev].t:label;
     const hp=n.foes?n.foes.reduce((num,id)=>num+foeMaxHP(FOES[id],n.type==='boss'),0):0;
     const style=`left:${x}%;top:${y}%`;const rule=n.type==='boss'&&bossRule();const ruleChip=rule?'<span class="v15MapRule">'+ico(rule.ic,1)+rule.short+'</span>':'';
     if(cls==='available'){
-      nodes+=`<button class="node now destination geoNode ${n.type} ${row.length===3?'three':''}" style="${style}" data-n="${i}" aria-label="${name} · ${routeInfo(n)||label}"><span class="disc geoDisc">${landmark(n)}</span><span class="geoSign"><b>${name}</b>${hp?'<small>♥ '+hp+' · '+(n.type==='boss'?'Jefe':n.type==='el'?'Élite':'Combate')+'</small>':''}<span class="geoRewards">${routePreview(n,s)}</span>${ruleChip}</span></button>`;
-      if(portrait)destinationCards+=`<button type="button" class="v13Dest ${n.type}" data-n="${i}" aria-label="${name} · ${routeInfo(n)||label}"><span class="v13DestArt" aria-hidden="true">${landmark(n)}</span><span class="v13DestInfo"><b>${name}</b>${hp?`<small>${ico('heart',1)} ${hp}${n.type==='el'?' · Élite':n.type==='boss'?' · Jefe':''}</small>`:''}<span class="geoRewards">${routePreview(n,s)}</span>${ruleChip}</span></button>`;
+      nodes+=`<button class="node now destination geoNode ${n.type} ${row.length===3?'three':''}" style="${style}" data-n="${i}" aria-label="${name} · ${routeInfo(n)||label}"><span class="disc geoDisc">${landmark(n)}</span><span class="geoSign"><b>${name}</b>${hp?'<small>♥ '+hp+' · '+(n.type==='boss'?'Jefe':n.type==='mini'?'Minijefe':n.type==='el'?'Élite':'Combate')+'</small>':''}${v19nodeLine(n)}<span class="geoRewards">${routePreview(n,s)}</span>${ruleChip}</span></button>`;
+      if(portrait)destinationCards+=`<button type="button" class="v13Dest ${n.type}" data-n="${i}" aria-label="${name} · ${routeInfo(n)||label}"><span class="v13DestArt" aria-hidden="true">${landmark(n)}</span><span class="v13DestInfo"><b>${name}</b>${hp?`<small>${ico('heart',1)} ${hp}${n.type==='el'?' · Élite':n.type==='mini'?' · Minijefe':n.type==='boss'?' · Jefe':''}</small>`:''}${v19nodeLine(n)}<span class="geoRewards">${routePreview(n,s)}</span>${ruleChip}</span></button>`;
     }else nodes+=`<div class="geoNode ${cls} ${n.type}${portrait&&cls==='done'&&s===run.step-1?' v13-last':''}" style="${style}"><span class="geoDisc">${landmark(n)}</span>${cls==='done'?'<span class="geoCheck">✓</span>':''}${cls==='fut'&&s<run.step+3?'<span class="geoFuture">'+label+'</span>':''}</div>`;
     miniNodes+=`<i class="miniStop ${cls} ${n.type}" style="${style}" title="${name}">${ico(ic,.68)}</i>`;
   }));
   for(let s=run.step;s<lengthOfRun()-1;s++){
     const from=run.map[s],to=run.map[s+1];
-    if(portrait){from.forEach((n,i)=>n.next.forEach(j=>futureLines+=v13MapLink(s,i,j,'future')))}
+    if(portrait){from.forEach((n,i)=>n.next.forEach(j=>futureLines+=v13MapLink(s,i,j,off(s,i)?'future v19off':'future')))}
     else if(from.every(n=>n.next.length===to.length)){
       const p0=nodePos(s,0,1),p1=nodePos(s+1,0,1),mid=[(p0[0]+p1[0])/2,(p0[1]+p1[1])/2];
       from.forEach((n,i)=>futureLines+=trail(...nodePos(s,i,from.length),...mid,'future'));
@@ -1029,7 +1274,7 @@ function drawMap(){
   const art=portrait?'art/v13map/terrain_'+WORLDART[run.t]+'.webp':'art/overworld_'+WORLDART[run.t]+'.webp';
   const routeCount=run.map[run.step].filter((n,i)=>reachable(run.step,i)).length;
   $('mapw').classList.remove('routeV7');$('mapw').classList.add('geoMap');
-  $('mapw').innerHTML=`<div id="geoViewport" class="geoViewport biome${run.t}" style="--mapArt:url('${art}')"><div id="geoWorld" class="geoWorld"><svg class="geoRoads" viewBox="0 0 100 100" preserveAspectRatio="none">${portrait?v13MapDefs:''}${roads}</svg>${nodes}<div id="geoHero" class="geoHero" style="left:${hx}%;top:${hy}%">${frontHTML(1.1)}<span>TÚ</span></div></div><div class="geoTitle"><small>ETAPA ${run.step+1} DE ${lengthOfRun()}</small><b>${placeName(run.step)}</b><span>${routeCount} destinos · toca para viajar</span></div><button id="miniToggle" type="button" aria-label="Ampliar o reducir mapa" aria-expanded="false" class="miniMap"><div class="miniTerrain"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${roads}</svg>${miniNodes}<i class="miniPlayer" style="left:${hx}%;top:${hy}%"></i><span id="miniViewBox"></span></div><b>MAPA ⤢</b></button><span class="geoHint">Botín estimado sin bonificación de caza · *equipo si hay disponible</span></div>${portrait?`<div class="v13Choices" aria-label="Botín estimado sin bonificación de caza · equipo si hay disponible"><div class="v13ChoiceTitle">ELIGE TU CAMINO</div><div class="v13DestGrid ${routeCount===3?'three':routeCount===1?'single':''}" style="--v13n:${routeCount}">${destinationCards}</div></div>`:''}`;
+  $('mapw').innerHTML=`<div id="geoViewport" class="geoViewport biome${run.t}" style="--mapArt:url('${art}')"><div id="geoWorld" class="geoWorld"><svg class="geoRoads" viewBox="0 0 100 100" preserveAspectRatio="none">${portrait?v13MapDefs:''}${roads}</svg>${nodes}<div id="geoHero" class="geoHero" style="left:${hx}%;top:${hy}%">${frontHTML(1.1)}<span>TÚ</span></div></div><div class="geoTitle">${run.v19?v19title():`<small>ETAPA ${run.step+1} DE ${lengthOfRun()}</small><b>${placeName(run.step)}</b>`}<span>${routeCount} destinos · toca para viajar</span></div><button id="miniToggle" type="button" aria-label="Ampliar o reducir mapa" aria-expanded="false" class="miniMap"><div class="miniTerrain"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${roads}</svg>${miniNodes}<i class="miniPlayer" style="left:${hx}%;top:${hy}%"></i><span id="miniViewBox"></span></div><b>MAPA ⤢</b></button><span class="geoHint">Botín estimado sin bonificación de caza · *equipo si hay disponible</span></div>${portrait?`<div class="v13Choices" aria-label="Botín estimado sin bonificación de caza · equipo si hay disponible"><div class="v13ChoiceTitle${run.v19?' v19ChoiceTitle':''}">${v19choiceTitle()}</div><div class="v13DestGrid ${routeCount===3?'three':routeCount===1?'single':''}" style="--v13n:${routeCount}">${destinationCards}</div></div>`:''}`;
   mapTravel=false;geoZoom=false;fitWorld();requestAnimationFrame(fitWorld);
   $('mleg').innerHTML='<h3>Leyenda</h3>'+Object.values(NODE).map(([ic,n])=>`<div class="li">${ico(ic,1.5)}${n}</div>`).join('');$('mexp').innerHTML='<h3>Exploración</h3>'+TERR.map((v,i)=>`<div class="li ${i===run.t?'':'off'}">${v.n}</div>`).join('')+`<p>Mazo ${run.deck.length} · Ruta ${run.seed.toString(36).toUpperCase()}</p><div class="cost">${resLine(run.loot)}</div>`;
   $('mleg').insertAdjacentHTML('beforeend','<p>Elige un destino disponible. La fogata cura o mejora cartas.</p>');
@@ -1041,7 +1286,7 @@ $('mapw').addEventListener('click',e=>{
  mapTravel=true;sfx.card();const i=+b.dataset.n,n=run.map[run.step][i],hero=$('geoHero'),[x,y]=nodePos(run.step,i,run.map[run.step].length);
  if(hero){hero.style.left=x+'%';hero.style.top=y+'%';hero.classList.add('walking')}
  const step=run.step;
- setTimeout(()=>{if(!run||run.step!==step||!$('map').classList.contains('on')){mapTravel=false;return}run.path[step]=i;mapTravel=false;if(n.foes)startFight(n.foes,n.type);else if(n.type==='camp')camp();else if(n.type==='treasure')treasure();else cave(n.ev)},reduced()?20:330)
+ setTimeout(()=>{if(!run||run.step!==step||!$('map').classList.contains('on')){mapTravel=false;return}run.path[step]=i;mapTravel=false;run.nodeTag=n.tag||null;run.nodeRes=n.res||null;if(n.foes)startFight(n.foes,n.type);else if(n.type==='camp')v19totemMend(camp);else if(n.type==='treasure')treasure();else cave(n.ev)},reduced()?20:330)
 });
 function nextStep(){run.step++;if(run.step>=lengthOfRun())return endRun(true);checkpoint('map');show('map');drawMap()}
 $('mdeck').onclick=()=>showDeck('Tu mazo',null);
@@ -1070,7 +1315,7 @@ function baseCost(c){const d=CARDS[c.id];return c.up&&d.uc!==undefined?d.uc:d.c}
 // Rastreadora: la primera carta guardada (de un turno a otro) que juegas cada turno cuesta 1 menos. Es lo que enseña la carta.
 function costNow(c){const b=baseCost(c);return F&&c._el&&c.kept&&!F.keptUsed&&mentorIs('rastreadora')?Math.max(0,b-1):b}
 // Tambor: la próxima carta con coste sale gratis. La carta sigue enseñando su coste; el aviso va aparte.
-function costOf(c){if(F&&F.free&&c._el&&costNow(c)>0)return 0;return costNow(c)}
+function costOf(c){if(F&&c.frozen)return Infinity;if(F&&F.free&&c._el&&costNow(c)>0)return 0;return costNow(c)}
 function cardValues(c){const d=CARDS[c.id],v=(c.up?d.u:d.v).slice();if(modern()){if(['cuero','esquiva','contra','muralla'].includes(c.id))v[0]+=1;if(c.id==='contra')v[1]+=1;if(c.id==='cardo')v[0]+=1;if(c.id==='trampa')v[0]+=2}if(quickBalance()){const push={garrote:1,piedra:1,doble:1,antorcha:1,lanza:2,hacha:1,boleadora:1,mazazo:3,lanza_ignea:2,ascendente:1,martillo_esquirlas:1};v[0]+=(push[c.id]||0);if(['antorcha','lanza_ignea'].includes(c.id))v[1]++;if(c.id==='incendio')v[0]++}return v}
 function attackBase(c,v,f=foe()){
  if(c.id==='embestida')return F.block+v[0];
@@ -1078,6 +1323,7 @@ function attackBase(c,v,f=foe()){
  if(c.id==='ascendente')return v[0]+(F.played>=2?v[1]:0);
  if(c.id==='torbellino')return v[0]+(F.played>=2?v[2]:0);
  if(c.id==='martillo_esquirlas')return v[0]+(f.block?v[1]:0);
+ if(c.id==='v19emboscada')return v[0]+(F.played===0?v[1]:0);
  return v[0]
 }
 const attackHits=(c,v)=>['doble','lluvia','torbellino'].includes(c.id)?v[1]:1;
@@ -1085,7 +1331,7 @@ const guardValue=(c,v)=>v[0]+(c.id==='guardia'&&foe()&&foeForecast(foe()).dmg?v[
 const burnGain=(c,v)=>c.id==='avivar'?v[0]+Math.min(v[1],foe().burn):v[0];
 const cardKind=c=>{const t=CARDS[c.id].t;return t==='pow'?'skl':t};
 function cardHTML(c,live){
-  if(live&&F?.blinded&&rebalanced())return '<div class="card cur mudCard" data-rarity="Oculta"><div class="mudArt"></div><span class="co">'+costNow(c)+'</span><small class="srTitle">Carta cubierta por lodo</small></div>';
+  if(live&&F?.blinded&&rebalanced())return '<div class="card cur mudCard '+(c.frozen?'v19ice':'')+'" data-rarity="Oculta"><div class="mudArt"></div><span class="co">'+costNow(c)+'</span><small class="srTitle">Carta cubierta por lodo</small></div>';
   const d=CARDS[c.id],v=cardValues(c);
   let txt=d.d.replace(/\{(\d)\}/g,(m,i)=>v[i]);
   if(live&&d.t==='atk'&&!['embestida','frenesi'].includes(c.id)){const dm=dmgOut(attackBase(c,v),c.id),hits=attackHits(c,v),follow=dmgOut(attackBase(c,v),c.id,true);if(hits>1&&dm!==follow)txt='Daño <em>'+(dm+follow*(hits-1))+'</em> en '+hits+' golpes';else if(dm!==v[0])txt=txt.replace(/Daño \d+/,`Daño <em>${dm}</em>`)}
@@ -1093,10 +1339,22 @@ function cardHTML(c,live){
   if(live&&c.id==='frenesi')txt=`Daño <em>${dmgOut(v[0]*(F.played+1),c.id)}</em> (${v[0]} por carta)`;
   if(live&&c.id==='guardia')txt='Bloqueo <em>'+guardValue(c,v)+'</em> · Según aviso rival';
   if(live&&c.id==='avivar')txt='Quema <em>'+burnGain(c,v)+'</em> · Potencia brasas';
+  if(live&&F&&c.id.startsWith('v19'))txt=v19live(c,v,txt);
   if(live===1&&['ascendente','torbellino','martillo_esquirlas'].includes(c.id))txt='Daño <em>'+dmgOut(attackBase(c,v),c.id)+'</em>'+(attackHits(c,v)>1?' ×'+attackHits(c,v):'')+' · '+(c.id==='martillo_esquirlas'?'Contra Bloqueo':'Combo');
   const size=txt.replace(/<[^>]+>/g,'').length>25?'long':'',tier=d.r===2?'rare':d.r===1?'uncommon':'',rarity=d.r===2?'Rara':d.r===1?'Poco común':'Común';
-  const kept=live&&costNow(c)<baseCost(c)?'kept':'',combo=live&&tribal()&&F&&F.lastT&&cardKind(c)!=='cur'&&cardKind(c)!==F.lastT?'combo':'';
-  return `<div class="card ${d.t} ${size} ${c.up?'up':''} ${tier} ${kept} ${combo}" data-rarity="${rarity}"><div class="art" style="background-image:url(${SRC('k_'+c.id)})"></div>${tier?'<span class="rarityGem" aria-label="'+rarity+'">'+(tier==='rare'?'✦':'◆')+'</span>':''}<div class="fr"></div><span class="co">${live?costNow(c):baseCost(c)}</span><b style="--nf:${Math.min(.13,1.42/(d.n.length+(c.up?1:0)))}">${d.n}${c.up?'+':''}</b><small><span>${txt}</span></small></div>`;
+  const kept=live&&costNow(c)<baseCost(c)?'kept':'',ice=live&&c.frozen?'v19ice':'',combo=live&&tribal()&&F&&F.lastT&&cardKind(c)!=='cur'&&cardKind(c)!==F.lastT?'combo':'';
+  return `<div class="card ${d.t} ${size} ${c.up?'up':''} ${tier} ${kept} ${combo} ${ice}" data-rarity="${rarity}"><div class="art" style="background-image:url(${SRC(d.art||'k_'+c.id)})${d.fx?';filter:'+d.fx:''}"></div>${tier?'<span class="rarityGem" aria-label="'+rarity+'">'+(tier==='rare'?'✦':'◆')+'</span>':''}<div class="fr"></div><span class="co">${live?costNow(c):baseCost(c)}</span><b style="--nf:${Math.min(.13,1.42/(d.n.length+(c.up?1:0)))}">${d.n}${c.up?'+':''}</b><small><span>${txt}</span></small><span class="v19tags">${tagIcons(c.id)}</span></div>`;
+}
+// V19: texto en vivo de las cartas nuevas (lo que hará ahora mismo).
+function v19live(c,v,txt){
+  const f=foe(),after=F.lastT==='atk',dm=d=>dmgOut(d,c.id);
+  if(c.id==='v19emboscada')return 'Daño <em>'+dm(attackBase(c,v))+'</em> · '+(F.played===0?'¡primera del turno!':'ya no es la primera');
+  if(c.id==='v19cicuta')return 'Daño <em>'+dm(v[0])+'</em>. Veneno <em>'+(v[1]+(after?v[2]:0))+'</em>'+(after?'':' · +'+v[2]+' tras ataque');
+  if(c.id==='v19paso')return 'Bloqueo <em>'+v[0]+'</em>'+(after?' · <em>roba '+v[1]+'</em>':' · tras un ataque roba');
+  if(c.id==='v19vaciar')return F.hand.length<=1?'¡Última! Roba <em>'+v[1]+'</em> y Bloqueo <em>'+v[0]+'</em>':'Solo si es tu última carta';
+  if(c.id==='v19rastrear')return 'Roba <em>'+v[0]+'</em> de '+TAGS[v19mainTag()].n;
+  if(c.id==='v19congelar'&&f)return 'Rival: <em>−'+v[0]+'</em> energía en su turno';
+  return txt;
 }
 function cardGuide(c){
   const d=CARDS[c.id],type={atk:'Ataque',def:'Defensa',skl:'Habilidad',pow:'Poder',cur:'Maldición'}[d.t];
@@ -1130,8 +1388,68 @@ function cardGuide(c){
     muralla:'El bloqueo que sobreviva se conserva al empezar el próximo turno.',
     maldicion:'Jugarla la aparta por esta pelea. En la fogata puedes eliminarla del mazo.'
   };
-  return '<b>'+type+' · '+costOf(c)+' de energía · '+(d.r===2?'Rara':d.r===1?'Poco común':'Común')+'</b><p>'+(help[c.id]|| (d.t==='atk'?'La Furia y la Racha aumentan el daño de tus golpes.':d.t==='def'?'El bloqueo normal se pierde al comenzar tu turno.':'El efecto se aplica al jugarla.'))+'</p>';
+  return '<b>'+type+' · '+costNow(c)+' de energía'+(c.frozen?' · Congelada':'')+' · '+(d.r===2?'Rara':d.r===1?'Poco común':'Común')+'</b>'+(cardTags(c.id).length?'<p class="v19tagline">'+cardTags(c.id).map(t=>'<span style="color:'+TAGS[t].c+'">'+ico(TAGS[t].ic,1)+TAGS[t].n+'</span>').join(' ')+'</p>':'')+'<p>'+(help[c.id]||d.h|| (d.t==='atk'?'La Furia y la Racha aumentan el daño de tus golpes.':d.t==='def'?'El bloqueo normal se pierde al comenzar tu turno.':'El efecto se aplica al jugarla.'))+'</p>';
 }
+// ==== V19 cartas: Mochila (colección y mazo de la cacería) ====
+// Pantalla de la aldea, pensada para celular vertical (como el armado de mazo de Legends of Runeterra, simplificado):
+// arriba el contador, pestañas Colección · Mochila · Estilo, filtros por etiqueta; tocas una carta y abajo la sumas o quitas.
+let v19work=null,v19tab='col',v19filt='',v19sel=null;
+// Las cartas fuera de la cacería se pintan con las reglas de una cacería nueva (si no, los números salen más bajos).
+function v19card(id,live){const keep=run;if(!run)run={balance:6,deck:[],t:S.terr};try{return cardHTML(mkCard(id),live)}finally{run=keep}}
+const v19n=(ids,id)=>ids.reduce((s,x)=>s+(x===id),0);
+function v19sortIds(ids){return ids.sort((a,b)=>(CARDS[a].c-CARDS[b].c)||CARDS[a].n.localeCompare(CARDS[b].n))}
+function mochilaScreen(keepState){
+ const col=v19col();if(!keepState){v19work=v19deck();v19tab='col';v19filt='';v19sel=null}
+ const W=v19work,n=W.length,ok=v19validDeck(W),pct=Math.min(1,n/V19_MAX);
+ const fit=id=>!v19filt||cardTags(id).includes(v19filt);
+ const owned=Object.keys(CARDS).filter(id=>(col[id]||0)>0&&id!=='maldicion');
+ const learn=Object.keys(CARDS).filter(id=>!(col[id]>0)&&v19learnable(id));
+ const tabs=[['col','Colección'],['moch','Mochila · '+n],['look','Estilo']].map(([k,t])=>'<button class="v19m-tab'+(v19tab===k?' on':'')+'" data-tab="'+k+'">'+t+'</button>').join('');
+ const filt=v19tab==='look'?'':'<div class="v19m-filt" role="group" aria-label="Filtrar por etiqueta"><button data-f="" class="'+(v19filt?'':'on')+'">Todas</button>'+TAGK.map(t=>'<button data-f="'+t+'" class="'+(v19filt===t?'on':'')+'" style="--tg:'+TAGS[t].c+'" aria-label="'+TAGS[t].n+'">'+ico(TAGS[t].ic,1.3)+'<span>'+TAGS[t].n+'</span></button>').join('')+'</div>';
+ let body='';
+ if(v19tab==='col'){
+  const dots=id=>{const have=col[id]||0,use=v19n(W,id);return '<span class="v19m-dots" aria-label="'+use+' de '+have+' en la mochila">'+Array.from({length:have},(_,i)=>'<i class="'+(i<use?'on':'')+'"></i>').join('')+'</span>'};
+  const list=v19sortIds(owned.filter(fit)).map(id=>'<button class="v19m-c'+(v19sel===id?' sel':'')+(v19n(W,id)?' in':'')+'" data-c="'+id+'">'+v19card(id)+dots(id)+'</button>').join('')+
+   v19sortIds(learn.filter(fit)).map(id=>'<button class="v19m-c learn'+(v19sel===id?' sel':'')+'" data-c="'+id+'">'+v19card(id)+'<span class="v19m-price">'+ico('bone',1.1)+v19price(id)+'</span></button>').join('');
+  body='<div class="v19m-grid static">'+(list||'<p class="v19m-empty">No tienes cartas de esta etiqueta.</p>')+'</div>';
+ }else if(v19tab==='moch'){
+  const ids=v19sortIds([...new Set(W)].filter(fit));
+  body='<div class="v19m-list">'+ids.map(id=>{const d=CARDS[id];return '<button class="v19m-row '+d.t+(v19sel===id?' sel':'')+'" data-c="'+id+'"><span class="v19m-co">'+d.c+'</span><b>'+d.n+'</b><span class="v19m-rt">'+tagIcons(id)+'</span><span class="v19m-x">×'+v19n(W,id)+'</span></button>'}).join('')+
+   (ids.length?'':'<p class="v19m-empty">Nada de esta etiqueta en la mochila.</p>')+'<p class="v19m-note">Al salir, tu mentor suma sus 2 cartas.</p></div>';
+ }else{
+  const opt=(kind,k,i,label)=>{const lock=i>=0&&!v19done(i),on=(S.v19look[kind]||'')===k;
+   const pv=kind==='b'?'<span class="v19bprev'+(k?' v19b-'+k:'')+'">'+v19card('garrote')+'</span>':'<span class="v19pprev'+(k?' v19p-'+k:'')+'">'+frontHTML(2)+'</span>';
+   return '<button class="v19m-look'+(on?' on':'')+(lock?' lock':'')+'" data-look="'+kind+':'+k+'" '+(lock?'disabled':'')+'>'+pv+'<b>'+label+'</b><small>'+(lock?'Completa '+['el Bosque','la Tundra','el Volcán'][i]:on?'En uso':'Usar')+'</small></button>'};
+  body='<div class="v19m-looks"><h3>Borde de carta</h3><div class="v19m-lrow">'+opt('b','',-1,'Clásico')+V19_WORLDS.map(([k,n],i)=>opt('b',k,i,n)).join('')+'</div><h3>Pintura de guerra</h3><div class="v19m-lrow">'+opt('p','',-1,'Sin pintura')+V19_WORLDS.map(([k,n],i)=>opt('p',k,i,n)).join('')+'</div><p class="v19m-note">Cada mundo que completas da un borde y una pintura.</p></div>';
+ }
+ let bar='';
+ if(v19sel&&CARDS[v19sel]&&v19tab!=='look'){const id=v19sel,have=col[id]||0,use=v19n(W,id),max=v19copyMax(id),pr=v19price(id),canLearn=v19learnable(id)&&have<max;
+  bar='<div class="v19m-pick"><div class="v19m-pinfo"><b>'+CARDS[id].n+'</b><small>'+(have?'En la mochila '+use+' de '+have:'Aún no la tienes')+'</small></div>'+
+   (have?'<button class="v19m-pm" id="v19minus" '+(use?'':'disabled')+' aria-label="Quitar una">−</button><button class="v19m-pm" id="v19plus" '+(use<have&&n<V19_MAX?'':'disabled')+' aria-label="Añadir una">+</button>':'')+
+   (canLearn?'<button class="v19m-learn" id="v19learn" '+((S.res.h||0)>=pr?'':'disabled')+'>'+ico('bone',1.2)+pr+'<span>'+(have?'Otra copia':'Aprender')+'</span></button>':'')+
+   '<button class="v19m-see" id="v19see">Ver</button></div>'}
+ const miss=V19_MIN-n;
+ const o=ov('<div class="v19m"><div class="v19m-head"><h2>Mochila</h2><button class="v19m-close" id="v19close" aria-label="Cerrar sin guardar la mochila">×</button><div class="v19m-count"><b>'+n+'</b> de '+V19_MAX+' cartas<span>'+(miss>0?'Faltan '+miss:'Mínimo '+V19_MIN)+'</span></div><div class="v19m-bar"><i style="width:'+(pct*100).toFixed(1)+'%"></i><u style="left:'+(V19_MIN/V19_MAX*100).toFixed(1)+'%"></u></div><p class="v19m-sub">'+ico('bone',1.1)+'<b>'+(S.res.h||0)+'</b> hueso · aprende cartas nuevas</p><p class="v19m-savehint">Compras y estilo se aplican al instante. Listo guarda tu mochila.</p></div><div class="v19m-tabs" role="tablist">'+tabs+'</div>'+filt+'<div class="v19m-body">'+body+'</div><div class="v19m-foot">'+bar+'<button class="primaryAction v19m-done" id="v19done" '+(ok?'':'disabled')+'>'+(ok?'Listo':'Faltan '+miss+' cartas')+'</button></div></div>','v19mochila');
+ const sb=o.querySelector('.v19m-body');if(keepState&&mochilaScreen._y)sb.scrollTop=mochilaScreen._y;
+ o.onclick=e=>{
+  const t=e.target.closest('button');if(!t)return;mochilaScreen._y=sb.scrollTop;
+  if(t.id==='v19close'){v19work=null;closeOv();return}
+  if(t.id==='v19done'){if(!v19validDeck(W))return;S.moch=v19sortIds(W.slice());save();sfx.buy();closeOv();uxToast('Mochila lista · '+n+' cartas + 2 de tu mentor');return}
+  if(t.dataset.tab){v19tab=t.dataset.tab;mochilaScreen._y=0;sfx.card();return mochilaScreen(true)}
+  if(t.dataset.f!=null){v19filt=t.dataset.f;mochilaScreen._y=0;return mochilaScreen(true)}
+  if(t.dataset.look){const [k,v]=t.dataset.look.split(':');if(!['b','p'].includes(k)||v&&!V19_WORLDS.some(([w],i)=>v===w&&v19done(i)))return;S.v19look[k]=v;save();v19applyLook();sfx.card();return mochilaScreen(true)}
+  if(t.dataset.c){v19sel=v19sel===t.dataset.c&&v19tab==='col'&&Math.min(col[t.dataset.c]||0,v19copyMax(t.dataset.c))>v19n(W,t.dataset.c)&&n<V19_MAX?(W.push(t.dataset.c),t.dataset.c):t.dataset.c;sfx.card();return mochilaScreen(true)}
+  const id=v19sel;if(!id)return;
+  if(t.id==='v19plus'&&v19n(W,id)<Math.min(col[id]||0,v19copyMax(id))&&W.length<V19_MAX){W.push(id);sfx.card();return mochilaScreen(true)}
+  if(t.id==='v19minus'&&v19n(W,id)){W.splice(W.lastIndexOf(id),1);sfx.card();return mochilaScreen(true)}
+  if(t.id==='v19learn'){const pr=v19price(id);if(!v19learnable(id)||(S.res.h||0)<pr||(col[id]||0)>=v19copyMax(id))return;S.res.h-=pr;col[id]=(col[id]||0)+1;save();sfx.win();uxToast(CARDS[id].n+' · ahora tienes '+col[id]);return mochilaScreen(true)}
+  if(t.id==='v19see'){const c=mkCard(id),keep=run;if(!run)run={balance:6,deck:[],t:S.terr};let g;try{g=cardGuide(c)}finally{run=keep}const o2=ov('<div class="inspect static">'+v19card(id)+'<div class="pan">'+g+'<button class="btn cy" id="v19back">Volver</button></div></div>','detail v19see');o2.onclick=e2=>{if(e2.target.id==='v19back')mochilaScreen(true)};return}
+ };
+}
+// Botón de la Mochila en la barra de la aldea (junto a Equipo, Árbol y Tapete) y la línea de uso de cada recurso.
+function v19nav(){const nav=document.querySelector('#village .vnav');if(!nav||$('v19mb'))return;const b=document.createElement('button');b.id='v19mb';b.className='nb';b.type='button';b.setAttribute('aria-label','Mochila: arma tu mazo');b.innerHTML='<img alt="" src="'+SRC('i_mazo')+'"><span>Mochila</span>';nav.append(b);nav.classList.add('v19nav4');b.onclick=()=>{sfx.card();mochilaScreen()};
+ const vr=$('vres');if(vr&&!vr._v19){vr._v19=1;vr.addEventListener('click',()=>uxToast(RES.map(([k])=>RES_USE[k]).join(' · ')))}}
+setTimeout(function v19navWait(){if(S&&document.querySelector('#village .vnav'))v19nav();else setTimeout(v19navWait,300)},0);
 function inspectDeck(cards,i,onPick,title,back){
   const c=cards[i],upgrade=title.startsWith('Afilar'),preview=upgrade?{...c,up:true}:c;
   const label=back?'Añadir al mazo':upgrade?'Afilar':'Quemar';
@@ -1160,7 +1478,8 @@ function fieldGuide(){
     ['escudo','Bloqueo','Absorbe daño hasta tu siguiente turno. Las Espinas devuelven daño.'],
     ['quema','Quema y veneno','Hacen daño cada turno y bajan en uno. Hierbas limpia el veneno.'],
     ['cansado','Cansancio','Rebarajar el descarte cuesta vida. El coste aumenta con cada barajada.'],
-    ['flame','Fogata','Descansa, mejora una carta o quítala del mazo. Saltar un premio también puede ser útil.']]
+    ['flame','Fogata','Descansa, mejora una carta o quítala del mazo. Saltar un premio también puede ser útil.'+(v19()?' Si tu tótem se rompió, ahí lo puedes rehacer pagando.':'')]]
+    .concat(v19()?[['jefe','Golpe definitivo','Los jefes cargan un golpe enorme y te avisan un turno antes: verás la carta boca arriba y el daño en rojo. Ese turno, Bloqueo o rematarlo.']].concat(Object.values(KW).map(k=>[k.ic,k.n,k.d(k===KW.coraza?3:k===KW.manada?1:k===KW.espinas?2:1)])):[])
     .map(([ic,n,t])=>'<div>'+ico(ic,1.8)+'<p><b>'+n+'</b> · '+t+'</p></div>').join('')+
     '<button class="btn cy" id="backGuide">Volver</button></div>');
   o.onclick=e=>{if(e.target.id==='backGuide'){ov(content).onclick=back}};
@@ -1247,17 +1566,21 @@ function cardChoice(title,extra,then,minR=0,pending){
     if(alternatives.length)opts.push(pick(alternatives));
   }
   while(!pending&&opts.length<Math.min(n,pool.length)){const k=pick(pool);if(!opts.includes(k))opts.push(k)}
+  // V19: el premio de un nodo con etiqueta (run.nodeTag) trae al menos una carta de esa etiqueta.
+  const tg=run.nodeTag;if(!pending&&TAGS[tg]&&opts.length&&!opts.some(k=>cardTags(k).includes(tg))){const alt=pool.filter(k=>cardTags(k).includes(tg)&&!opts.includes(k));if(alt.length)opts[opts.length>1?opts.length-1:0]=pick(alt)}
+  v19sweep();
   const cs=pending||opts.map(k=>mkCard(k));
   checkpoint(minR===2?'gift':'reward',cs);
   const back=()=>cardChoice(title,extra,then,minR,cs);
-  const take=k=>{run.deck.push(cs[k]);sfx.buy();const card=CARDS[cs[k].id];v18rewardFly(k);then();uxToast(card.n+' entra a tu mazo'+(card.r===2?' · Rara ✦':''))};
+  const take=k=>{run.deck.push(cs[k]);v19sweep();sfx.buy();const card=CARDS[cs[k].id];v18rewardFly(k);then();uxToast(card.n+' entra a tu mazo'+(card.r===2?' · Rara ✦':''))};
   const detail=k=>inspectDeck(cs,k,take,"Premio",back);
-  const o=ov(`<section class="rewardSummary">${title}</section><section class="rewardPick altarPick"><div class="rewardLabel">${themedTitle('ofrenda','span')}<b>Elige una carta</b><small><span class="v13p-old-hint">Toca para examinar · Mazo actual: ${run.deck.length}</span><span class="v13p-new-hint">Elige 1 de ${cs.length}</span></small></div><div class="grid static rewardCards">${cs.map((c,i)=>`<button data-i="${i}" aria-pressed="false">${cardHTML(c)}<span class="rewardRarity ${CARDS[c.id].r===2?'rare':CARDS[c.id].r===1?'uncommon':''}">${CARDS[c.id].r===2?'✦ Rara':CARDS[c.id].r===1?'◆ Poco común':'Común'}</span></button>`).join('')}</div><div class="v13p-caption" aria-live="polite"><b>Selecciona una carta</b><small>Elige lo que necesita tu mazo</small></div><div class="offerActions"><button id="applyCard" class="v13p-confirm" disabled aria-label="Añadir al mazo">Añadir al mazo</button><button id="v13pDetail" class="secondaryAction v13p-examine" disabled>Ver carta</button>${cs.length>=2?'<button class="secondaryAction" id="compareLoot">Comparar cartas</button>':''}<button class="secondaryAction skip" id="ovx">Saltar premio ›</button></div><div class="v13p-count">Mazo: ${run.deck.length} cartas</div></section>`,extra+' rewardView altarReward');
+  const o=ov(`<section class="rewardSummary">${title}</section><section class="rewardPick altarPick"><div class="rewardLabel">${themedTitle('ofrenda','span')}<b>Elige una carta</b><small><span class="v13p-old-hint">Toca para examinar · Mazo actual: ${run.deck.length}</span><span class="v13p-new-hint">Elige 1 de ${cs.length}</span></small></div><div class="grid static rewardCards">${cs.map((c,i)=>`<button data-i="${i}" aria-pressed="false">${cardHTML(c)}<span class="rewardRarity ${CARDS[c.id].r===2?'rare':CARDS[c.id].r===1?'uncommon':''}">${CARDS[c.id].r===2?'✦ Rara':CARDS[c.id].r===1?'◆ Poco común':'Común'}</span></button>`).join('')}</div><div class="v13p-caption" aria-live="polite"><b>Selecciona una carta</b><small>Elige lo que necesita tu mazo</small></div><div class="offerActions"><button id="applyCard" class="v13p-confirm" disabled aria-label="Añadir al mazo">Añadir al mazo</button><button id="v13pDetail" class="secondaryAction v13p-examine" disabled>Ver carta</button>${cs.length>=2?'<button class="secondaryAction" id="compareLoot">Comparar cartas</button>':''}${S.lv.choza>=2&&!run.v19rr&&minR===0?'<button class="secondaryAction" id="v19reroll">Cambiar cartas · 1 por cacería</button>':''}<button class="secondaryAction skip" id="ovx">Saltar premio ›</button></div><div class="v13p-count">Mazo: ${run.deck.length} cartas</div></section>`,extra+' rewardView altarReward');
   v18reveal(o);
   let v13pChosen=-1,v13pCommitted=false;
   o.onclick=e=>{
     if(e.target.closest('#ovx')){closeOv();return then()}
     if(e.target.closest('#compareLoot'))return compareOffers(cs,0,1,back,detail);
+    if(e.target.closest('#v19reroll')&&!run.v19rr){run.v19rr=1;sfx.flip();return cardChoice(title,extra,then,minR)}
     if(e.target.closest('#v13pDetail')&&v13pChosen>=0)return detail(v13pChosen);
     if(e.target.closest('#applyCard')&&v13pChosen>=0&&!v13pCommitted){v13pCommitted=true;o.querySelector('#applyCard').disabled=true;closeOv();return take(v13pChosen)}
     const b=e.target.closest('[data-i]');if(!b)return;
@@ -1271,7 +1594,9 @@ function cardChoice(title,extra,then,minR=0,pending){
     o.querySelector('#applyCard').disabled=false;o.querySelector('#v13pDetail').disabled=false;
   };
 }
-function addLoot(l){RES.forEach(([k])=>run.loot[k]+=l[k]||0)}
+// V19: el botín de un nodo favorece su recurso (run.nodeRes): pasa un 30 % de los otros a ese, +1. El total casi no cambia.
+function v19favor(l){const k=run&&run.nodeRes;if(!k||!RES.some(([r])=>r===k)||l._fav)return;let moved=1;RES.forEach(([r])=>{if(r===k||!l[r])return;const x=Math.round(l[r]*.3);l[r]-=x;moved+=x});l[k]=(l[k]||0)+moved;l._fav=moved}
+function addLoot(l){v19favor(l);RES.forEach(([k])=>run.loot[k]+=l[k]||0)}
 function treasure(){
   const m=worldLootMult(),l={c:Math.round((3+R(4))*m),m:Math.round((3+R(4))*m),p:Math.round((3+R(4))*m)};addLoot(l);
   const it=Math.random()<.2?dropItem(run.t):null;
@@ -1306,11 +1631,12 @@ function cave(i){
     o2.onclick=e2=>{if(!e2.target.closest('#ok'))return;closeOv();const nx=()=>cardChoice('<h2>Sigues avanzando</h2>','',nextStep);run.gotItem?itemPop(run.gotItem,nx):nx()}};
 }
 function endRun(won,fall){
+  v19sweep();
   delete S.active;
   const cardsBefore=newCardsUnlocked();closeOv();music(true,0);
   const l={};RES.forEach(([k])=>l[k]=won?run.loot[k]:Math.floor(run.loot[k]/2));
   let unlocked=false;
-  if(won){l.h+=3+run.t*2;S.wins++;if(S.un<TERR.length&&run.t===S.un-1){S.un++;unlocked=true}if(run.t===2&&run.asc>=S.ascMax&&S.ascMax<5){S.ascMax++;unlocked='asc'}}
+  if(won){l.h+=3+run.t*2;S.wins++;if(S.un<TERR.length&&run.t===S.un-1&&(run.bossDown||!run.v19)){S.un++;unlocked=true}if(run.t===2&&run.asc>=S.ascMax&&S.ascMax<5){S.ascMax++;unlocked='asc'}}
   if(modern()&&!won&&!S.initiationDone&&!S.initiationPending&&!Object.keys(S.tree||{}).some(k=>S.tree[k]))S.initiationPending=true;
   RES.forEach(([k])=>S.res[k]+=l[k]);save();won?sfx.win():sfx.lose();
   const victories=run.map.filter((row,s)=>s<run.step&&row[run.path[s]]?.foes).length+(won?1:0);
@@ -1328,7 +1654,7 @@ let F=null,busy=false,L={};
 const foe=()=>F&&F.foes[F.cur];
 function dmgOut(base,id,follow=false){if(!F)return base;return Math.max(0,Math.floor((base+F.fury+(modern()?Math.min(3,F.racha):F.racha)+(id==='garrote'?F.sharp:0)+iv('hueso')+(iv('hacha')?1+iv('hacha'):0)+(iv('lanza')&&!follow&&!F.hitT?2+2*iv('lanza'):0))*(F.weak?0.75:1)))}
 const foeDmg=(f,v)=>Math.floor((Math.round(v*(f.d.boss?1:TERR[run.t].dm*(1+.05*run.step)*(modern()?1.02:1)*(tribal()&&run.t===2?.9:1))*AM())+f.fury)*(f.weak?.75:1)*(f.charge?2:1));
-const forecastDmg=(f,c)=>foeDmg(!F.enemyTurn&&F.env==='tambores'?{...f,fury:f.fury+1}:f,c.a)*(c.x||1);
+const forecastDmg=(f,c)=>foeDmg(!F.enemyTurn&&(F.env==='tambores'||(v19()&&f.d.kw==='furia'))?{...f,fury:f.fury+(F.env==='tambores'?1:0)+(v19()&&f.d.kw==='furia'?f.d.kv:0)}:f,c.a)*(c.x||1);
 function foeMaxHP(d,boss=false){
  if(!quickBalance())return Math.round(d.hp*(boss?1:TERR[run.t].hm*DM()*(modern()?(d.el?1.08:1.26):1))*AM());
  // V18: el Volcán baja de 1.38 a 1.26 de vida y su daño normal un 10%.
@@ -1338,10 +1664,10 @@ function foeMaxHP(d,boss=false){
  const toughness=boss?.94:biome*(1+.04*run.step)*(d.el?1.13:normalFactor)*(tribal()&&run.t===0&&!d.el?1.35:1);
  const hp=Math.max(1,Math.round(d.hp*toughness*AM()));
  // V18: en el Bosque ningún rival normal baja de 26 de vida (Lanza + Garrotazo ya no lo matan en el turno 1).
- return tribal()&&run.t===0&&!boss&&!d.el?Math.max(26,hp):hp;
+ return tribal()&&run.t===0&&!boss&&!d.el&&!d.pk?Math.max(26,hp):hp;
 }
 function enemyBlock(c){return quickBalance()?Math.max(1,Math.round((c.b||0)*.82)):c.b||0}
-function mkFoe(id,i,boss){const d=FOES[id],t=TERR[run.t],hp=foeMaxHP(d,boss);return {id,d,hp,max:hp,en:0,emax:foeE(d)+(boss&&run.asc>=3&&ashGuard()?1:0),block:boss?ashGuard():0,keep:0,fury:0,weak:0,burn:0,charge:0,deck:shuffle([...d.d]),disc:[],next:null,seen:0,i,phase:1}}
+function mkFoe(id,i,boss){const d=FOES[id],t=TERR[run.t],hp=foeMaxHP(d,boss);return {id,d,hp,max:hp,en:0,emax:foeE(d)+(boss&&run.asc>=3&&ashGuard()?1:0),block:boss?ashGuard():0,keep:0,fury:0,weak:0,burn:0,charge:0,deck:shuffle([...d.d]),disc:[],next:null,seen:0,i,phase:1,kwT:0,ulti:0,ultiT:0}}
 function foeE(d){return (d.boss?2:d.el?3:2)+(!d.boss&&run.step>=4?1:0)+(run.t>=2?1:0)}
 // V18: el rival roba en orden a una cola (f.queue). Al empezar tu turno su plan es la cadena que podrá pagar
 // con la energía de su próximo turno (máximo 3 cartas). La intención enseña el total de esa cadena.
@@ -1350,6 +1676,8 @@ function foeTake(f){if(!f.deck.length){f.deck=shuffle(f.disc);f.disc=[]}return f
 function foeDraw(f){const q=foeQ(f);if(!q.length){const c=foeTake(f);if(c)q.push(c)}f.next=q[0]||null;f.seen=TP('be3')?1:0}
 function foeTurnEnergy(f){return F&&F.enemyTurn?f.en:Math.min(f.emax+2,f.en+f.emax)}
 function foePlan(f){
+ // V19: con el golpe definitivo cargado, su turno entero es ese golpe.
+ if(v19()&&f.ulti&&ULTI[f.id]&&!(F&&F.enemyTurn&&f.plays))return [ULTI[f.id]];
  const q=foeQ(f),out=[],max=3-(F&&F.enemyTurn?f.plays||0:0);let en=foeTurnEnergy(f);
  for(let i=0;out.length<max;i++){
   if(i>=q.length){const c=foeTake(f);if(!c)break;q.push(c)}
@@ -1359,22 +1687,114 @@ function foePlan(f){
 }
 // Simula la cadena: Furia, Carga y Débil cambian entre carta y carta igual que en foePlay. Nunca se queda corto.
 function foeForecast(f){
- const plan=foePlan(f),s={...f,fury:f.fury+(!F.enemyTurn&&F.env==='tambores'?1:0)};let dmg=0,blk=0,hits=0;
+ const plan=foePlan(f),s={...f,fury:f.fury+(!F.enemyTurn?(F.env==='tambores'?1:0)+(v19()&&f.d.kw==='furia'?f.d.kv:0):0)};let dmg=0,blk=0,hits=0;
  for(const id of plan){const c=EC[id];
   if(c.a){const dm=foeDmg(s,c.a);dmg+=dm*(c.x||1);hits+=c.x||1;s.charge=0}
   if(c.b)blk+=enemyBlock(c);if(c.fu)s.fury+=c.fu;if(c.chg)s.charge=1;if(s.weak)s.weak--;
  }
- return {plan,dmg,blk,hits,n:plan.length,types:plan.map(id=>EC[id].t),fx:plan.some(id=>{const c=EC[id];return c.psn||c.brn||c.wk||c.sap||c.thief||c.curse||c===EC.fruta})};
+ return {plan,dmg,blk,hits,n:plan.length,types:plan.map(id=>EC[id].t),fx:plan.some(id=>{const c=EC[id];return c.psn||c.brn||c.wk||c.sap||c.thief||c.curse||c.ice||c.burnCard||c.blind||(v19()&&f.d.kw==='veneno'&&c.a)||c===EC.fruta})};
+}
+// ==== V19 rivales: palabras clave, golpe definitivo y voz del jefe ====
+function v19kwHTML(f){
+  const d=f.d;
+  if(!v19())return '';
+  if(d.boss&&bossRule()){const r=bossRule();return `<div class="v19kw" style="--kc:#ff5a5a" title="${r.short}">${ico(r.ic,1)}<b>${r.n}</b><span>${r.short}</span></div>`}
+  const k=KW[d.kw];if(!k)return '';
+  return `<div class="v19kw" style="--kc:${k.col}" title="${k.s(d.kv)}">${ico(k.ic,1)}<b>${k.n}</b><span>${k.s(d.kv)}</span></div>`;
+}
+// Al empezar el turno del rival: la Furia crece y lo congelado se descongela.
+function v19foeStart(f){
+  if(!v19())return;
+  [...F.hand,...F.draw,...F.disc,...F.exh,...(F.stolen||[])].forEach(c=>{if(c.frozen){c.frozen=0;c._el?.classList.remove('v19ice')}});
+  if(f.d.kw==='furia'){f.fury+=f.d.kv;pop($('foe'),'+'+f.d.kv+' Furia','#ff8c1a')}
+}
+// Al acabar su turno: Coraza, Ladrón, Escarcha y la carga del golpe definitivo.
+async function v19foeEnd(f){
+  if(!v19())return;
+  const el=$('foe'),k=f.d.kw;f.kwT=(f.kwT||0)+1;
+  if(k==='coraza'){f.block+=f.d.kv;pop(el,'Coraza +'+f.d.kv,'#3ab0ff');sfx.block();await wait(120)}
+  if(k==='ladron'&&f.kwT%2===0&&v19takeCard('steal',f))await wait(240);
+  if(k==='escarcha'&&v19freeze(1))await wait(200);
+  if(ULTI[f.id]&&!f.ulti){
+    f.ultiT=(f.ultiT||0)+1;
+    if(f.ultiT>=(f.phase>1?2:3)){
+      f.ultiT=0;f.ulti=1;const u=EC[ULTI[f.id]];drawFoe();
+      anim($('fight'),'shake');flash('#ff3d4a');sfx.banner?.();
+      banner(f.d.n+' prepara su golpe','«'+u.n+'» · '+forecastDmg(f,u)+' de daño en su próximo turno','red v19ultiB');
+      await wait(600);
+    }
+  }
+}
+// Congela n cartas de tu mano (las más útiles primero, nunca la Maldición): ese turno no se pueden jugar.
+function v19freeze(n){
+  const pool=F.hand.filter(c=>!c.frozen&&c.id!=='maldicion').sort((a,b)=>costNow(b)-costNow(a)||Math.random()-.5).slice(0,3);
+  let done=0;for(let i=0;i<n&&pool.length;i++){const c=pool.splice(Math.floor(Math.random()*pool.length),1)[0];c.frozen=1;c._el?.classList.add('v19ice');done++;
+    if(c._el)pop(c._el,'¡Congelada!','#9ae0ff')}
+  if(done){sparks($('pl'),'#9ae0ff',10);refresh()}
+  return done;
+}
+// Ladrón: se lleva tu carta más cara (la recuperas al vencerlo). Quemar una carta: la quema para toda la pelea.
+function v19takeCard(kind,f=foe()){
+  const pool=F.hand.filter(c=>c.id!=='maldicion');if(!pool.length)return false;
+  const c=kind==='steal'?pool.sort((a,b)=>costNow(b)-costNow(a))[0]:pool[Math.floor(Math.random()*pool.length)];
+  F.hand.splice(F.hand.indexOf(c),1);const el=c._el;c._el=null;c.frozen=0;
+  if(kind==='steal'){(F.stolen||(F.stolen=[])).push(c);pop($('foe'),'Se lleva '+CARDS[c.id].n,'#ffd93d')}else{F.exh.push(c);pop($('pl'),'Quema '+CARDS[c.id].n,'#ff9a2a')}
+  if(el){el._v18done=1;el.classList.add(kind==='steal'?'v19stolen':'v19burnt');setTimeout(()=>{el.remove();layHand()},reduced()?10:430)}else layHand();
+  return true;
+}
+// Espinas: cada golpe tuyo que entra te devuelve daño (nunca te deja a 0 en tu propio turno).
+function v19spikes(f){
+  if(!v19()||f.d.kw!=='espinas'||F.enemyTurn||run.hp<=1)return;
+  const d=Math.min(run.hp-1,f.d.kv);run.hp-=d;pop($('pl'),'Espinas -'+d,'#4ee07a');sparks($('pl'),'#4ee07a',6);drawPl();
+}
+// Manada: el que llega se enfurece por el que cayó.
+function v19pack(prev,next){
+  if(!v19()||prev?.d.kw!=='manada')return;
+  next.fury+=prev.d.kv;pop($('foe'),'¡La manada se enfurece! +'+prev.d.kv+' Furia','#ffb347');drawFoe();
+}
+// Cuando un rival cae: devuelve lo robado y apunta las victorias contra jefes y minijefes.
+function v19down(f){
+  if(!f||!v19())return;
+  if(f.d.kw==='ladron'&&F.stolen?.length){F.disc.push(...F.stolen.splice(0));pop($('pl'),'Recuperas tus cartas','#ffd93d')}
+  if(f.d.boss)run.bossDown=1;
+}
+function v19log(){S.v19??={};S.v19.tries??={};S.v19.beat??={};return S.v19}
+// La intención del golpe definitivo: carta boca arriba y número grande en rojo, para que dé miedo.
+function v19ultiHTML(f,fc){
+  const u=EC[fc.plan[0]];
+  return '<div class="tel back v18plan n1 seen v19ultiPlan" aria-label="Golpe definitivo: '+u.n+', '+fc.dmg+' de daño"><div class="v18stack"><span class="v19ultiTag">DEFINITIVO</span>'+ecHTML(u,f)+'</div><div class="v18sum"><span class="v18a v19ultiN">'+ico('claw',1.3)+'<b>'+fc.dmg+'</b></span>'+(fc.hits>1?'<span class="v18n">'+fc.hits+' golpes</span>':'')+(u.brn?'<span class="v18fx">'+ico('quema',1)+'</span>':'')+'</div></div>';
+}
+// El rival te habla según tu progreso (intentos contra él, victorias, cacerías). Coherente con su facción.
+const V19TALK={
+ jefe:{first:'Hueles a humo. Tu fuego te hace débil. La manada no comparte.',tries:n=>'Llegaste aquí tras '+n+' intentos. Un lobo ya se habría rendido.',again:'Otra vez tú. La manada recuerda tu olor.',beat:'Así que te volviste fuerte. Por fin. Veamos si la manada te recuerda.',beatN:n=>'Me has tumbado '+n+' veces. Cada vez vuelvo con más colmillos.',vet:n=>n+' cacerías y sigues compartiendo tu fuego. Qué desperdicio.'},
+ mamut:{first:'Pequeño fuego. Esta tierra no es tuya. Vete, y nadie sangra.',tries:n=>'Vienes por '+n+'ª vez. La nieve tiene paciencia. Yo también.',again:'Volviste. Te lo dije: el frío no se pelea, se espera.',beat:'Ya caí una vez ante tu fuego. El hielo no olvida.',beatN:n=>n+' veces me has vencido, y aún no entiendes por qué te pedimos que te vayas.',vet:n=>n+' cacerías. Tu tribu es terca como el deshielo.'},
+ mamutL:{first:'Tu fuego es pequeño. Dámelo, y arderá de verdad.',tries:n=>n+' veces has subido. Cada una alimenta la brasa.',again:'Vuelves a mi cráter. La brasa te estaba esperando.',beat:'Así que te volviste fuerte. El volcán quiere tu fuego todavía más.',beatN:n=>'Me apagaste '+n+' veces. La lava siempre vuelve a subir.',vet:n=>n+' cacerías guardando un fuego que compartes. El Culto no lo entiende.'},
+ serpiente:{first:'Sssss... El Colmillo me dejó la entrada. Nadie sube sin pasar por mí.',tries:n=>'Ssss... '+n+' veces te he visto reptar hasta aquí.',again:'Otra vez tu olor a humo en mi nido.',beat:'Me venciste una vez. Ahora sé cómo muerdes.',beatN:n=>n+' veces me has pasado. El Colmillo ya no confía en mí.',vet:n=>'Ssss... '+n+' cacerías. Tu fuego no se apaga.'},
+ anciano:{first:'Escucha, pequeño fuego. No queremos tu sangre: queremos que te vayas.',tries:n=>'Es la '+n+'ª vez que te lo pido. Vuelve a tu cueva.',again:'Has vuelto. Los viejos tenemos tiempo; tú no.',beat:'Ya me apartaste del camino. El Mamut no será tan paciente.',beatN:n=>n+' veces has cruzado mi círculo. Quizás el fuego sí sea tuyo.',vet:n=>n+' cacerías. Hasta el hielo se cansa de verte.'},
+ sacerdote:{first:'La brasa pide sacrificio. Hoy te toca a ti.',tries:n=>n+' veces has llegado a mi altar. Ninguna vez fue suficiente.',again:'Vuelves al altar. La brasa tiene hambre.',beat:'Me tumbaste, pero el fuego que robas nos pertenece.',beatN:n=>n+' veces. Cada derrota me acerca a tu fuego.',vet:n=>n+' cacerías compartiendo lo que deberías guardar.'}
+};
+function v19talk(f){
+  const T=V19TALK[f?.id];if(!T)return null;const g=v19log();
+  const tries=(g.tries[f.id]=(g.tries[f.id]||0)+1),beat=g.beat[f.id]||0;
+  if(beat>=2)return T.beatN(beat);
+  if(beat===1)return T.beat;
+  if(tries>=5)return T.tries(tries-1);
+  if(tries>=2)return S.runs>=12?T.vet(S.runs):T.again;
+  return T.first;
 }
 function startFight(ids,type){
   busy=true;const t=TERR[run.t],boss=type==='boss';
-  F={type,turn:0,block:S.lv.muro*3+(iv('craneo')?3+2*iv('craneo'):0),fury:iv('cuernos')+(TP('fu1')?1:0)+(TP('fu3')?1:0),weak:0,racha:0,energy:0,extraE:0,hitT:0,thorns:iv('oso')+(TP('fu2')?1:0),thornsT:0,keep:0,psn:0,pburn:0,sap:0,thief:0,trap:0,sharp:0,free:0,played:0,tired:0,
-    draw:shuffle(run.deck.map(c=>({...c}))),hand:[],disc:[],exh:[],t0:Date.now(),cur:0,env:boss?null:t.env,
+  // V19: el minijefe pelea como élite (botín y equipo de élite) pero se presenta como minijefe.
+  const mini=type==='mini';if(mini)type='el';
+  F={type,mini:mini?1:0,turn:0,block:S.lv.muro*3+(iv('craneo')?3+2*iv('craneo'):0),fury:iv('cuernos')+(TP('fu1')?1:0)+(TP('fu3')?1:0),weak:0,racha:0,energy:0,extraE:0,hitT:0,thorns:iv('oso')+(TP('fu2')?1:0),thornsT:0,keep:0,psn:0,pburn:0,sap:0,thief:0,trap:0,sharp:0,free:0,played:0,tired:0,
+    draw:shuffle(run.deck.map(c=>({...c}))),hand:[],disc:[],exh:[],stolen:[],t0:Date.now(),cur:0,env:boss?null:v19wxNow(),
     foes:ids.map((id,i)=>mkFoe(id,i,boss))};
   F.foes.forEach(foeDraw);
   prepareFight();
-  banner(boss?'¡JEFE!':type==='el'?'¡Élite!':'¡A pelear!',foeNames(ids)+(boss&&bossRule()?' · '+bossRule().n+': '+bossRule().short:''),boss?'red':'');
-  setTimeout(startTurn,400);
+  banner(boss?'¡JEFE!':mini?'¡MINIJEFE!':type==='el'?'¡Élite!':'¡A pelear!',foeNames(ids)+(boss&&bossRule()?' · '+bossRule().n+': '+bossRule().short:''),boss||mini?'red':'');
+  // V19: el jefe y el minijefe te hablan según lo que llevas (una línea, antes de tu primer turno).
+  const talk=(boss||mini)&&v19()?v19talk(foe()):null;
+  if(talk){setTimeout(()=>{if(F&&!F.turn)banner(foe().d.n,'«'+talk+'»','v19talk')},900);setTimeout(startTurn,3400)}else setTimeout(startTurn,400);
 }
 function prepareFight(){
   const t=TERR[run.t];$('v15rule').hidden=!tribal();
@@ -1408,9 +1828,9 @@ function layout(){
 const v18bossCam=()=>!L.lnd&&!!(F&&foe()?.d.boss);
 const v18pp=()=>v18bossCam()&&L.pp>=3?L.pp-.5:L.pp;
 const v18gap=()=>v18bossCam()?Math.max(12,L.free*.035):Math.max(28,L.free*.10);
-function foeScale(f){const a=DS(f.d.s),big=!L.lnd&&(f.d.boss?2:f.d.el?1:0),room=L.free-v18gap()-(L.H<720?214:226),
+function foeScale(f){const a=DS(v19spr(f.d)),big=!L.lnd&&(f.d.boss?2:f.d.el?1:0),room=L.free-v18gap()-(L.H<720?214:226),
  hw=DS(S.eq.arma&&ART['hero_'+S.eq.arma]?'hero_'+S.eq.arma:'hero')[0]*v18pp(),maxW=L.lnd?L.W*.24:Math.min(L.W*[.44,.5,.6][big],L.W-Math.max(12,L.W*.075)-hw-10),maxH=L.lnd?(L.H<510?Math.max(60,L.free-68):L.free*.68):big?Math.min(L.free*(big>1?.55:.44),room):L.free*.36;return Math.max(1.5,Math.min(9,Math.floor(Math.min(maxW/a[0],maxH/a[1])*2)/2))}
-function ecText(c){const p=[];if(c.a)p.push(`Daño ${c.a}${c.x?' ×'+c.x:''}`);if(c.b)p.push(`Bloqueo ${enemyBlock(c)}${c.keep?' que se queda':''}`);if(c.psn)p.push(`Veneno ${c.psn}`);if(c.brn)p.push(`Quema ${c.brn}`);if(c.wk)p.push(`Débil ${c.wk}`);if(c.fu)p.push(`+${c.fu} Furia`);if(c.heal)p.push(`Cura ${c.heal}`);if(c.chg)p.push('Su próximo ataque hace el doble');if(c.sap)p.push('Te quita 1 energía');if(c.thief)p.push(rebalanced()?'Robas 1 carta menos y baraja tu pila':'Te roba 1 carta');if(rebalanced()&&run.t>=1&&c===EC.fruta)p.push('Cubre la mano de lodo durante un turno');if(c.curse)p.push('Mete una Maldición en tu mazo');if(c.drain)p.push('Se cura lo que te quita');return p.join('. ')}
+function ecText(c){const p=[];if(c.a)p.push(`Daño ${c.a}${c.x?' ×'+c.x:''}`);if(c.b)p.push(`Bloqueo ${enemyBlock(c)}${c.keep?' que se queda':''}`);if(c.psn)p.push(`Veneno ${c.psn}`);if(c.brn)p.push(`Quema ${c.brn}`);if(c.wk)p.push(`Débil ${c.wk}`);if(c.fu)p.push(`+${c.fu} Furia`);if(c.heal)p.push(`Cura ${c.heal}`);if(c.chg)p.push('Su próximo ataque hace el doble');if(c.sap)p.push('Te quita 1 energía');if(c.thief)p.push(rebalanced()?'Robas 1 carta menos y baraja tu pila':'Te roba 1 carta');if(rebalanced()&&run.t>=1&&c===EC.fruta)p.push('Cubre la mano de lodo durante un turno');if(c.curse)p.push('Mete una Maldición en tu mazo');if(c.drain)p.push('Se cura lo que te quita');if(c.ice)p.push('Congela una carta de tu mano');if(c.burnCard)p.push('Quema una carta de tu mano');if(c.blind)p.push('Te cubre la mano un turno');if(c.self)p.push('Se hiere '+c.self);if(c.ulti)p.unshift('Golpe definitivo');return p.join('. ')}
 const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 function burst(at,icon,style){
   if(reduced()||!ART['i_'+icon]||!at)return;
@@ -1448,7 +1868,7 @@ function reportAction(before,icon,name){
   if(hit<0)results.push('−'+(-hit)+' vida');
   if(guard<0)results.push((-guard)+' bloqueado');
   if(block>0)results.push('+'+block+' bloqueo');
-  if(heal<0)results.push('Cansancio −'+(-heal));
+  if(heal<0)results.push((name==='Sangre por energía'?'Sangre −':'Cansancio −')+(-heal));
   if(heal>0)results.push('+'+heal+' vida');
   if(burn>0)results.push('Quema +'+burn);
   if(weak>0)results.push('Débil +'+weak);
@@ -1470,7 +1890,8 @@ function reportAction(before,icon,name){
 const moveArt={garr:'k_garrote',jgarr:'k_garrote',jdob:'k_doble',escudo:'k_cuero',jesc:'k_muralla',gritoE:'k_grito',maldE:'k_maldicion',curaE:'k_hierbas',vmord:'e_mord'};
 function enemyArt(c){
   const id=Object.keys(EC).find(k=>EC[k]===c);
-  return SRC(moveArt[id]||'e_'+id);
+  const ultimate={v19u_jefe:'ulti_jefe',v19u_mamut:'ulti_mamut',v19u_mamutL:'ulti_mamutL'}[id],exact=V19_WORLD_ART[ultimate]||'e_'+id;
+  return SRC(moveArt[id]||(ART[exact]?exact:V19_WORLD_FALLBACK[id]||exact));
 }
 
 function ecHTML(c,f,big){const tc={atk:'atk',def:'def',skl:'skl'}[c.t];let txt=ecText(c);if(c.a&&f)txt=txt.replace(/Daño \d+/,'Daño '+foeDmg(f,c.a));return `<div class="card ${tc} foec ${big?'big':''}"><div class="art" style="background-image:url(${enemyArt(c)})"></div><div class="fr"></div><span class="co">${ecCost(c)}</span><b style="--nf:${Math.min(.13,1.5/c.n.length)}">${rebalanced()&&run.t>=1&&c===EC.fruta?'Lanzar lodo':c.n}</b><small><span>${txt}</span></small></div>`}
@@ -1478,7 +1899,8 @@ function ecHTML(c,f,big){const tc={atk:'atk',def:'def',skl:'skl'}[c.t];let txt=e
 function intentHTML(f){
   if(f.hp<=0)return '';
   const fc=foeForecast(f);
-  const fx=[...new Set(fc.plan.flatMap(id=>{const c=EC[id];return [c.psn&&'veneno',c.brn&&'quema',c.wk&&'debil',c.fu&&'furia',c.chg&&'up',(c.sap||c.thief||c.curse||c===EC.fruta)&&'skull'].filter(Boolean)}))].slice(0,2);
+  if(f.ulti&&EC[fc.plan[0]]?.ulti)return v19ultiHTML(f,fc);
+  const fx=[...new Set(fc.plan.flatMap(id=>{const c=EC[id];return [(c.psn||(v19()&&f.d.kw==='veneno'&&c.a))&&'veneno',c.ice&&'wind',c.burnCard&&'quema',c.blind&&'eye',c.brn&&'quema',c.wk&&'debil',c.fu&&'furia',c.chg&&'up',(c.sap||c.thief||c.curse||c===EC.fruta)&&'skull'].filter(Boolean)}))].slice(0,2);
   const sum='<div class="v18sum">'+(fc.dmg?'<span class="v18a">'+ico('claw',1)+'<b>'+fc.dmg+'</b></span>':'')+(fc.blk?'<span class="v18b">'+ico('escudo',1)+'<b>'+fc.blk+'</b></span>':'')+fx.map(k=>'<span class="v18fx">'+ico(k,1)+'</span>').join('')+(fc.n?'<span class="v18n">'+fc.n+(fc.n===1?' carta':' cartas')+'</span>':'<span class="v18z">Junta energía</span>')+'</div>';
   const face=f.seen&&fc.n?ecHTML(EC[fc.plan[0]],f):'';
   const backs=fc.plan.slice(face?1:0).map((id,i)=>'<div class="bk '+EC[id].t+'" style="--k:'+i+'"></div>').join('');
@@ -1486,20 +1908,20 @@ function intentHTML(f){
 }
 function drawFoe(enter){
   const f=foe();if(!f)return;
-  if(f.d.boss)$('fterr').textContent=TERR[run.t].n+' · Fase '+f.phase+'/2';
-  const sc=foeScale(f),a=DS(f.d.s),w=a[0]*sc,h=a[1]*sc;
+  if(f.d.boss)$('fterr').textContent=(v19()?FACTION[run.t]:TERR[run.t].n)+' · Fase '+f.phase+'/2';
+  const sc=foeScale(f),a=DS(v19spr(f.d)),w=a[0]*sc,h=a[1]*sc;
   const el=$('foe'),gr=$('fground');el.classList.remove('die');
   const cx=L.lnd?L.W*.72:Math.min(L.W*.74,L.W-w/2-4),base=L.lnd?L.free-9:L.free-v18gap();
   el.style.left=(cx-w/2)+'px';el.style.top=(base-h)+'px';el.style.width=w+'px';
   gr.style.width=w*.94+'px';gr.style.height=Math.max(14,w*.18)+'px';gr.style.left=(cx-w*.47)+'px';gr.style.top=(base-Math.max(7,w*.09)-1)+'px';
   const tel=intentHTML(f);
   if(enter)v18resetFx();
-  el.innerHTML=(f.hp>0?tel:'')+img(v18sprite(f),sc,'spr');v18applyFx();
+  el.innerHTML=(f.hp>0?tel:'')+img(v18sprite(f),sc,'spr',v19tint(f.d));v18applyFx();el.classList.toggle('v19charging',!!(f.ulti&&f.hp>0));
   if(enter)anim(el,'enter');
   const rest=F.foes.slice(F.cur+1).filter(x=>x.hp>0);
   const fi=$('foeinfo');
-  fi.innerHTML=`<div class="nm">${f.d.n}</div>${hpHTML(f,f.block,0)}<div class="fen">${Array.from({length:f.emax+2},(_,i)=>img('i_energiaR',1,i>=Math.min(f.emax+2,f.en+(F.enemyTurn?0:f.emax))?'off':'')).join('')}</div>${stHTML(f)}`;
-  const queue=$('foeQueue');if(queue){queue.hidden=!rest.length;queue.innerHTML=rest.length?'Próximos '+rest.map(x=>img(x.d.s,.75,'queuedFoe')).join(''):''}alignHealth();
+  fi.innerHTML=`<div class="nm">${f.d.n}</div>${v19kwHTML(f)}${hpHTML(f,f.block,0)}<div class="fen">${Array.from({length:f.emax+2},(_,i)=>img('i_energiaR',1,i>=Math.min(f.emax+2,f.en+(F.enemyTurn?0:f.emax))?'off':'')).join('')}</div>${stHTML(f)}`;
+  const queue=$('foeQueue');if(queue){queue.hidden=!rest.length;queue.innerHTML=rest.length?'Próximos '+rest.map(x=>img(v19spr(x.d),.75,'queuedFoe',v19tint(x.d))).join(''):''}alignHealth();
 }
 function hpHTML(o,blk,g){const hp=o===run?run.hp:o.hp,max=o===run?run.max:o.max;const pct=Math.max(0,hp/max*100);
   // V18: con GSAP la barra sigue un estado propio (trozo claro que se vacía, curación en verde) que sobrevive a los redibujos.
@@ -1518,7 +1940,7 @@ function drawPl(){
   gr.style.width=w*.92+'px';gr.style.height=w*.17+'px';gr.style.left=(left+w*.04)+'px';gr.style.bottom=(bottom-w*.085)+'px';
   el.innerHTML=heroHTML(pp,'spr');v18applyFx();
   const pi=$('plinfo');
-  pi.innerHTML=`<div class="nm">Tú</div>${hpHTML(run,F?F.block:0,1)}${F?stHTML({fury:F.fury,weak:F.weak,burn:F.pburn,psn:F.psn,th:F.thorns+F.thornsT,trap:F.trap,sharp:F.sharp}):''}`;alignHealth();
+  pi.innerHTML=`<div class="nm">Tú${v19totemHTML()}</div>${hpHTML(run,F?F.block:0,1)}${F?stHTML({fury:F.fury,weak:F.weak,burn:F.pburn,psn:F.psn,th:F.thorns+F.thornsT,trap:F.trap,sharp:F.sharp}):''}`;alignHealth();
 
   v18MentorFight();
 }
@@ -1607,8 +2029,8 @@ function refresh(){
   v15CombatBadge();const e=$('energy');e.innerHTML=`<span>${F.energy}</span>`;e.classList.toggle('zero',!F.energy);
   $('piles').innerHTML=`<button class="rb" id="pdraw" aria-label="Mazo">${ico('mazo',1.8)}<i>${F.draw.length}</i></button><span class="rb" id="pdisc" role="button" tabindex="0" aria-label="Descarte">${ico('descarte',1.8)}<i>${F.disc.length}</i></span>`;
   F.hand.forEach(c=>{if(c._el){const w=document.createElement('div');w.innerHTML=cardHTML(c,1);const inner=w.firstChild;c._el.innerHTML=inner.innerHTML;
-    c._el.setAttribute('aria-label',(F.blinded&&rebalanced()?'Carta cubierta':CARDS[c.id].n)+', coste '+costOf(c)+', '+inner.querySelector('small').textContent+', '+outlook(c));
-    c._el.setAttribute('aria-disabled',String(costOf(c)>F.energy));const sel=c._el.classList.contains('sel');c._el.className=inner.className+(costOf(c)>F.energy?' no':' ok')+(sel?' sel':'')}});
+    c._el.setAttribute('aria-label',(F.blinded&&rebalanced()?'Carta cubierta':CARDS[c.id].n)+', coste '+costNow(c)+(c.frozen?', congelada':'')+', '+inner.querySelector('small').textContent+', '+outlook(c));
+    c._el.setAttribute('aria-disabled',String(costOf(c)>F.energy));const sel=c._el.classList.contains('sel');c._el.className=inner.className+(costOf(c)>F.energy?' no':' ok')+(sel?' sel':'')+(c.frozen?' v19ice':'')}});
   $('endt').classList.toggle('ready',!playable().length&&!skillReady());
   const eb=$('eat');eb.innerHTML=`${ico("meat",1.8)}<i>${S.jerky}</i>`;eb.disabled=!S.jerky||run.hp>=run.max;
   const r=$('racha'),bonus=modern()?Math.min(3,F.racha):F.racha;r.classList.toggle('on',bonus>0||(tribal()&&F.played>0&&F.energy>0));r.innerHTML=(bonus>=3?`¡Racha +${bonus}!`:`Racha +${bonus}`)+(tribal()?'<small>'+(bonus>=3?'Máximo':'Otro tipo: +1')+'</small>':'');
@@ -1657,19 +2079,31 @@ const V18P={hp:new WeakMap(),loop:0,foe:{x:0,r:0,sx:1,sy:1,y:0,o:1,white:0,frame
 // Ganchos para arte nuevo: si existen en ART, se usan como cuadro de golpe o de ataque (p. ej. 'lobo_golpe', 'lobo_ataque', 'hero_golpe').
 // Los sprites alternos que ya hay (loboB, jabaliF, osoB...) son rivales distintos (otro color y otro bicho), no cuadros del mismo: no se mezclan.
 const V18FRAME={hit:'_golpe',atk:'_ataque'};
-function v18sprite(f){const k=V18P.foe.frame,n=k&&f.d.s+V18FRAME[k];return n&&ART[n]?n:f.d.s}
+const V19_HERO_POSES={guard:['hero-cubrirse-1','hero-cubrirse-2'],heal:['hero-curar-1','hero-curar-2','hero-curar-3']};
+function v19HeroPose(kind,cardId){
+ // Los fotogramas tienen piel y arma base; con equipo visual distinto se mantiene el sprite original.
+ if((S.eq.arma&&S.eq.arma!=='garrote')||S.eq.cuerpo||S.eq.cabeza||S.eq.collar)return [];
+ return (kind==='guard'&&cardId==='cuero'||kind==='heal'&&cardId==='asado')?V19_HERO_POSES[kind]:[];
+}
+function v19HeroPoseSrc(frame){return frame&&Object.values(V19_HERO_POSES).some(a=>a.includes(frame))?'art/v19/'+frame+'.webp':null}
+let v19PosePreload=null;function v19PreloadPoses(){if(v19PosePreload||typeof Image==='undefined')return;v19PosePreload=Object.values(V19_HERO_POSES).flat().map(n=>{const im=new Image();im.src=v19HeroPoseSrc(n);return im})}
+
+function v18sprite(f){const k=V18P.foe.frame,b=v19spr(f.d),n=k&&b+V18FRAME[k];return n&&ART[n]?n:b}
 // Aplica el estado de animación a los sprites que estén en pantalla ahora mismo.
 function v18applyFx(){
  const fs=$('foe')?.querySelector('.spr'),f=V18P.foe;
  if(fs){fs.style.translate=f.x||f.y?f.x.toFixed(1)+'px '+f.y.toFixed(1)+'px':'';fs.style.rotate=f.r?f.r.toFixed(2)+'deg':'';fs.style.scale=f.sx!==1||f.sy!==1?f.sx.toFixed(3)+' '+f.sy.toFixed(3):'';fs.style.opacity=f.o<1?String(f.o):'';fs.classList.toggle('v18white',f.white>v18now());
-  fs.style.transformOrigin='50% 100%';if(f.gray)fs.style.filter='grayscale('+f.gray.toFixed(2)+') brightness('+(1-f.gray*.4).toFixed(2)+')';else if(fs.style.filter)fs.style.filter=''}
+  fs.style.transformOrigin='50% 100%';const tint=foe()?v19tint(foe().d).replace(/^filter:/,''):'';fs.style.filter=[tint,f.gray?'grayscale('+f.gray.toFixed(2)+') brightness('+(1-f.gray*.4).toFixed(2)+')':''].filter(Boolean).join(' ')}
  const ph=$('pl'),p=V18P.pl;
- if(ph){ph.style.translate=p.x||p.y?p.x.toFixed(1)+'px '+p.y.toFixed(1)+'px':'';ph.style.rotate=p.r?p.r.toFixed(2)+'deg':'';ph.style.scale=p.sx!==1||p.sy!==1?p.sx.toFixed(3)+' '+p.sy.toFixed(3):'';ph.style.transformOrigin='50% 100%';ph.style.filter=p.glow||''}
+ if(ph){ph.style.translate=p.x||p.y?p.x.toFixed(1)+'px '+p.y.toFixed(1)+'px':'';ph.style.rotate=p.r?p.r.toFixed(2)+'deg':'';ph.style.scale=p.sx!==1||p.sy!==1?p.sx.toFixed(3)+' '+p.sy.toFixed(3):'';ph.style.transformOrigin='50% 100%';ph.style.filter=p.glow||'';
+  const base=ph.querySelector('.hero.spr img:first-child');if(base){const wb=S.eq.arma&&ART['hero_'+S.eq.arma]?'hero_'+S.eq.arma:'hero',path=v19HeroPoseSrc(p.frame)||SRC(wb);if(base.getAttribute('src')!==path)base.setAttribute('src',path)}
+ }
 }
 function v18resetFx(){const g=GS();if(g){g.killTweensOf(V18P.foe);g.killTweensOf(V18P.pl)}Object.assign(V18P.foe,{x:0,r:0,sx:1,sy:1,y:0,o:1,white:0,frame:'',gray:0});Object.assign(V18P.pl,{x:0,y:0,r:0,sx:1,sy:1,glow:'',frame:''});v18applyFx()}
 // --- Acciones del héroe al jugar una carta (con transformaciones del sprite que ya hay).
-function v18heroAct(kind){
- const g=GS();if(!g||!$('pl'))return;const p=V18P.pl,u=v18applyFx,dist=Math.min(70,L.W*.13);g.killTweensOf(p);Object.assign(p,{x:0,y:0,r:0,sx:1,sy:1,glow:''});
+function v18heroAct(kind,cardId){
+ v19PreloadPoses();
+ const g=GS();if(!g||!$('pl'))return;const p=V18P.pl,u=v18applyFx,dist=Math.min(70,L.W*.13);g.killTweensOf(p);const poses=v19HeroPose(kind,cardId);Object.assign(p,{x:0,y:0,r:0,sx:1,sy:1,glow:'',frame:''});
  const tl=g.timeline({onUpdate:u,onComplete:()=>{Object.assign(p,{x:0,y:0,r:0,sx:1,sy:1,glow:'',frame:''});u()}});
  if(kind==='atk'){// Se lanza: se echa atrás, embiste justo cuando la carta llega y vuelve a su sitio.
   tl.to(p,{x:-9,r:-7,sx:.96,sy:1.03,duration:.11,ease:'power2.out'})
@@ -1681,13 +2115,13 @@ function v18heroAct(kind){
    .to(p,{x:14,r:11,sx:1.04,sy:.97,duration:.09,ease:'power3.in'})
    .to(p,{x:0,r:0,sx:1,sy:1,duration:.34,ease:'back.out(2)'});
  }else if(kind==='guard'){// Se cubre: se agacha y aguanta con un brillo azul.
-  tl.to(p,{sy:.9,sx:1.06,x:-4,duration:.12,ease:'power2.out',onStart:()=>{p.glow='drop-shadow(0 0 7px #3ab0ff) brightness(1.08)'}})
-   .to(p,{duration:.26})
-   .to(p,{sy:1,sx:1,x:0,duration:.3,ease:'back.out(2.2)',onComplete:()=>{p.glow=''}});
+  tl.to(p,{sy:.9,sx:1.06,x:-4,duration:.12,ease:'power2.out',onStart:()=>{p.frame=poses[0]||'';p.glow='drop-shadow(0 0 7px #3ab0ff) brightness(1.08)'}})
+   .to(p,{duration:.26,onStart:()=>{p.frame=poses[1]||''}})
+   .to(p,{sy:1,sx:1,x:0,duration:.3,ease:'back.out(2.2)',onStart:()=>{p.frame=''},onComplete:()=>{p.glow=''}});
  }else if(kind==='heal'){// Se recupera: se estira con brillo verde y suben chispas.
-  tl.to(p,{sy:1.06,sx:.97,y:-3,duration:.18,ease:'power2.out',onStart:()=>{p.glow='drop-shadow(0 0 8px #7dff4a) brightness(1.12)';v18leaves($('pl'))}})
-   .to(p,{duration:.22})
-   .to(p,{sy:1,sx:1,y:0,duration:.34,ease:'power2.inOut',onComplete:()=>{p.glow=''}});
+  tl.to(p,{sy:1.06,sx:.97,y:-3,duration:.18,ease:'power2.out',onStart:()=>{p.frame=poses[0]||'';p.glow='drop-shadow(0 0 8px #7dff4a) brightness(1.12)';v18leaves($('pl'))}})
+   .to(p,{duration:.22,onStart:()=>{p.frame=poses[1]||''}})
+   .to(p,{sy:1,sx:1,y:0,duration:.34,ease:'power2.inOut',onStart:()=>{p.frame=poses[2]||''},onComplete:()=>{p.glow=''}});
  }else{// Técnica: un salto corto.
   tl.to(p,{y:-14,sy:1.05,sx:.96,duration:.14,ease:'power2.out'}).to(p,{y:0,sy:.95,sx:1.04,duration:.12,ease:'power2.in'}).to(p,{sy:1,sx:1,duration:.2,ease:'back.out(3)'});
  }
@@ -1709,7 +2143,7 @@ function v18foeHit(n,blocked){
 }
 // El héroe golpeado: retrocede (o se cubre si su Bloqueo aguantó el golpe).
 function v18heroHit(n,blocked){
- const g=GS();if(!g)return;const p=V18P.pl,k=Math.min(1,.4+n/14);g.killTweensOf(p);
+ const g=GS();if(!g)return;const p=V18P.pl,k=Math.min(1,.4+n/14);g.killTweensOf(p);p.frame='';
  if(blocked&&!n){Object.assign(p,{sy:.9,sx:1.06,x:-5,glow:'drop-shadow(0 0 7px #3ab0ff)'})}else Object.assign(p,{x:-(10+14*k),sx:1+.08*k,sy:1-.1*k,r:-4*k,glow:'brightness(1.6) saturate(.5)'});
  v18applyFx();g.delayedCall(.07,()=>{if(!blocked||n)p.glow=''});
  g.to(p,{x:0,sx:1,sy:1,r:0,duration:.5,ease:'elastic.out(1,.45)',onUpdate:v18applyFx,onComplete:()=>{p.glow='';v18applyFx()}});
@@ -1774,10 +2208,10 @@ function drawOne(){
   if(!F.draw.length){if(!F.disc.length)return null;F.tired++;const loss=Math.min(F.tired,Math.max(0,run.hp-1));run.hp=Math.max(1,run.hp-loss);banner('Cansancio',`Se acabó tu mazo: barajas el descarte y pierdes ${loss} de vida`,'red');F.draw=shuffle(F.disc);F.disc=[]}
   return F.draw.pop();
 }
-function deal(n){
+function deal(n,fromTag){
   let k=0,extra=0;const g=GS(),fresh=[];
   for(let i=0;i<n;i++){
-    if(F.hand.length>=(quickBalance()?8:10))break;const tired=F.tired,c=drawOne();if(!c)break;F.hand.push(c);
+    if(F.hand.length>=(quickBalance()?8:10))break;const tired=F.tired;let c;if(fromTag){const hit=F.draw.findLastIndex(x=>cardTags(x.id).includes(fromTag));if(hit<0)break;c=F.draw.splice(hit,1)[0]}else c=drawOne();if(!c)break;F.hand.push(c);
     if(g&&F.tired>tired){shuffleVisual($('pdraw'));extra=.9}
     const w=document.createElement('div');w.innerHTML=cardHTML(c,1);const el=w.firstChild;c._el=el;el.tabIndex=0;el.setAttribute('role','button');el.remove=v18cardRemove;
     el.style.opacity='0';$('hand').appendChild(el);if(g){fresh.push({el,extra});continue}const hand=$('hand').getBoundingClientRect(),pile=$('pdraw')?.getBoundingClientRect()||{left:L.W*.12,top:L.H-L.handH,width:36,height:36};
@@ -1787,7 +2221,7 @@ function deal(n){
   v18deal(fresh);
 }
 // Climas que pegan cada 3 turnos: se avisan el turno anterior.
-function weatherSoon(){return F&&['viento','ventisca','ceniza'].includes(F.env)&&(F.turn+1)%3===0?ENV[F.env]:null}
+function weatherSoon(){return F&&['viento','ventisca','ceniza','lluvia','tormenta','helada','aurora','v19erup','calor'].includes(F.env)&&(F.turn+1)%3===0?ENV[F.env]:null}
 function envTick(who){
   const e=F.env;if(!e)return;const every3=F.turn%3===0;const p=$('pl'),fe=$('foe'),f=foe();
   if(who==='p'&&e==='viento'&&every3){deal(1);banner('Viento del bosque','Robas 1 carta más')}
@@ -1796,6 +2230,15 @@ function envTick(who){
   if(who==='e'&&e==='tambores'){f.fury++;pop(fe,'+1 Furia','#ff8c1a')}
   if(who==='p'&&e==='avalancha'){run.hp=Math.max(1,run.hp-3);hitFoe(f,3,1);pop(p,'-3','#9ae0ff');sparks(p,'#e8f4ff',8)}
   if(who==='p'&&e==='erupcion'){F.pburn+=2;f.burn+=2;sparks(fe,'#ff8c1a',8)}
+  // V19: clima de tramo.
+  if(who==='p'&&every3&&F.turn){
+   if(e==='lluvia'){const had=F.pburn+f.burn;F.pburn=0;f.burn=0;banner('Lluvia',had?'Se apaga toda la Quema':'La lluvia no encuentra fuego');sparks(p,'#7ac8ff',10);sparks(fe,'#7ac8ff',10)}
+   if(e==='tormenta'){run.hp=Math.max(1,run.hp-4);hitFoe(f,4,1);pop(p,'-4','#fff27a');flash('#fff');banner('Tormenta','Un rayo os da a los dos · 4 de daño','red')}
+   if(e==='helada'){v19freeze(1);f.block=0;banner('Helada','Se congela una carta tuya · el rival pierde su Bloqueo')}
+   if(e==='aurora'){run.hp=Math.min(run.max,run.hp+5);f.hp=Math.min(f.max,f.hp+5);pop(p,'+5','#4ee07a');pop(fe,'+5','#4ee07a');banner('Aurora','Los dos curan 5')}
+   if(e==='v19erup'){run.hp=Math.max(1,run.hp-3);hitFoe(f,3,1);F.pburn+=2;f.burn+=2;sparks(p,'#ff8c1a',12);banner('Erupción','Roca ardiente · 3 de daño y Quema 2','red')}
+   if(e==='calor'){F.fury++;f.fury++;pop(p,'+1 Furia','#ff8c1a');pop(fe,'+1 Furia','#ff8c1a');banner('Calor','Los dos ganan 1 de Furia')}
+  }
 }
 async function startTurn(){
   if(!F)return;
@@ -2114,19 +2557,19 @@ function v18cardRemove(){if(GS()&&F&&this.isConnected&&!this._v18done&&!F.hand.s
 function vfxSpark(at,key){if(reduced()||!at)return;const r=at.getBoundingClientRect();const p=document.createElement('img');p.className='vfxSpark '+key;p.src=SRC('vfx_'+key);p.alt='';p.setAttribute('aria-hidden','true');p.style.left=(r.left+r.width*.5)+'px';p.style.top=(r.top+r.height*.48)+'px';p.style.setProperty('--vfxSize',Math.min(142,Math.max(68,r.width*.9))+'px');$('fx').appendChild(p);setTimeout(()=>p.remove(),420)}
 function hitFoe(f,amt,pierce){
   const el=$('foe');let a=amt,b=0;if(f.block&&!pierce){b=Math.min(f.block,a);f.block-=b;a-=b}
-  if(rebalanced())a=Math.min(Math.max(0,f.hp),a);f.hp-=a;vfxSpark(el,a?(amt>=12?'impact':'slash'):'shield');if(GS())v18blocked('foe',b&&a?b:0,b&&!f.block&&a>0);else anim(el.querySelector('.spr'),'hit');pop(el,a?'-'+a:'Bloqueó',a?'#ff5a5a':'#3ab0ff');sparks(el,a?'#ffd93d':'#3ab0ff',a>=12?16:9);
+  if(rebalanced())a=Math.min(Math.max(0,f.hp),a);f.hp-=a;if(a>0&&!pierce)v19spikes(f);vfxSpark(el,a?(amt>=12?'impact':'slash'):'shield');if(GS())v18blocked('foe',b&&a?b:0,b&&!f.block&&a>0);else anim(el.querySelector('.spr'),'hit');pop(el,a?'-'+a:'Bloqueó',a?'#ff5a5a':'#3ab0ff');sparks(el,a?'#ffd93d':'#3ab0ff',a>=12?16:9);
   if(amt>=14){sfx.big();anim($('fight'),'shake');flash('#fff');hitstop(90)}else{sfx.hit();if(a)hitstop(45)}
   if(f.hp<0)f.hp=0;
 }
 async function checkPhase(f){
   const p=f.d.p2;if(!p||f.phase>1||f.hp<=0||f.hp>f.max*p.at)return;
-  f.phase=2;f.emax++;f.deck.push(...p.add);shuffle(f.deck);F.env=p.env;drawEnv();banner(p.txt,ENV[p.env].n+': '+ENV[p.env].d,'red');anim($('fight'),'shake');flash('#ff3d4a');await wait(480);
+  f.phase=2;f.emax++;f.deck.push(...p.add);shuffle(f.deck);F.env=p.env;drawEnv();if(v19()&&ULTI[f.id])f.ultiT=Math.max(f.ultiT||0,1);banner(p.txt,ENV[p.env].n+': '+ENV[p.env].d,'red');anim($('fight'),'shake');flash('#ff3d4a');await wait(480);
 }
 async function foeDown(){
-  const el=$('foe');
+  const el=$('foe');v19down(foe());
   if(GS())await v18finisher(F.cur+1>=F.foes.length);
   else{sparks(el,'#ff3d4a',18);sparks(el,'#ffd93d',12);el.classList.add('die');sfx.big();flash('#fff');await wait(310)}
-  if(F.cur+1<F.foes.length){F.cur++;drawFoe(true);sfx.card();banner('¡Otro más!',foe().d.n);await wait(220);return false}
+  if(F.cur+1<F.foes.length){const prev=foe();F.cur++;drawFoe(true);sfx.card();banner('¡Otro más!',foe().d.n);v19pack(prev,foe());await wait(220);return false}
   return true;
 }
 let hold,held=false,lastTouch=-Infinity,gesture=null,raised=null;
@@ -2138,6 +2581,7 @@ function hidePreview(){
   $('peek').className='';
 }
 function outlook(c){
+  if(c.frozen)return 'Congelada · no se puede jugar en este turno';
   if(F.blinded&&rebalanced())return costOf(c)>F.energy?'Falta energía':'Lodo · solo conoces el coste. Se limpia el siguiente turno.';
   const d=CARDS[c.id],v=cardValues(c),f=foe(),left=F.energy-costOf(c);
   if(left<0)return 'Falta energía · '+(-left);
@@ -2322,10 +2766,10 @@ async function playHandCard(el){
   if(cost>F.energy){anim(el,'shake');anim($('energy'),'no');sfx.no();return}
   busy=true;clearTimeout(F._auto);F.energy-=cost;if(F.free&&costNow(c)>0)F.free=0;if(costNow(c)<baseCost(c))F.keptUsed=1;sfx.card();
   F.hand.splice(i,1);el.style.visibility='hidden';layHand();const before=combatState();
-  const tgt=d.t==='atk'||['incendio','brasa','avivar'].includes(c.id)?$('foe'):$('pl');
+  const tgt=d.t==='atk'||d.ft||['incendio','brasa','avivar'].includes(c.id)?$('foe'):$('pl');
   const p=$('pl'),gs=GS();el._v18done=1;
   // V18: cada carta con su gesto: ataque (se lanza), lanzamiento, Bloqueo (se cubre), curación (brillo verde), técnica (salto).
-  if(gs){const k=v18cardAct(c);gs.delayedCall(k==='atk'?.08:k==='throw'?0:.2,()=>v18heroAct(k))}
+  if(gs){const k=v18cardAct(c);gs.delayedCall(k==='atk'?.08:k==='throw'?0:.2,()=>v18heroAct(k,c.id))}
   await flyCard(el,tgt,{atk:d.t==='atk',exh:!!d.ex});el.remove();c._el=null;
   const f=foe();
   if(d.t==='atk'){
@@ -2348,6 +2792,7 @@ async function playHandCard(el){
     if(c.id==='pintura'){F.racha+=tribal()?v[0]:v[0]-1;deal(v[1])}
     if(c.id==='maldicion'){pop(p,'Maldición fuera','#c45aff')}
   }
+  if(c.id.startsWith('v19'))v19play(c,v,f,p,before);
   reportAction(before,d.ic,d.n);
   rachaAfter(c,f);
   (d.ex?F.exh:F.disc).push(c);
@@ -2357,6 +2802,20 @@ async function playHandCard(el){
   if(f.hp<=0){const done=await foeDown();if(done)return winFight();refresh()}
   busy=false;checkpoint('fight');checkAuto();
 }
+// ==== V19 cartas: reglas de las cartas nuevas ====
+// Se aplican después del efecto genérico de su tipo (el Bloqueo de Paso atrás ya lo da la defensa).
+function v19play(c,v,f,p,before){
+  const id=c.id,after=F.lastT==='atk';
+  if(id==='v19cicuta'&&f.hp>0){const n=v[1]+(after?v[2]:0);f.psn=(f.psn||0)+n;pop($('foe'),'Veneno '+n,TAGS.veneno.c);sparks($('foe'),TAGS.veneno.c,10);sfx.poison();drawFoe()}
+  if(id==='v19paso'&&after)deal(v[1]);
+  if(id==='v19vaciar'){if(!F.hand.length){F.block+=v[0];sfx.block();pop(p,'+'+v[0],'#3ab0ff');deal(v[1])}else pop(p,'Aún quedan cartas','#c9b49a')}
+  if(id==='v19caldo'){const old=run.hp;run.hp=Math.min(run.max,run.hp+v[0]);F.block+=v[1];sfx.heal();pop(p,'+'+(run.hp-old),'#4ee07a');sparks(p,'#4ee07a',8)}
+  if(id==='v19sangre'){const loss=Math.min(v[0],run.hp-1);run.hp-=loss;F.energy+=v[1];pop(p,'−'+loss+' vida · +'+v[1]+' energía','#ff5a78');sparks(p,'#ff3d4a',8);drawPl()}
+  if(id==='v19huellas')deal(v[0]);
+  if(id==='v19rastrear'){const t=v19mainTag();pop(p,'Rastreas: '+TAGS[t].n,TAGS[t].c);deal(v[0],t)}
+  if(id==='v19congelar'&&f.hp>0){f.en=Math.max(1-f.emax,(f.en||0)-v[0]);pop($('foe'),'¡Congelado! −'+v[0]+' energía','#9ae0ff');sparks($('foe'),'#cfefff',12);drawFoe()}
+  if(id==='v19quemar'&&f.hp>0){const q=foeQ(f);if(!q.length){const x=foeTake(f);if(x)q.push(x)}const gone=q.shift();if(gone){(f.exh??=[]).push(gone);if(!q.length){const x=foeTake(f);if(x)q.push(x)}f.next=q[0]||null;pop($('foe'),'Quemada: '+EC[gone].n,'#ff8a2a')}f.burn+=v[0];lawBurn(v[0]);vfxSpark($('foe'),'fire');sparks($('foe'),'#ff8c1a',14);drawFoe()}
+}
 async function discardHand(){
   const els=F.hand.map(c=>c._el).filter(Boolean);els.forEach(el=>el._v18done=1);
   if(GS()&&els.length){els.forEach((el,i)=>{v18toDiscard(el,i*.04);el.style.visibility='hidden'});F.disc.push(...F.hand.map(c=>{c._el=null;return c}));F.hand=[];await wait(150+els.length*40);els.forEach(el=>el.remove());return}
@@ -2364,15 +2823,17 @@ async function discardHand(){
   F.disc.push(...F.hand.map(c=>{c._el=null;return c}));F.hand=[];await wait(140);els.forEach(el=>el.remove());
 }
 async function foePlay(f,cid,c,p,el){
+  if(c.ulti){f.ulti=0;banner('¡'+c.n+'!','Golpe definitivo','red v19ultiB');anim($('fight'),'shake');flash('#ff3d4a');$('foe').classList.remove('v19charging');await wait(420)}
   if(c.a){
     const hits=c.x||1,dm=foeDmg(f,c.a);
     for(let h=0;h<hits;h++){
-      anim(el,'lungeD');if(ART[f.d.s+V18FRAME.atk]){V18P.foe.frame='atk';drawFoe();setTimeout(()=>{if(V18P.foe.frame==='atk'){V18P.foe.frame='';F&&drawFoe()}},260)}await wait(70);
+      anim(el,'lungeD');if(ART[v19spr(f.d)+V18FRAME.atk]){V18P.foe.frame='atk';drawFoe();setTimeout(()=>{if(V18P.foe.frame==='atk'){V18P.foe.frame='';F&&drawFoe()}},260)}await wait(70);
       if(F.trap){pop(p,'¡Trampa!','#3ab0ff');hitFoe(f,F.trap,1);F.trap=0;drawFoe();if(f.hp<=0)break;continue}
       F._took=(F._took||0)+dm;let a=dm,b=0;if(F.block){b=Math.min(F.block,a);F.block-=b;a-=b}vfxSpark(p,a?'impact':'shield');
       run.hp-=a;if(GS()){v18blocked('pl',b,b&&!F.block&&a>0);if(a)pop(p,'-'+a,'#ff5a5a');else v18heroHit(0,1)}else{anim(p.querySelector('.spr'),'hit');pop(p,a?'-'+a:'Bloqueado',a?'#ff5a5a':'#3ab0ff')}sparks(p,a?'#ff3d4a':'#3ab0ff',a?12:8);a?sfx.hurt():sfx.block();
       if(a>=10){anim($('fight'),'shake');flash('#ff3d4a')}
       if(c.drain&&a){f.hp=Math.min(f.max,f.hp+a);pop(el,'+'+a,'#4ee07a')}
+      if(a&&v19()&&f.d.kw==='veneno'){F.psn+=f.d.kv;pop(p,'Veneno '+F.psn,'#7dff4a')}
       const th=F.thorns+F.thornsT;if(th&&run.hp>0){await wait(50);hitFoe(f,th,1);drawFoe();if(f.hp<=0)break}
       drawPl();if(run.hp<=0)break;if(hits>1)await wait(95);
     }
@@ -2390,8 +2851,12 @@ async function foePlay(f,cid,c,p,el){
     if(c.thief){F.thief=1;if(rebalanced()){F.draw=shuffle(F.draw);F.disc=shuffle(F.disc);shuffleVisual($('pdraw'));pop(p,'Barajado · −1 carta','#ffd93d')}else pop(p,'Te roba 1 carta','#ffd93d')}
     if(rebalanced()&&run.t>=1&&cid==='fruta'){F.mudPending=1;pop(p,'¡Lodo!','#ffd6a3');shuffleVisual($('hand'),'mud_card')}
     if(c.curse){run.deck.push(mkCard('maldicion'));F.disc.push(mkCard('maldicion'));pop(p,'¡Maldición!','#c45aff');sfx.poison()}
+    if(c.ice)v19freeze(1);
+    if(c.burnCard)v19takeCard('burn');
+    if(c.blind){F.mudPending=1;pop(p,'¡Ceniza en los ojos!','#ffd6a3');shuffleVisual($('hand'),'mud_card')}
+    if(c.self){f.hp=Math.max(1,f.hp-c.self);pop(el,'-'+c.self,'#ff5a5a')}
     if(f.weak)f.weak--;
-    f.disc.push(cid);
+    if(!c.ulti)f.disc.push(cid);
   }
 }
 async function showEnemyCard(c,f){if(GS()){await v18enemyCard(c,f);$('elast').innerHTML=`Jugó: <b>${c.n}</b>`;return}const ec=$('ecard');ec.innerHTML=ecHTML(c,f,1);ec.className='ecard on';sfx.flip();await wait(290);ec.className='ecard go';await wait(90);ec.className='ecard';$('elast').innerHTML=`Jugó: <b>${c.n}</b>`}
@@ -2401,13 +2866,15 @@ $('endt').onclick=async()=>{
   hidePreview();$('skill').disabled=true;if(!tribal())await discardHand();if(F.weak)F.weak--;refresh();$('skill').disabled=true;
   banner('Turno rival','','mini');await wait(160);
   const p=$('pl'),f=foe(),el=$('foe');
-  if(!f.keep)f.block=0;f.keep=0;envTick('e');
+  if(!f.keep)f.block=0;f.keep=0;envTick('e');v19foeStart(f);
   if(f.burn){hitFoe(f,f.burn,1);if(!mentorIs('chaman'))f.burn--;drawFoe();await wait(150);if(f.hp<=0){const done=await foeDown();if(done)return winFight();await wait(80);return startTurn()}}
+  // V19 cartas: el Veneno del rival (Dardo de cicuta) pega al empezar su turno, atraviesa el Bloqueo y baja en uno.
+  if(f.psn&&f.hp>0){hitFoe(f,f.psn,1);pop(el,'Veneno −'+f.psn,'#b4ff3c');f.psn--;drawFoe();await wait(150);if(f.hp<=0){const done=await foeDown();if(done)return winFight();await wait(80);return startTurn()}}
   F.lastExchange='';f.en=foeTurnEnergy(f);F.enemyTurn=true;f.plays=0;let plays=0;
   const plan=foePlan(f);
   for(const cid of plan){
     if(f.hp<=0||run.hp<=0)break;
-    const c=EC[cid];f.en-=ecCost(c);plays++;f.plays=plays;foeQ(f).shift();drawFoe();
+    const c=EC[cid];f.en-=ecCost(c);plays++;f.plays=plays;if(!c.ulti)foeQ(f).shift();drawFoe();
     await showEnemyCard(c,f);const oldLife=run.hp,oldBlock=F.block;await foePlay(f,cid,c,p,el);drawFoe();drawPl();recordBlow(c,oldLife,oldBlock);
     if(plays>1)pop(el,'¡Combo x'+plays+'!','#ff3d4a');
     await checkPhase(f);await wait(85);
@@ -2415,8 +2882,9 @@ $('endt').onclick=async()=>{
   if(window.__tribuStats)window.__tribuStats.push({k:'turn',type:F.type,ann:F._ann||0,took:F._took||0,plays,annN:F._annN});
   F.enemyTurn=false;f.plays=0;foeDraw(f);
   if(!plays){pop(el,'Junta energía','#ffd93d');await wait(220)}
+  if(f.hp>0&&run.hp>0)await v19foeEnd(f);
   drawFoe();drawPl();
-  if(run.hp<=0){run.hp=0;drawPl();await wait(310);return loseFight()}
+  if(run.hp<=0){run.hp=0;drawPl();await wait(310);if(!await v19revive())return loseFight()}
   await checkPhase(f);
   if(f.hp<=0){const done=await foeDown();if(done)return winFight();await wait(150)}
   await wait(90);return startTurn();
@@ -2438,11 +2906,12 @@ function winFight(){
   const stash=F.type==='el'&&!huntedElite();
   if(stash){l.m+=CACHE;l.p+=CACHE}
   l.h+=rem;
-  addLoot(l);const heal=Math.min(run.max-run.hp,(S.lv.choza>=2?6:0)+(iv('ambar')?3+2*iv('ambar'):0)+(TP('su2')?4:0));if(heal)run.hp=Math.min(run.max,run.hp+heal);
-  const turns=F.turn, type=F.type;const it=type==='el'?((rebalanced()?Math.random()<.5:modern()||Math.random()<.5)?dropItem(rebalanced()?run.t:Math.min(2,run.t+1)):null):type==='boss'?dropItem(rebalanced()?run.t:2):null;
+  addLoot(l);const heal=Math.min(run.max-run.hp,(iv('ambar')?3+2*iv('ambar'):0)+(TP('su2')?4:0));if(heal)run.hp=Math.min(run.max,run.hp+heal);
+  const turns=F.turn, type=F.type;const beaten=v19()?F.foes.filter(f=>f.d.boss||f.d.mini).map(f=>f.id):[];const it=type==='el'?((rebalanced()?Math.random()<.5:modern()||Math.random()<.5)?dropItem(rebalanced()?run.t:Math.min(2,run.t+1)):null):type==='boss'?dropItem(rebalanced()?run.t:2):null;
   vfxSpark($('foe'),'reward');F.hand.forEach(c=>c._el&&c._el.remove());clearTimeout(F._auto);F=null;sfx.win();
   const head=`<div class="rewardEyebrow">CACERÍA · ETAPA ${run.step+1}</div>${themedTitle(type==='boss'?'jefe':'victoria')}<p class="fightStats">${turns} ${turns===1?'turno':'turnos'} · ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</p><div class="v14p-stage">Etapa ${run.step+1} · ${turns} ${turns===1?'turno':'turnos'} · ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</div>${fast?'<p class="tag">'+(tribal()?'¡Caza rápida! '+turns+' de '+fastLimit(type)+' turnos · Botín ×1.25':stash?"Botín de pelea ×"+(rebalanced()?"1.25":"1.5"):"¡Caza eficiente! Botín ×"+(rebalanced()?"1.25":"1.5"))+'</p>':''}${rem?'<p class="tag v18remateTag">¡Remate! +1 hueso</p>':''}<div class="lootLabel">BOTÍN RECOGIDO</div><div class="loot earned">${earnedLine(l)}</div>${stash?'<p class="stashNote">Reserva fija · +'+CACHE+' madera y +'+CACHE+' piedra</p>':''}${heal?`<p style="color:#4ee07a">Curas ${heal} de vida</p>`:''}`;
   const after=()=>{if(type==='boss'){const o=ov('<div class="rewardSummary bossSummary">'+head+'<button class="primaryAction" id="ok">Volver con la tribu <span>›</span></button></div>','win rewardFinish');o.onclick=e=>{if(e.target.closest('#ok'))endRun(true)};return}cardChoice(head,'win',nextStep)};
+  if(beaten.length){const g=v19log();beaten.forEach(id=>g.beat[id]=(g.beat[id]||0)+1)}
   checkpoint(type==='boss'?'boss':'reward');
   it?itemPop(it,after):after();
 }
@@ -2779,14 +3248,14 @@ pathsGuide.onclick=()=>{
 // Ayuda breve ligada a la decisión actual.
 function routeInfo(n){
   if(n.type==='boss'&&tribal())return bossRule().n+' · '+bossRule().d;
-  if(!['el','fight'].includes(n.type))return '';
+  if(!['el','mini','fight'].includes(n.type))return '';
   const hp=n.foes.reduce((sum,id)=>sum+foeMaxHP(FOES[id],false),0);
-  return hp+' ♥ · '+(n.type==='el'?eliteHint():FOES[n.foes[0]].k==='a'?'Carne':'Materiales');
+  return hp+' ♥ · '+(['el','mini'].includes(n.type)?eliteHint():FOES[n.foes[0]].k==='a'?'Carne':'Materiales');
 }
 function threat(n){
   if(!n.foes||n.type==='boss')return '';
   const deck=n.foes.flatMap(id=>FOES[id].d.map(cid=>EC[cid]));
-  const traits=[['psn','Veneno'],['curse','Maldición'],['thief','Robo y barajado'],['sap','Robo de energía'],['drain','Drenaje'],['brn','Quema'],['chg','Carga'],['heal','Curación'],['x','Golpes múltiples'],['fu','Furia'],['keep','Bloqueo duradero'],['b','Bloqueo']];
+  const traits=[['ice','Congelación'],['burnCard','Quema de carta'],['blind','Mano cubierta'],['psn','Veneno'],['curse','Maldición'],['thief','Robo y barajado'],['sap','Robo de energía'],['drain','Drenaje'],['brn','Quema'],['chg','Carga'],['heal','Curación'],['x','Golpes múltiples'],['fu','Furia'],['keep','Bloqueo duradero'],['b','Bloqueo']];
   const tags=traits.filter(([key])=>deck.some(c=>c[key])).map(([,name])=>name);
   if(n.foes.length>1)tags.unshift('Enemigos en fila');
   return '<br><span class="foeTag">'+(tags.slice(0,2).join(' · ')||'Ataque directo')+'</span>';
@@ -2794,7 +3263,7 @@ function threat(n){
 function pathOptions(){
   return run.map[run.step].map((n,i)=>{
     if(!reachable(run.step,i))return '';
-    const reward={fight:routeInfo(n),el:routeInfo(n),camp:run.hp===run.max?'Mejora o quita una carta':'Cura '+Math.min(run.max-run.hp,Math.round(run.max*.3))+' o modifica tu mazo',treasure:'Recursos y carta sin luchar',cave:'Decide en la cueva',boss:bossHint()};
+    const reward={fight:routeInfo(n),el:routeInfo(n),mini:routeInfo(n),camp:run.hp===run.max?'Mejora o quita una carta':'Cura '+Math.min(run.max-run.hp,Math.round(run.max*.3))+' o modifica tu mazo',treasure:'Recursos y carta sin luchar',cave:'Decide en la cueva',boss:bossHint()};
     const leads=n.next.map(k=>NODE[run.map[run.step+1][k].type][1]).join(' / ');
     return '<div>'+ico(NODE[n.type][0],1.8)+'<p><b>'+(n.foes?foeNames(n.foes):NODE[n.type][1])+'</b> · '+reward[n.type]+threat(n)+(leads?'<br>Después · '+leads:'')+'</p></div>';
   }).join('');
@@ -2838,6 +3307,8 @@ function showTactics(){
     row('energia',F.energy+' de energía','Cada carta indica su coste. La energía sobrante se pierde al pasar.')+
     row('eye',intention(),'Tendrá '+em+' de energía y juega hasta 3 cartas. El número rojo ya suma su Furia y su Carga.')+
     (law?row(law.ic,law.n,law.d):'')+
+    (v19()&&KW[f.d.kw]?row(KW[f.d.kw].ic,KW[f.d.kw].n,KW[f.d.kw].d(f.d.kv)):'')+
+    (v19()&&f.ulti?row('jefe','Golpe definitivo','Su próximo turno entero es '+EC[ULTI[f.id]].n+': '+foeForecast(f).dmg+' de daño. Junta Bloqueo o mátalo antes.'):v19()&&ULTI[f.id]?row('jefe','Golpe definitivo','Cada '+(f.phase>1?2:3)+' turnos prepara un golpe enorme y te avisa un turno antes.'):'')+
     (f.d.boss&&f.phase===1?row('jefe','Segunda fase',bossHint()):'')+
     row('escudo','Bloqueo','Tú '+F.block+' · Rival '+f.block+'. Se pierde al empezar el turno salvo si se conserva.')+
     row('racha','Racha +'+(modern()?Math.min(3,F.racha):F.racha),tribal()?'Sube 1 cada vez que juegas una carta de otro tipo que la anterior (ataque, defensa, habilidad). Suma a tus golpes de este turno. Máximo 3.':'Cada carta suma 1 a los golpes siguientes de este turno. Máximo 3 en las nuevas cacerías.')+

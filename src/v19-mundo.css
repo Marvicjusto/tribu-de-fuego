@@ -1,0 +1,45 @@
+/* V19 mundo — route and combat indicators, based on the existing wooden art.
+   No new image files; the missing illustrations use explicitly mapped temporary art. */
+body:not(.land) #map.v19-map .uxStageTitle{font-size:clamp(12px,3.65vw,17px);letter-spacing:-.35px}
+body:not(.land) #map.v19-map .uxMapProgress .v19cut{margin-right:3px}
+body:not(.land) #map.v19-map .uxMapProgress .v19mini{outline:1px solid #e8a44e}
+body:not(.land) #map.v19-map .uxMapProgress .v19boss{outline:1px solid #e8665a}
+body:not(.land) #map.v19-map #mapw.geoMap .geoNode.v19off,
+body:not(.land) #map.v19-map #mapw.geoMap .geoRoads path.v19off{opacity:.23}
+body:not(.land) #map.v19-map #mapw.geoMap .geoNode.mini .geoDisc::before{background:#e59a4a}
+body:not(.land) #map.v19-map .v19wx{display:flex;gap:3px;align-items:center;text-align:center;font:600 11px/1.12 var(--mapbody);font-style:normal;color:#dfdcba}
+body:not(.land) #map.v19-map .v19wx img{width:13px;height:13px;flex:none}
+body:not(.land) #map.v19-map .zoomedOut .v19wx{display:none}
+body:not(.land) #map.v19-map .v13ChoiceTitle.v19ChoiceTitle{background:none;font:700 clamp(10px,3.2vw,15px)/1.15 var(--mapfont)!important;color:#ffe4ab;text-shadow:0 2px #351e18;width:100%;height:auto;display:grid;place-items:center;text-align:center;margin:0}
+body:not(.land) #map.v19-map .v13Choices{grid-template-rows:20px 1fr}
+body:not(.land) #map.v19-map .v19node{display:flex;flex-wrap:wrap;gap:2px 4px;max-width:100%}
+body:not(.land) #map.v19-map .v19node i{display:inline-flex;align-items:center;gap:2px;font:600 clamp(9px,2.6vw,12px)/1.05 var(--mapbody);font-style:normal;white-space:nowrap}
+body:not(.land) #map.v19-map .v19node img{width:12px;height:12px;flex:none}
+body:not(.land) #map.v19-map .v19res{color:#ffe4b0}
+body:not(.land) #map.v19-map .v19tag{color:var(--tc,#ffe4b0)}
+body:not(.land) #map.v19-map .v13DestInfo{overflow:visible;gap:2px}
+body:not(.land) #map.v19-map .v13Dest{overflow:hidden;grid-template-columns:31% 1fr;padding:5px}
+body:not(.land) #map.v19-map .v13DestGrid.single .v13Dest{grid-template-columns:31% 1fr}
+body:not(.land) #map.v19-map #mhp:has(.v19totems)>img{width:23px!important;height:22px!important;margin-bottom:0}
+body:not(.land) #map.v19-map #mhp:has(.v19totems) .v13hpText{min-height:20px;padding:1px 4px}
+.v19totems{display:inline-flex;align-items:center;justify-content:center;gap:2px;vertical-align:middle}
+.v19totems .v19tot{width:auto!important;height:15px!important;max-width:16px;object-fit:contain;margin:0!important}
+.v19totems .v19tot.off{filter:grayscale(1) brightness(.6)!important;opacity:.55}
+body:not(.land) #map.v19-map #mhp .v19totems .v19tot{height:13px!important;width:auto!important;max-width:13px}
+body:not(.land) #fight #foeinfo .v19kw{display:flex;align-items:center;justify-content:center;gap:3px;max-width:100%;font:700 11px/1 var(--b);color:var(--kc,#ffe4b0)}
+body:not(.land) #fight #foeinfo .v19kw img{width:12px;height:12px;flex:none}
+body:not(.land) #fight #foeinfo .v19kw span{display:none} /* Full explanation is available in the rival details. */
+body:not(.land) #fight #foeinfo:has(.v19kw) .nm{max-width:100%;white-space:normal;text-align:center;font-size:clamp(12px,3.6vw,15px)}
+#fight #foe .v19ultiPlan .v19ultiTag{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;background:#502022;color:#ffd8bc;border:1px solid #dd6256;padding:2px 3px;font:800 8px/1 var(--b);z-index:4}
+#fight #foe .v19ultiPlan .v18stack .card{outline:2px solid #e75b4a;outline-offset:-2px}
+#fight #foe .v19ultiPlan .v19ultiN{color:#ff7d70}
+#fight #foe.v19charging .spr{outline:0}
+#fight #hand .card.v19ice .fr{outline:2px solid #9ae0ff;outline-offset:-3px}
+#fight #hand .card.v19ice .art{filter:saturate(.55) brightness(.85)}
+#fight #hand .card.v19ice::after{content:'CONGELADA';position:absolute;left:3%;right:3%;top:40%;z-index:8;text-align:center;color:#c9f1ff;background:#16364acc;font:800 9px/1.5 var(--b);pointer-events:none}
+#fight #hand .card.v19stolen,#fight #hand .card.v19burnt{animation:v19cardGone .43s ease-in forwards;pointer-events:none}
+#fight #hand .card.v19burnt{filter:sepia(1) saturate(3)}
+@keyframes v19cardGone{to{opacity:0;translate:0 -30px;scale:.75;}}
+.v19mend .row{display:flex;flex-direction:column;gap:8px}
+.v19mend .row .btn{width:100%;white-space:normal;min-height:44px}
+@media(prefers-reduced-motion:reduce){#fight #hand .card.v19stolen,#fight #hand .card.v19burnt{animation:none;opacity:0}}

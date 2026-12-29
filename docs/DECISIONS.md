@@ -39,3 +39,6 @@
 | Dic 29 (V18) | Transiciones de pantalla solo con opacidad (más escala del paisaje de fondo) | Escalar o mover la pantalla entera falseaba las medidas que el juego toma al dibujarla |
 | Dic 29 (V18) | Fondos: nunca `100% 100%`; lo que sobra se rellena con margen generado del mismo arte (reflejo corto + oscurecido en escalones) | Estirar deformaba portada y escenas; las franjas de otra imagen se veían como recorte roto |
 | Dic 29 (V18) | El premio de carta en PC usa el altar como fondo entero con el altar al 64 % del ancho | Las cartas quedan sobre el altar en cualquier recorte, sin caja |
+
+## V19 · Alcance de integración (29 dic 2026)
+Marvic prioriza acabar las ramas de Mundo y Cartas. Historia se conserva en v19-historia sin unirla todavía. Ideas nuevas del día (gestos, combos, equipo/armas como mazos, recursos adicionales y arte modular) quedan como propuestas no aprobadas. No se cambia main/premium-v18, guardado ni IDs existentes. Las pruebas de esta entrega se hacen matemáticamente en jsdom con dimensiones verticales; no se afirma QA visual.

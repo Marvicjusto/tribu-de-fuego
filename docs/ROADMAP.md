@@ -1,5 +1,12 @@
 # Pendientes
 
+## V19 actual
+- [x] Integrar y compilar Mundo y Cartas desde premium-v18.
+- [x] Pruebas unitarias de mapa y colección; cacerías automatizadas verticales.
+- [ ] Revisar resultado de balance de la V19 antes de cambios de jugabilidad.
+- [ ] Historia V19: conservada aparte; decidir integración posterior.
+- [ ] Las ideas nuevas del traspaso sección 3 quedan por evaluar, no aprobadas.
+
 ## Ahora
 - [ ] Revisar cada pantalla en un navegador real (nunca se ha visto en pantalla; las pruebas son sin navegador).
 - [ ] Botones de hueso y piedra, barras de vida y energía y paneles de la hoja de interfaz (`assets/originales/Recursos_de_interfaz...png`).
