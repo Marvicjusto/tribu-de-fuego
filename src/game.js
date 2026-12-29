@@ -178,6 +178,10 @@ const KW={
  ['guerrero','espinas',2],['escarabajoF','espinas',2],['escarabajoE','espinas',2],['vibora','veneno',1],['viboraB','veneno',2],['serpiente','veneno',1],
  ['mono','ladron',1],['chaman','ladron',1],['guerreroB','escarcha',1],['murcielagoB','escarcha',1],['anciano','escarcha',1]
 ].forEach(([id,k,v])=>{FOES[id].kw=k;FOES[id].kv=v});
+// Lo que suelta cada rival además de carne o madera/piedra (contrato con economía: FOES[id].drop).
+// grasa = flechas de fuego, colmillo = puntas, piel = abrigo, palo = astas y mangos, ceniza/ambar/escama = raros.
+const DROPS={lobo:'colmillo',loboB:'piel',loboM:'colmillo',tigre:'colmillo',tigreF:'colmillo',jabali:'grasa',jabaliA:'piel',jabaliF:'grasa',guerrero:'palo',guerreroB:'piel',guerreroF:'palo',guerreroV:'ceniza',lanzador:'palo',chaman:'palo',vibora:'escama',viboraB:'escama',mono:'palo',escarabajo:'caparazon',escarabajoE:'caparazon',escarabajoF:'caparazon',murcielago:'grasa',murcielagoB:'grasa',oso:'grasa',osoB:'piel',serpiente:'escama',anciano:'ambar',sacerdote:'ceniza',jefe:'colmillo',mamut:'piel',mamutL:'grasa'};
+Object.keys(FOES).forEach(id=>FOES[id].drop??=DROPS[id]||'palo');
 const MINIBOSS=['serpiente','anciano','sacerdote'];
 const ULTI={jefe:'v19u_jefe',mamut:'v19u_mamut',mamutL:'v19u_mamutL'};
 const FACTION=['Clan Colmillo','Pueblo del Mamut','Culto de la Brasa'];
@@ -921,8 +925,8 @@ function v19nodeLine(n){
 }
 // ==== V19 tótem de vidas ====
 // Como el Desafío a la muerte: al caer te levantas con la mitad de la vida y el tótem se rompe.
-// 0 al principio; el primero tras vencer al primer jefe o en la 3.ª cacería; el segundo tras el segundo jefe. Máximo 2.
-function v19totemMax(){return Math.min(2,(S.un>=2||S.runs>=2?1:0)+(S.un>=3?1:0))}
+// 0 al principio; el primero tras vencer al primer jefe; el segundo tras el segundo jefe. Máximo 2 por cacería.
+function v19totemMax(){return Math.min(2,(S.un>=2?1:0)+(S.un>=3?1:0))}
 function v19totemStart(){run.totemMax=v19totemMax();run.totem=run.totemMax}
 function v19totemImg(off){const n=ART[V19ART.totem]?V19ART.totem:'b_totem',d=DS(n),h=18;return `<img class="px v19tot${off?' off':''}" src="${SRC(n)}" width="${Math.round(d[0]*h/d[1])}" height="${h}" alt="">`}
 function v19totemHTML(){
