@@ -1922,7 +1922,9 @@ function coachLoop(){
  for(let y=8;y+lh<=H-8;y+=10)mids.push(y);mids.sort((p,q)=>Math.abs(p+lh/2-ty)-Math.abs(q+lh/2-ty));
  for(const y of mids){cands.push(['mid',mx,y]);if(mx!==(W-lw)/2)cands.push(['mid',(W-lw)/2,y])}
  // Primero sin tapar textos ni a los luchadores; si no cabe, sin tapar textos.
- let c=cands.find(([,x,y])=>fits(x,y)&&!hit(x,y)&&!over(soft,x,y))||cands.find(([,x,y])=>fits(x,y)&&!hit(x,y))||cands.find(([,x,y])=>fits(x,y))||['mid',mx,H*.3-lh/2];
+ let c=cands.find(([,x,y])=>fits(x,y)&&!hit(x,y)&&!over(soft,x,y))||cands.find(([,x,y])=>fits(x,y)&&!hit(x,y));
+ // Sin hueco libre (p. ej. mientras se ve una carta ampliada en el celular): queda solo la marca y la línea espera.
+ const wait=!c&&!!(pk&&pk.classList.contains('on'));ln.classList.toggle('v18wait',wait);if(!c)c=cands.find(([,x,y])=>fits(x,y))||['mid',mx,H*.3-lh/2];
  const [side,x,y]=c;
  if(a)ln.style.setProperty('--ax',Math.max(18,Math.min(lw-18,a.x+a.w/2-x))+'px');
  ln.dataset.side=side;ln.style.transform='translate('+Math.round(x)+'px,'+Math.round(Math.max(6,Math.min(H-lh-6,y)))+'px)';
