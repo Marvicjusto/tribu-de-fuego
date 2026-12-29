@@ -1906,6 +1906,37 @@ function intentHTML(f){
   const backs=fc.plan.slice(face?1:0).map((id,i)=>'<div class="bk '+EC[id].t+'" style="--k:'+i+'"></div>').join('');
   return '<div class="tel back v18plan n'+fc.n+(face?' seen':'')+'" aria-label="'+intention()+'"><div class="v18stack">'+face+backs+'</div>'+sum+'</div>';
 }
+// V19: hojas de efectos originales de Google. Art only; never change combat math.
+const V19_PIXEL_FX=['poison','burn','fury','shield','gold'];
+const v19FxSeen=new WeakMap();
+function v19FxBounds(r){
+ if(!r||r.width<=0||r.height<=0)return null;
+ const size=Math.floor(Math.min(96,r.width*.85,r.height*.46));
+ if(size<12)return null;
+ return {size,x:r.left+r.width/2,y:r.bottom-size/2};
+}
+function v19PixelFx(host,key){
+ if(!V19_PIXEL_FX.includes(key)||!host||!$('fx'))return false;
+ const spr=host.querySelector('.spr'),b=v19FxBounds(spr?.getBoundingClientRect());
+ if(!b)return false;
+ const previous=$('fx').querySelector('.v19pixelFX[data-host="'+host.id+'"]');previous?.remove();
+ const el=document.createElement('span');el.className='v19pixelFX';el.dataset.host=host.id;el.dataset.kind=key;el.setAttribute('aria-hidden','true');
+ el.style.left=b.x+'px';el.style.top=b.y+'px';el.style.width=b.size+'px';el.style.height=b.size+'px';
+ el.style.backgroundImage='url(art/v19/fx-'+key+'.webp)';
+ $('fx').appendChild(el);setTimeout(()=>el.remove(),520);return true;
+}
+function v19FxStatusDiff(prev,next){
+ if(!prev)return null;
+ if(next.poison>prev.poison)return 'poison';
+ if(next.burn>prev.burn)return 'burn';
+ if(next.charge>prev.charge||next.fury>prev.fury)return 'fury';
+ if(next.hp>prev.hp)return 'gold';
+ return null;
+}
+function v19FxSync(host,entity,next){
+ const prev=v19FxSeen.get(entity),key=v19FxStatusDiff(prev,next);
+ v19FxSeen.set(entity,next);if(key)v19PixelFx(host,key);
+}
 function drawFoe(enter){
   const f=foe();if(!f)return;
   if(f.d.boss)$('fterr').textContent=(v19()?FACTION[run.t]:TERR[run.t].n)+' · Fase '+f.phase+'/2';
@@ -1916,7 +1947,7 @@ function drawFoe(enter){
   gr.style.width=w*.94+'px';gr.style.height=Math.max(14,w*.18)+'px';gr.style.left=(cx-w*.47)+'px';gr.style.top=(base-Math.max(7,w*.09)-1)+'px';
   const tel=intentHTML(f);
   if(enter)v18resetFx();
-  el.innerHTML=(f.hp>0?tel:'')+img(v18sprite(f),sc,'spr',v19tint(f.d));v18applyFx();el.classList.toggle('v19charging',!!(f.ulti&&f.hp>0));
+  el.innerHTML=(f.hp>0?tel:'')+img(v18sprite(f),sc,'spr',v19tint(f.d));v18applyFx();el.classList.toggle('v19charging',!!(f.ulti&&f.hp>0));if(f.hp>0)v19FxSync(el,f,{hp:f.hp,poison:f.psn||0,burn:f.burn||0,fury:f.fury||0,charge:(f.charge||f.ulti)?1:0});
   if(enter)anim(el,'enter');
   const rest=F.foes.slice(F.cur+1).filter(x=>x.hp>0);
   const fi=$('foeinfo');
@@ -1938,7 +1969,7 @@ function drawPl(){
   const left=L.lnd?Math.max(12,L.W*.13):Math.max(12,L.W*.075),bottom=L.hb+(L.lnd?9:v18gap());
   el.style.left=left+'px';el.style.bottom=bottom+'px';
   gr.style.width=w*.92+'px';gr.style.height=w*.17+'px';gr.style.left=(left+w*.04)+'px';gr.style.bottom=(bottom-w*.085)+'px';
-  el.innerHTML=heroHTML(pp,'spr');v18applyFx();
+  el.innerHTML=heroHTML(pp,'spr');v18applyFx();if(F&&run.hp>0)v19FxSync(el,F,{hp:run.hp,poison:F.psn||0,burn:F.pburn||0,fury:F.fury||0,charge:0});
   const pi=$('plinfo');
   pi.innerHTML=`<div class="nm">Tú${v19totemHTML()}</div>${hpHTML(run,F?F.block:0,1)}${F?stHTML({fury:F.fury,weak:F.weak,burn:F.pburn,psn:F.psn,th:F.thorns+F.thornsT,trap:F.trap,sharp:F.sharp}):''}`;alignHealth();
 
@@ -2245,8 +2276,8 @@ async function startTurn(){
   F.enemyTurn=false;F.turn++;if(tribal()){F.volDiscard=false;F.keptUsed=0;F.hand.forEach(c=>c.kept=mentorIs('rastreadora')?1:0)}F.blinded=rebalanced()&&!!F.mudPending;F.mudPending=0;if(F.turn>1&&!F.keep)F.block=mentorIs('forjador')?F.block:0;F.keep=0;F.thornsT=0;F.played=0;F.free=0;
   if(iv('costillas'))F.block+=1+2*iv('costillas');
   const p=$('pl');
-  if(F.psn){const d=Math.min(run.hp-1,Math.max(0,F.psn-iv('ambar')));run.hp=Math.max(1,run.hp-d);pop(p,'-'+d,'#7dff4a');sparks(p,'#7dff4a',10);sfx.poison();F.psn=Math.max(0,F.psn-1)}
-  if(F.pburn){const d=Math.min(run.hp-1,F.pburn);run.hp-=d;pop(p,'-'+d,'#ffd93d');sparks(p,'#ff8c1a',10);F.pburn--}
+  if(F.psn){v19PixelFx(p,'poison');const d=Math.min(run.hp-1,Math.max(0,F.psn-iv('ambar')));run.hp=Math.max(1,run.hp-d);pop(p,'-'+d,'#7dff4a');sparks(p,'#7dff4a',10);sfx.poison();F.psn=Math.max(0,F.psn-1)}
+  if(F.pburn){v19PixelFx(p,'burn');const d=Math.min(run.hp-1,F.pburn);run.hp-=d;pop(p,'-'+d,'#ffd93d');sparks(p,'#ff8c1a',10);F.pburn--}
   F.racha=iv('colmillos');F.lastT=null;F.hitT=0;
   F.energy=rebalanced()?newEnergy():Math.max(0,(S.lv.totem>=3?4:3)+F.extraE-(F.turn%2||TP('en3')?0:1)+(F.turn===1&&TP('en1')?1:0)+(F.turn===1?(S.lv.totem>=1?1:0)+(iv('sol')>=3?2:iv('sol')?1:0):0)-F.sap);F.sap=0;
   const n=quickBalance()?Math.max(1,Math.min(5,4+(S.lv.totem>=2?1:0)+(F.turn===1&&(TP('en2')||iv('plumas')||iv('sol')>=2)?1:0))-F.thief):rebalanced()?Math.max(1,Math.min(6,5+(S.lv.totem>=2?1:0)+(F.turn===1&&(TP('en2')||iv('plumas')||iv('sol')>=2)?1:0))-F.thief):(S.lv.totem>=2?6:5)+(F.turn===1?(TP('en2')?1:0)+iv('plumas')+(iv('sol')>=2?1:0):0)-F.thief;F.thief=0;
@@ -2554,10 +2585,10 @@ function v18rewardFly(k){
 })();
 // Una carta de la mano que se quita sin jugarse (descarte voluntario) vuela al descarte antes de irse.
 function v18cardRemove(){if(GS()&&F&&this.isConnected&&!this._v18done&&!F.hand.some(c=>c._el===this))v18toDiscard(this);Element.prototype.remove.call(this)}
-function vfxSpark(at,key){if(reduced()||!at)return;const r=at.getBoundingClientRect();const p=document.createElement('img');p.className='vfxSpark '+key;p.src=SRC('vfx_'+key);p.alt='';p.setAttribute('aria-hidden','true');p.style.left=(r.left+r.width*.5)+'px';p.style.top=(r.top+r.height*.48)+'px';p.style.setProperty('--vfxSize',Math.min(142,Math.max(68,r.width*.9))+'px');$('fx').appendChild(p);setTimeout(()=>p.remove(),420)}
+function vfxSpark(at,key){if(!at)return;if(key==='shield'&&v19PixelFx(at,'shield'))return;if(reduced())return;const r=at.getBoundingClientRect();const p=document.createElement('img');p.className='vfxSpark '+key;p.src=SRC('vfx_'+key);p.alt='';p.setAttribute('aria-hidden','true');p.style.left=(r.left+r.width*.5)+'px';p.style.top=(r.top+r.height*.48)+'px';p.style.setProperty('--vfxSize',Math.min(142,Math.max(68,r.width*.9))+'px');$('fx').appendChild(p);setTimeout(()=>p.remove(),420)}
 function hitFoe(f,amt,pierce){
   const el=$('foe');let a=amt,b=0;if(f.block&&!pierce){b=Math.min(f.block,a);f.block-=b;a-=b}
-  if(rebalanced())a=Math.min(Math.max(0,f.hp),a);f.hp-=a;if(a>0&&!pierce)v19spikes(f);vfxSpark(el,a?(amt>=12?'impact':'slash'):'shield');if(GS())v18blocked('foe',b&&a?b:0,b&&!f.block&&a>0);else anim(el.querySelector('.spr'),'hit');pop(el,a?'-'+a:'Bloqueó',a?'#ff5a5a':'#3ab0ff');sparks(el,a?'#ffd93d':'#3ab0ff',a>=12?16:9);
+  if(rebalanced())a=Math.min(Math.max(0,f.hp),a);f.hp-=a;if(a>0&&!pierce)v19spikes(f);vfxSpark(el,a?(amt>=12?'impact':'slash'):'shield');if(b&&a)v19PixelFx(el,'shield');if(GS())v18blocked('foe',b&&a?b:0,b&&!f.block&&a>0);else anim(el.querySelector('.spr'),'hit');pop(el,a?'-'+a:'Bloqueó',a?'#ff5a5a':'#3ab0ff');sparks(el,a?'#ffd93d':'#3ab0ff',a>=12?16:9);
   if(amt>=14){sfx.big();anim($('fight'),'shake');flash('#fff');hitstop(90)}else{sfx.hit();if(a)hitstop(45)}
   if(f.hp<0)f.hp=0;
 }
@@ -2829,7 +2860,7 @@ async function foePlay(f,cid,c,p,el){
     for(let h=0;h<hits;h++){
       anim(el,'lungeD');if(ART[v19spr(f.d)+V18FRAME.atk]){V18P.foe.frame='atk';drawFoe();setTimeout(()=>{if(V18P.foe.frame==='atk'){V18P.foe.frame='';F&&drawFoe()}},260)}await wait(70);
       if(F.trap){pop(p,'¡Trampa!','#3ab0ff');hitFoe(f,F.trap,1);F.trap=0;drawFoe();if(f.hp<=0)break;continue}
-      F._took=(F._took||0)+dm;let a=dm,b=0;if(F.block){b=Math.min(F.block,a);F.block-=b;a-=b}vfxSpark(p,a?'impact':'shield');
+      F._took=(F._took||0)+dm;let a=dm,b=0;if(F.block){b=Math.min(F.block,a);F.block-=b;a-=b}vfxSpark(p,a?'impact':'shield');if(b&&a)v19PixelFx(p,'shield');
       run.hp-=a;if(GS()){v18blocked('pl',b,b&&!F.block&&a>0);if(a)pop(p,'-'+a,'#ff5a5a');else v18heroHit(0,1)}else{anim(p.querySelector('.spr'),'hit');pop(p,a?'-'+a:'Bloqueado',a?'#ff5a5a':'#3ab0ff')}sparks(p,a?'#ff3d4a':'#3ab0ff',a?12:8);a?sfx.hurt():sfx.block();
       if(a>=10){anim($('fight'),'shake');flash('#ff3d4a')}
       if(c.drain&&a){f.hp=Math.min(f.max,f.hp+a);pop(el,'+'+a,'#4ee07a')}
@@ -2867,9 +2898,9 @@ $('endt').onclick=async()=>{
   banner('Turno rival','','mini');await wait(160);
   const p=$('pl'),f=foe(),el=$('foe');
   if(!f.keep)f.block=0;f.keep=0;envTick('e');v19foeStart(f);
-  if(f.burn){hitFoe(f,f.burn,1);if(!mentorIs('chaman'))f.burn--;drawFoe();await wait(150);if(f.hp<=0){const done=await foeDown();if(done)return winFight();await wait(80);return startTurn()}}
+  if(f.burn){hitFoe(f,f.burn,1);v19PixelFx(el,'burn');if(!mentorIs('chaman'))f.burn--;drawFoe();await wait(150);if(f.hp<=0){const done=await foeDown();if(done)return winFight();await wait(80);return startTurn()}}
   // V19 cartas: el Veneno del rival (Dardo de cicuta) pega al empezar su turno, atraviesa el Bloqueo y baja en uno.
-  if(f.psn&&f.hp>0){hitFoe(f,f.psn,1);pop(el,'Veneno −'+f.psn,'#b4ff3c');f.psn--;drawFoe();await wait(150);if(f.hp<=0){const done=await foeDown();if(done)return winFight();await wait(80);return startTurn()}}
+  if(f.psn&&f.hp>0){hitFoe(f,f.psn,1);v19PixelFx(el,'poison');pop(el,'Veneno −'+f.psn,'#b4ff3c');f.psn--;drawFoe();await wait(150);if(f.hp<=0){const done=await foeDown();if(done)return winFight();await wait(80);return startTurn()}}
   F.lastExchange='';f.en=foeTurnEnergy(f);F.enemyTurn=true;f.plays=0;let plays=0;
   const plan=foePlan(f);
   for(const cid of plan){
