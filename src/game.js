@@ -1448,6 +1448,10 @@ function v18indep(el,from,to,o={}){const g=GS();if(!g||!el)return null;const p={
  put();return g.to(p,{...to,duration:o.d??.3,ease:o.ease||'power2.out',delay:o.delay||0,onUpdate:put,onComplete:()=>{if(o.keep!==true){if('x' in from||'y' in from)el.style.translate='';if('s' in from||'sx' in from)el.style.scale='';if('o' in from)el.style.opacity=''}o.done?.()}})}
 // Transform que layHand deja en cada carta: translate(xpx,ypx) rotate(rdeg).
 function v18parseT(t){const m=/translate\(([-\d.e]+)px,\s*([-\d.e]+)px\)\s*rotate\(([-\d.e]+)deg\)/.exec(t||'');return m?{x:+m[1],y:+m[2],r:+m[3]}:null}
+// Una copia de carta fuera de la mano conserva el tamaño de la mano (--cw vive en #hand).
+const v18cw=(cl,el)=>{const w=getComputedStyle($('hand')).getPropertyValue('--cw');if(w)cl.style.setProperty('--cw',w.trim());
+ // Las reglas de letra de la mano son de #hand: se copian a la copia para que no cambie de aspecto al despegar.
+ if(el){const rc=getComputedStyle(el);Object.assign(cl.style,{width:rc.width,height:rc.height,fontSize:rc.fontSize,padding:rc.padding});['--b','--t','--mat','--v13-wood'].forEach(k=>{const v=rc.getPropertyValue(k);if(v)cl.style.setProperty(k,v.trim())});const a=el.querySelectorAll('*'),b=cl.querySelectorAll('*');if(a.length===b.length)a.forEach((x,i)=>{const c=getComputedStyle(x),y=b[i].style;y.fontSize=c.fontSize;y.lineHeight=c.lineHeight;y.fontWeight=c.fontWeight;y.letterSpacing=c.letterSpacing;y.fontStretch=c.fontStretch})}};
 const v18center=r=>({x:r.left+r.width/2,y:r.top+r.height/2});
 // --- Robar: del mazo al abanico en arco, con giro, escala y un rebote al aterrizar.
 function v18deal(list){
@@ -1456,7 +1460,7 @@ function v18deal(list){
  list.forEach(({el,extra},i)=>{
   const w=el.offsetWidth||L.cw,h=el.offsetHeight||L.cw*1.5,cx0=hand.left+el.offsetLeft+w/2,cy0=hand.top+el.offsetTop+h/2;
   const sx=pc.x-cx0,sy=pc.y-cy0,p={u:0};el.style.transition='none';el.style.opacity='0';
-  const end0=v18parseT(el._t)||{x:0,y:0,r:0},dist=Math.hypot(end0.x-sx,end0.y-sy),arc=Math.min(95,26+dist*.14);
+  const end0=v18parseT(el._t)||{x:0,y:0,r:0},dist=Math.hypot(end0.x-sx,end0.y-sy),arc=Math.min(v18phone()?30:42,18+dist*.08);
   const kill=()=>{el.style.transition='';el.style.opacity='';if(!el.classList.contains('sel')&&el._t)el.style.transform=el._t};
   g.to(p,{u:1,duration:.5,delay:i*.085+(extra||0),ease:'power3.out',
    onStart:()=>{if(el.isConnected)sfx.deal()},
@@ -1478,7 +1482,7 @@ function v18shuffle(delay=0){
 function v18toDiscard(el,delay=0){
  const g=GS();if(!g||!el?.isConnected)return null;const r=el.getBoundingClientRect(),t=$('pdisc')?.getBoundingClientRect();if(!t||!t.width||!r.width)return null;
  const cl=el.cloneNode(true);cl.classList.remove('sel','origin');cl.classList.add('flyc');cl.removeAttribute('tabindex');cl.setAttribute('aria-hidden','true');
- Object.assign(cl.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',transform:'none',transition:'none',translate:'',scale:'',opacity:''});$('fx').appendChild(cl);
+ Object.assign(cl.style,{left:r.left+'px',top:r.top+'px',transform:'none',transition:'none',translate:'',scale:'',opacity:''});v18cw(cl,el);$('fx').appendChild(cl);
  const dx=t.left+t.width/2-(r.left+r.width/2),dy=t.top+t.height/2-(r.top+r.height/2);
  return g.timeline({delay,onComplete:()=>{cl.remove();const d=$('pdisc');if(d)v18indep(d,{s:1.22},{s:1},{d:.3,ease:'back.out(3)'})}})
   .to(cl,{y:-14,scale:1.04,duration:.09,ease:'power2.out'})
@@ -1492,7 +1496,7 @@ function v18fly(el,to,o){
  const g=GS(),r0=v18drop&&performance.now()-v18drop.t<400?v18drop.r:null;v18drop=null;
  const r=r0||el.getBoundingClientRect(),t=to.getBoundingClientRect();
  const cl=el.cloneNode(true);cl.classList.remove('sel','origin','no','ok');cl.classList.add('flyc','v18fly');cl.removeAttribute('tabindex');cl.setAttribute('aria-hidden','true');
- Object.assign(cl.style,{left:r.left+'px',top:r.top+'px',transform:'none',transition:'none',visibility:'visible',translate:'',scale:'',opacity:''});$('fx').appendChild(cl);
+ Object.assign(cl.style,{left:r.left+'px',top:r.top+'px',transform:'none',transition:'none',visibility:'visible',translate:'',scale:'',opacity:''});v18cw(cl,el);$('fx').appendChild(cl);
  const atk=o.atk,tx=t.left+t.width/2-(r.left+r.width/2),ty=t.top+t.height*(atk?.42:.5)-(r.top+r.height/2);
  const rot=r0?0:(v18parseT(el._t)?.r||0),p={u:0},lift=v18phone()?-22:-30,arc=Math.min(120,40+Math.hypot(tx,ty)*.16),endS=atk?.5:.42,spin=atk?(tx>0?16:-16):-8;
  g.set(cl,{rotation:rot,transformOrigin:'50% 50%'});
@@ -1599,7 +1603,8 @@ async function v18enemyCard(c,f){
  const lim=bot&&bot.height?bot.top-6:innerHeight-6;if(box().b>lim){const t0=box().t;rs=Math.max(.55,(lim-t0)/er.height);ry=t0+er.height*rs/2-E.y}
  g.set(ec,{x:S0.x-E.x,y:S0.y-E.y,scale:s0,rotation:10,opacity:1,transformOrigin:'50% 50%'});g.set(flip,{rotationY:180,transformPerspective:900});
  sfx.flip();
- const read=.5+Math.min(.4,txt*.008);
+ // Lectura: más tiempo la primera vez que el jugador ve esa carta en la pelea; las repetidas pasan más rápido.
+ const wm=v18.seen||(v18.seen=new WeakMap()),seen=wm.get(F)||(wm.set(F,new Set()),wm.get(F)),key=f.id+':'+c.n,read=seen.has(key)?.3:.5+Math.min(.4,txt*.008);seen.add(key);
  await v18cap(new Promise(res=>{g.timeline({onComplete:res})
   .to(ec,{x:0,y:ry,scale:rs*1.04,rotation:-2,duration:.34,ease:'power3.out'},0)
   .to(flip,{rotationY:0,duration:.34,ease:'power2.inOut'},0)
@@ -1616,15 +1621,19 @@ function v18screen(prev,next,disp){
  const reset=s=>{g.killTweensOf(s);s.classList.remove('v18leave');s.style.display=s.style.opacity=s.style.zIndex='';s._v18tok=null};
  document.querySelectorAll('.scr.v18leave').forEach(s=>{if(s!==prev)reset(s)});
  const o0=prev?+getComputedStyle(prev).opacity||1:1;reset(next);const tok=next._v18tok={};next.style.zIndex='2';
- const fin=()=>{if(next._v18tok!==tok)return;g.killTweensOf(next);next.style.opacity=next.style.zIndex='';next._v18tok=null};
+ const fin=()=>{if(next._v18tok!==tok)return;next._v18out?.();next._v18out=null;g.killTweensOf(next);next.style.opacity=next.style.zIndex='';next._v18tok=null};
  g.fromTo(next,{opacity:0},{opacity:1,duration:.34,ease:'power2.out',onComplete:fin});setTimeout(fin,700);
  const land=next.querySelector(':scope>canvas.land');if(land)v18indep(land,{s:1.035},{s:1},{d:.6,ease:'power2.out'});
  if(prev&&disp&&disp!=='none'){reset(prev);const pt=prev._v18tok={};prev.classList.add('v18leave');prev.style.display=disp;prev.style.zIndex='1';
-  const out=()=>{if(prev._v18tok===pt)reset(prev)};g.fromTo(prev,{opacity:o0},{opacity:0,duration:.24,ease:'power1.in',onComplete:out});setTimeout(out,600)}
+  // La que se va queda opaca debajo mientras la nueva aparece encima: disolución limpia, sin dos capas a medias.
+  const out=()=>{if(prev._v18tok===pt)reset(prev)};next._v18out=out;g.set(prev,{opacity:o0});setTimeout(out,800);v18.scr={t:performance.now(),end:fin}}
+ else v18.scr={t:performance.now(),end:fin};
 }
 // --- Overlays: el fondo entra en fundido y el contenido sube en escalera; al cerrar, una copia se desvanece encima.
 function v18ovIn(o,fresh){
  const g=GS();if(!g)return;g.killTweensOf(o);
+ // Si la pantalla cambió en este mismo instante, el overlay la tapa: se termina el fundido de la pantalla ya.
+ if(fresh&&v18.scr&&performance.now()-v18.scr.t<90)v18.scr.end();
  if(fresh){g.fromTo(o,{opacity:0},{opacity:1,duration:.22,ease:'power1.out',onComplete:()=>o.style.opacity=''});setTimeout(()=>{if(o.style.opacity!==''){g.killTweensOf(o);o.style.opacity=''}},600)}
  [...o.children].slice(0,6).forEach((c,i)=>v18indep(c,{y:fresh?18:10,o:0},{y:0,o:1},{d:fresh?.36:.24,delay:(fresh?.05:0)+i*.05,ease:'power3.out'}));
 }
