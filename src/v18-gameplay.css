@@ -1,0 +1,50 @@
+/* V18 · Jugabilidad: intención completa del rival, Racha por tipo, Remate, cartas guardadas. */
+
+/* Intención: reversos en abanico (uno por carta que trae) y el total del turno debajo. */
+#foe .tel.v18plan{display:block}
+.tel.v18plan .v18stack{position:relative;display:flex;justify-content:center;align-items:flex-end;height:calc(var(--w)*1.5)}
+.tel.v18plan .v18stack>.bk,.tel.v18plan .v18stack>.card{flex:none;box-shadow:0 3px 0 #0007}
+.tel.v18plan .v18stack>.bk{width:var(--w);height:calc(var(--w)*1.5);background-position:center;background-size:100% 100%;background-repeat:no-repeat;border-radius:4px}
+.tel.v18plan .v18stack>*+*{margin-left:calc(var(--w)*-.58)}
+.tel .bk.atk{background-image:url(art/cb_atk.webp)}.tel .bk.def{background-image:url(art/cb_def.webp)}.tel .bk.skl{background-image:url(art/cb_skl.webp)}
+.tel.v18plan.n2 .v18stack>:nth-child(1){transform:rotate(-8deg) translateY(2px)}
+.tel.v18plan.n2 .v18stack>:nth-child(2){transform:rotate(8deg) translateY(2px)}
+.tel.v18plan.n3 .v18stack>:nth-child(1){transform:rotate(-12deg) translateY(5px)}
+.tel.v18plan.n3 .v18stack>:nth-child(3){transform:rotate(12deg) translateY(5px)}
+.tel.v18plan.n3 .v18stack>:nth-child(2){z-index:1}
+.tel.v18plan.n0 .v18stack{height:calc(var(--w)*.9)}
+.tel.v18plan.n0 .v18stack::before{content:"";width:calc(var(--w)*.8);height:calc(var(--w)*.8);background:url(art/i_energiaR.webp) center/contain no-repeat;opacity:.75;filter:saturate(.6)}
+.v18sum{position:absolute;left:50%;top:calc(100% - 9px);transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font:400 16px/1 var(--t);color:#fff;text-shadow:var(--out);pointer-events:none;z-index:2}
+.v18sum span{display:inline-flex;align-items:center;gap:2px}
+.v18sum img{width:19px;height:19px;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 2px #000)}
+.v18sum .v18a b{color:#ff6b5c;font-weight:400}
+.v18sum .v18b b{color:#7cc8ff;font-weight:400}
+.v18sum .v18fx img{width:16px;height:16px}
+.v18sum .v18n,.v18sum .v18z{font:600 12px/1 system-ui,sans-serif;color:#f3e5c8;letter-spacing:.01em}
+.v18sum .v18z{color:#ffd98a}
+body.land .tel.v18plan .v18sum{font-size:17px}
+@media (min-width:1080px){body.land .tel.v18plan .v18sum{font-size:20px}body.land .v18sum img{width:22px;height:22px}body.land .v18sum .v18n{font-size:14px}}
+
+/* Texto de carta: sin palabras sueltas en la segunda línea. */
+#hand .card small span,.card small span{text-wrap:balance}
+#timer{white-space:nowrap}
+#timer.v18turns{display:inline-flex;align-items:center;gap:3px}
+#timer.v18turns img{width:18px;height:18px;filter:drop-shadow(0 1px 0 #000)}
+#timer.v18turns.late img{filter:grayscale(1) brightness(.7)}
+
+/* Racha: la regla en una línea, bajo el número. */
+#racha small{display:block;margin-top:5px;font:600 12px/1.15 system-ui,sans-serif;color:#ffe2ef;text-shadow:var(--out);letter-spacing:.01em}
+/* Cartas que suben la Racha si las juegas ahora (son de otro tipo que la última). */
+#hand .card.combo.ok:not(.sel):not(.origin){filter:drop-shadow(0 0 5px #ff4f9a99)}
+/* Rastreadora: la carta guardada cuesta 1 menos; su coste se ve verde. */
+.card.kept .co{color:#9dffa8;text-shadow:var(--out),0 0 6px #3cff6a}
+
+/* Momentos: subir la Racha y rematar al rival. */
+.v18combo{position:fixed;z-index:60;transform:translate(-50%,0);font:400 clamp(18px,3.8vmin,26px)/1 var(--t);color:#ffd93d;text-shadow:var(--out),0 0 12px #ff3d8a;pointer-events:none;white-space:nowrap;animation:v18rise .9s cubic-bezier(.2,.8,.3,1) forwards}
+.v18combo.max{color:#ffb347;font-size:clamp(22px,4.6vmin,32px);text-shadow:var(--out),0 0 18px #ff7a1a}
+@keyframes v18rise{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}18%{opacity:1;transform:translate(-50%,-6px) scale(1.12)}32%{transform:translate(-50%,-10px) scale(1)}100%{opacity:0;transform:translate(-50%,-46px) scale(1)}}
+.v18remate{position:fixed;z-index:61;transform:translate(-50%,-50%);font:400 clamp(30px,7vmin,48px)/1 var(--t);color:#ffd93d;text-shadow:var(--out),0 0 22px #ff8a1a;pointer-events:none;white-space:nowrap;text-align:center;animation:v18slam 1.1s cubic-bezier(.2,.9,.25,1) forwards}
+.v18remate small{display:block;margin-top:4px;font:700 14px/1 system-ui,sans-serif;color:#fff2d0;text-shadow:var(--out)}
+@keyframes v18slam{0%{opacity:0;transform:translate(-50%,-50%) scale(1.8) rotate(-6deg)}16%{opacity:1;transform:translate(-50%,-50%) scale(.92) rotate(2deg)}26%{transform:translate(-50%,-50%) scale(1.04) rotate(0)}80%{opacity:1;transform:translate(-50%,-62%) scale(1)}100%{opacity:0;transform:translate(-50%,-74%) scale(1)}}
+.v18remateTag{color:#ffd93d}
+@media (prefers-reduced-motion:reduce){.v18combo,.v18remate{animation-duration:.01s;animation-delay:.8s}}

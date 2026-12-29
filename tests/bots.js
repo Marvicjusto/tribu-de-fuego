@@ -114,6 +114,7 @@ async function overlay(ov){
   boss:{n:boss.length,won:wins(boss).length,avgTurns:avg(wins(boss))},
   enemyTurns:turns.length,overForecast:over.length,overMax:over.reduce((m,x)=>Math.max(m,x.took-x.ann),0),
   stuck,problems:viol,errors:errs.slice(0,3)};
+ if(process.env.DUMP)fs.appendFileSync(process.env.DUMP,JSON.stringify({persona:P,stats:st})+'\n');
  if(process.env.JSON){console.log(JSON.stringify(M));process.exit(0)}
  const pct=(a,b)=>b?Math.round(a/b*100)+'%':'-';
  console.log(P.padEnd(12),out.join(' '),'| normales',M.normal.won+'/'+M.normal.n,'turno1',pct(M.normal.t1,M.normal.won),'turnos',M.normal.avgTurns,
