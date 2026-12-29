@@ -56,3 +56,7 @@ body.land #fight #bot #viewHand img{display:block;width:24px;height:24px}
 body.land #fight #bot #viewHand span{display:block;font:800 10.5px/1 var(--b);color:#ffe2a8}
 /* «Fin de turno» cabe dentro de la tabla, sin pisar las piedras de los lados. */
 body.land #fight #bot #endt .turnLong{font-size:14px}
+
+/* Portada en PC: la palabra centrada en su tabla (antes pegada a la izquierda).
+   El arte de la portada del celular no sirve aquí: trae pegado el fondo de su recorte. */
+body.land #title .tmenu .mb{justify-content:center;text-align:center}

@@ -1350,8 +1350,10 @@ function refresh(){
 }
 // V18 · Abanico arqueado en PC y celular. Calcula el ancho que cabe para que ninguna carta (ni rotada ni elevada) se salga.
 function handMetrics(n,W){
- const port=!L.lnd,cw=L.cw,ch=cw*1.5;
- const arc=n<2?0:Math.min(port?18:L.H<510?14:16,(port?4.5:3.6)*(n-1)),rotK=n>1?arc/(n-1):0,mid=(n-1)/2,edge=mid*rotK*Math.PI/180;
+ const port=!L.lnd,mid=(n-1)/2;
+ // En vertical la carta encoge un poco (hasta 88 %) para que con 4-5 cartas se lea más de cada una.
+ const cw=port&&mid>0?Math.round(Math.max(L.cw*.88,Math.min(L.cw,W/2/(.7+.78*mid)))):L.cw,ch=cw*1.5;
+ const arc=n<2?0:Math.min(port?16:L.H<510?14:16,(port?4:3.6)*(n-1)),rotK=n>1?arc/(n-1):0,edge=mid*rotK*Math.PI/180;
  // El pivote está al 62 % del alto: la esquina de arriba gira hacia afuera.
  const reach=cw/2*Math.cos(edge)+ch*.62*Math.sin(edge),pad=Math.max(6,cw*.09);
  const ideal=cw*(port?.8:L.H<510?.86:.92),fit=mid>0?(W/2-pad-reach)/mid:0;
