@@ -31,3 +31,9 @@
 | Dic 29 (V18) | La Historia se conserva aparte de la cinemática V16 | La cinemática no se toca (es de Marvic); la Historia explica quién eres, la amenaza y la meta |
 | Dic 29 (V18) | Jugadores con partida guardada también ven Historia y tutorial una vez | No tenían ni uno ni otro; ambos se saltan con un toque |
 
+| Dic 29 (V18) | Animaciones con GSAP 3 (+CustomEase); sin GSAP o con movimiento reducido se usa el camino viejo | Es la librería de animación más usada en juegos web y webs premium, gratis, precisa en tiempos y curvas; el juego no puede depender de ella para funcionar |
+| Dic 29 (V18) | Jugar una carta tarda unos 300 ms hasta el impacto; lo demás (deshacerse, números) corre sin frenar el turno | Con 115 ms no se leía; más de 450 ms se siente lento al jugar varias cartas |
+| Dic 29 (V18) | La carta del rival se queda 0,5–0,9 s para leerla y 0,3 s si ya salió en esa pelea | Que se alcance a leer sin alargar los turnos con cartas repetidas |
+| Dic 29 (V18) | Los números se colocan lejos de banners y textos y se apartan si un banner llega después | Bug visto: el "−18" tapaba "¡El volcán despierta!" en la pelea del Mamut de lava |
+| Dic 29 (V18) | La insignia de daño total solo sale si dice algo que el número no dice | Con un solo golpe sin bloqueo eran dos "−6" encima del rival |
+| Dic 29 (V18) | Transiciones de pantalla solo con opacidad (más escala del paisaje de fondo) | Escalar o mover la pantalla entera falseaba las medidas que el juego toma al dibujarla |
