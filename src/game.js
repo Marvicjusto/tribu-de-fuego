@@ -1575,7 +1575,7 @@ async function foePlay(f,cid,c,p,el){
     for(let h=0;h<hits;h++){
       anim(el,'lungeD');await wait(70);
       if(F.trap){pop(p,'¡Trampa!','#3ab0ff');hitFoe(f,F.trap,1);F.trap=0;drawFoe();if(f.hp<=0)break;continue}
-      let a=dm;if(F.block){const b=Math.min(F.block,a);F.block-=b;a-=b}vfxSpark(p,a?'impact':'shield');
+      F._took=(F._took||0)+dm;let a=dm;if(F.block){const b=Math.min(F.block,a);F.block-=b;a-=b}vfxSpark(p,a?'impact':'shield');
       run.hp-=a;anim(p.querySelector('.spr'),'hit');pop(p,a?'-'+a:'Bloqueado',a?'#ff5a5a':'#3ab0ff');sparks(p,a?'#ff3d4a':'#3ab0ff',a?12:8);a?sfx.hurt():sfx.block();
       if(a>=10){anim($('fight'),'shake');flash('#ff3d4a')}
       if(c.drain&&a){f.hp=Math.min(f.max,f.hp+a);pop(el,'+'+a,'#4ee07a')}
@@ -1603,6 +1603,7 @@ async function foePlay(f,cid,c,p,el){
 async function showEnemyCard(c,f){const ec=$('ecard');ec.innerHTML=ecHTML(c,f,1);ec.className='ecard on';sfx.flip();await wait(290);ec.className='ecard go';await wait(90);ec.className='ecard';$('elast').innerHTML=`Jugó: <b>${c.n}</b>`}
 $('endt').onclick=async()=>{
   if(busy||!F)return;busy=true;clearTimeout(F._auto);
+  if(window.__tribuStats){const f0=foe(),n0=f0&&EC[f0.next];F._ann=n0&&n0.a&&modern()?forecastDmg(f0,n0):0;F._took=0}
   hidePreview();$('skill').disabled=true;if(!tribal())await discardHand();if(F.weak)F.weak--;refresh();$('skill').disabled=true;
   banner('Turno rival','','mini');await wait(160);
   const p=$('pl'),f=foe(),el=$('foe');
@@ -1615,6 +1616,7 @@ $('endt').onclick=async()=>{
     if(plays>1)pop(el,'¡Combo x'+plays+'!','#ff3d4a');
     await checkPhase(f);await wait(85);
   }
+  if(window.__tribuStats)window.__tribuStats.push({k:'turn',type:F.type,ann:F._ann||0,took:F._took||0,plays});
   if(!plays){pop(el,'Junta energía','#ffd93d');await wait(220)}
   drawFoe();drawPl();
   if(run.hp<=0){run.hp=0;drawPl();await wait(310);return loseFight()}
@@ -1626,6 +1628,7 @@ $('eat').onclick=()=>{if(busy||!F||!S.jerky||run.hp>=run.max)return;const before
 $('piles').addEventListener('click',e=>{if(e.target.closest('#pdisc')&&F&&!busy)return showDeck('Descarte',null,F.disc);if(e.target.closest('#pdraw')&&F&&!busy)showDeck('Lo que queda en tu mazo',null,[...F.draw].sort((a,b)=>a.id<b.id?-1:1))});
 $('piles').onkeydown=e=>{if(e.target.id==='pdisc'&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}};
 function winFight(){
+  if(window.__tribuStats)window.__tribuStats.push({k:'fight',type:F.type,turns:F.turn,won:1,t:run.t,step:run.step,foe:F.foes[0].id});
   clearInterval(window._tick);
   const secs=Math.round((Date.now()-F.t0)/1000),fast=modern()?F.turn<=3:secs<=30,t=TERR[run.t];
   const l={c:0,m:0,p:0,h:0};
@@ -1642,7 +1645,12 @@ function winFight(){
   checkpoint(type==='boss'?'boss':'reward');
   it?itemPop(it,after):after();
 }
-function loseFight(){clearInterval(window._tick);F.hand.forEach(c=>c._el&&c._el.remove());clearTimeout(F._auto);const fall={n:foe().d.n,hp:foe().hp,turn:F.turn};F=null;endRun(false,fall)}
+function loseFight(){if(window.__tribuStats)window.__tribuStats.push({k:'fight',type:F.type,turns:F.turn,won:0,t:run.t,step:run.step,foe:F.foes[0].id});clearInterval(window._tick);F.hand.forEach(c=>c._el&&c._el.remove());clearTimeout(F._auto);const fall={n:foe().d.n,hp:foe().hp,turn:F.turn};F=null;endRun(false,fall)}
+
+// Gancho de pruebas: los bots (tests/bots.js) leen el estado y juegan cartas sin depender de gestos.
+window.__tribu={CARDS,EC,FOES,get S(){return S},get run(){return run},get F(){return F},get busy(){return busy},foe:()=>foe(),costOf:c=>costOf(c),
+ play:i=>F&&F.hand[i]&&F.hand[i]._el?playHandCard(F.hand[i]._el):null,forecast:()=>F&&foe()&&typeof foeForecast==='function'?foeForecast(foe()):null,
+ outlook:c=>outlook(c),dmgOut:(b,id)=>dmgOut(b,id),attackBase:(c,v)=>attackBase(c,v),cardValues:c=>cardValues(c),attackHits:(c,v)=>attackHits(c,v)};
 
 /* ---------- boot ---------- */
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();if($('village').classList.contains('on'))drawVillage();if(F)land($('fland'),TERR[run.t],'fight');if(run&&$('map').classList.contains('on'))drawMap()},120)});
