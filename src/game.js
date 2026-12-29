@@ -1278,7 +1278,7 @@ const V19OBJ=[
   b:['Llevártela','+6 carne · El rival llega con +2 Furia',r=>{r.loot.c+=6;v19Next({fury:2});return {m:'+6 carne · El rival llega con +2 Furia.',s:'Te echas la carne al hombro. La manada huele que alguien le robó.'}}]},
  {t:'Que no cierren el paso',copy:f=>'El Pueblo del Mamut viene a cerrar con piedras el único paso hacia la piedra buena. '+f[0].toUpperCase()+f.slice(1)+' va delante.',
   a:['Defender el paso','Gana en 3 turnos o menos: +8 piedra y +3 hueso · Si tardas: −4 piedra',r=>{r.v19goal={w:1,turns:3};return {m:'Objetivo: gana esta pelea en 3 turnos o menos.',s:'Te plantas en medio del paso. Si te mueves rápido, no les da tiempo a cerrarlo.'}}],
-  b:['Dejarlos cerrarlo','Pierdes el atajo · Respetan tu calma: el rival llega con Débil 1',r=>{v19Next({weak:1});return {m:'El rival llega con Débil 1.',s:'Te apartas y los dejas trabajar. Uno de los viejos te mira largo rato, sin rabia.'}}]},
+  b:['Dejarlos cerrarlo','−5 vida por el rodeo · Respetan tu calma: el rival llega con Débil 1',r=>{r.hp=Math.max(1,r.hp-5);v19Next({weak:1});return {m:'−5 vida · El rival llega con Débil 1.',s:'Te apartas y los dejas trabajar. Uno de los viejos te mira largo rato, sin rabia. Te toca dar la vuelta larga por el hielo.'}}]},
  {t:'El ritual de la grieta',copy:f=>'Abajo, el Culto de la Brasa le da de comer a una grieta de lava. Cuando el canto termine, su jefe saldrá con piel de piedra. '+f[0].toUpperCase()+f.slice(1)+' cuida la entrada.',
   a:['Interrumpir el ritual','Gana en 3 turnos o menos: +5 hueso · Si tardas: el jefe empieza con +10 Bloqueo',r=>{r.v19goal={w:2,turns:3};return {m:'Objetivo: gana esta pelea en 3 turnos o menos.',s:'Bajas corriendo hacia el canto. Tienes poco tiempo antes de que termine.'}}],
   b:['Dejarlos cantar','+8 vida ahora · El jefe empieza con +10 Bloqueo',r=>{const got=Math.min(8,r.max-r.hp);r.hp+=got;r.v19boss=(r.v19boss||0)+10;return {m:(got?'+'+got+' vida':'Vida al máximo')+' · El jefe empieza con +10 Bloqueo.',s:'Te sientas en la piedra caliente y recuperas el aire. El canto sigue subiendo.'}}]}
@@ -1477,7 +1477,7 @@ const EVENTS=[
   b:['Encender su fuego otra vez',r=>{const got=Math.min(12,r.max-r.hp);r.hp+=got;return {m:got?'Curas '+got+' de vida.':'Ya tienes toda tu vida.',s:'Las llamas alumbran la pared: pintaron su fuego dentro de un círculo cerrado, sin nadie afuera. Lo guardaron tanto que se quedaron solos.'}}]},
  // ---- Volcán · Culto de la Brasa ----
  {w:2,t:'El sacerdote de la Brasa',d:'Te ofrece una brasa en un cuenco de hueso.',
-  a:['Aceptar el pacto',r=>{const cut=Math.min(8,r.max-10);r.max-=cut;r.hp=Math.min(r.hp,r.max);const pool=['lanza_ignea','incendio','avivar','antorcha'].filter(k=>CARDS[k]&&allowedCard(k));const k=pick(pool.length?pool:['antorcha']);r.deck.push(mkCard(k,true));return {m:'−'+cut+' vida máxima · '+CARDS[k].n+' afilada entra a tu mazo.',s:'La brasa no te quema la mano: te quema más adentro. Cuando la sueltas, ya es parte de ti.'}}],
+  a:['Aceptar el pacto',r=>{const cut=Math.max(0,Math.min(8,r.max-10));r.max-=cut;r.hp=Math.min(r.hp,r.max);const pool=['lanza_ignea','incendio','avivar','antorcha'].filter(k=>CARDS[k]&&allowedCard(k));const k=pick(pool.length?pool:['antorcha']);r.deck.push(mkCard(k,true));return {m:'−'+cut+' vida máxima · '+CARDS[k].n+' afilada entra a tu mazo.',s:'La brasa no te quema la mano: te quema más adentro. Cuando la sueltas, ya es parte de ti.'}}],
   b:['Volcarle el cuenco',r=>{if(Math.random()<.5){r.loot.h+=6;return {ok:true,m:'+6 hueso.',s:'La brasa se apaga en la ceniza. El sacerdote grita como si le hubieras quitado un hijo. Recoges los huesos de su altar.'}}r.hp=Math.max(1,r.hp-8);return {ok:false,m:'−8 vida.',s:'La brasa salta y se te pega en el brazo. Él ni se mueve: «¿Ves? El fuego escoge».'}}]},
  {w:2,t:'Los que tomaron el fuego',d:'Pinturas quemadas a medias en una cueva de ceniza.',
   a:['Raspar la ceniza',r=>{if(Math.random()<.5){const c=r.deck.filter(c=>!c.up&&c.id!=='maldicion');const ups=[];for(let n=0;n<2&&c.length;n++){const x=c.splice(R(c.length),1)[0];x.up=true;ups.push(CARDS[x.id].n)}return {ok:true,m:ups.length?ups.join(' y ')+' quedan afiladas.':'Ya no tienes cartas por afilar.',s:'Debajo está el final de la historia: muchas tribus, muchos fuegos. Luego una sola tribu con todos los fuegos juntos. El Culto nació de esa tribu.'}}r.hp=Math.max(1,r.hp-9);return {ok:false,m:'−9 vida.',s:'Rascas demasiado. El techo suelta piedra y ceniza caliente encima de ti.'}}],
@@ -1510,7 +1510,8 @@ function cave(i){
     checkpoint('reward');
     const side=chosen==='e1'?'a':'b',narr=r.s||story[chosen==='e1'?5:6]||'';
     const head=r.ok===true?'SALIÓ BIEN':r.ok===false?'SALIÓ MAL':'RESULTADO';
-    const o2=ov(immersiveScene('CONSECUENCIA',ev.t,r.k||'e'+i+side,narr.trim(),'','<div class="chapterOutcome'+(r.ok===false?' v19bad':r.ok===true?' v19good':'')+'"><span>'+head+'</span><b>'+r.m+'</b></div><button class="big sceneContinue" id="ok">Seguir</button>'),'storyView immersiveStory');
+    const key=r.k||(r.ok===false&&typeof V19ART!=='undefined'&&V19ART['e'+i+'f']?'e'+i+'f':'e'+i+side);
+    const o2=ov(immersiveScene('CONSECUENCIA',ev.t,key,narr.trim(),'','<div class="chapterOutcome'+(r.ok===false?' v19bad':r.ok===true?' v19good':'')+'"><span>'+head+'</span><b>'+r.m+'</b></div><button class="big sceneContinue" id="ok">Seguir</button>'),'storyView immersiveStory');
     o2.onclick=e2=>{if(!e2.target.closest('#ok'))return;closeOv();const nx=()=>cardChoice('<h2>Sigues avanzando</h2>','',nextStep);run.gotItem?itemPop(run.gotItem,nx):nx()}};
 }
 function endRun(won,fall){
@@ -2729,8 +2730,8 @@ const words=(txt,step,start=0)=>txt.split(' ').map((w,i)=>'<span class="v18w" st
 const STORY=[
  {art:V19ART.hist1.now,t:'Las bestias aprendieron',s:'Los lobos cazan con plan. Los mamuts entierran a sus viejos. Cada especie quiere la tierra para ella sola.',pace:95,kb:'a'},
  {art:V19ART.hist2.now,t:'Hubo otras tribus',s:'Tenían fuego, como la tuya. De unas quedan pinturas en las cuevas. De otras, ni el nombre.',pace:105,kb:'b'},
- {bosses:1,t:'Tres pueblos quieren tu fuego',s:'El Clan Colmillo lo cambió por la manada. El Pueblo del Mamut quiere que te vayas. El Culto de la Brasa lo quiere para quemar.',pace:80,kb:'c'},
- {art:V19ART.hist4.now,t:'El Fuego Común',s:'Tu tribu es la última que lo comparte. Sal a cazar, vuelve y hazlo crecer. Las otras tribus también tuvieron que elegir.',pace:85,kb:'d'}
+ {bosses:1,t:'Tres pueblos, tres leyes',s:'El Clan Colmillo apagó su fuego por la manada. El Pueblo del Mamut quiere que te vayas. El Culto de la Brasa quiere el fuego solo para él.',pace:80,kb:'c'},
+ {art:V19ART.hist4.now,t:'El Fuego Común',s:'Tu tribu es la última que lo comparte. Las que lo guardaron para sí se apagaron. Caza, vuelve con botín y vence a los tres jefes.',pace:85,kb:'d'}
 ];
 function v18Story(done=()=>{}){
  if($('v18story'))return;
