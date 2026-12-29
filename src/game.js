@@ -1,5 +1,4 @@
 
-
 {
 const $=id=>document.getElementById(id);
 const ART=JSON.parse($('artsz').textContent);
@@ -280,13 +279,13 @@ function landImg(cv,t,mode){
   if(cv.id==='vland'){const r=$('scene').getBoundingClientRect();horizon=r.top+r.height*.37;}
   else{horizon=L.free*(L.lnd?.61:.61);}
   horizon=Math.round(Math.min(H-1,Math.max(1,horizon)));
-  const scale=Math.max(W/iw,horizon/cut),sw=W/scale,sh=horizon/scale,sx=(iw-sw)/2;
-  c.drawImage(im,sx,cut-sh,sw,sh,0,0,W,horizon);
-  // Use the same horizontal crop for the floor, continuous at the edge.
+  // Uniform crop: align the ground without stretching the image separately.
   const floorEnd=cv.id==='vland'?$('scene').getBoundingClientRect().bottom+45:L.free+66;
   const depth=Math.min(H-horizon,Math.max(1,floorEnd-horizon));
-  c.fillStyle='#1b111b';c.fillRect(0,horizon,W,H-horizon);
-  c.drawImage(im,sx,cut,sw,ih-cut,0,horizon,W,depth);
+  const scale=Math.max(W/iw,horizon/cut,depth/(ih-cut));
+  c.fillStyle='#1b111b';c.fillRect(0,0,W,H);
+  c.save();c.beginPath();c.rect(0,0,W,horizon+depth);c.clip();
+  c.drawImage(im,(W-iw*scale)/2,horizon-cut*scale,iw*scale,ih*scale);c.restore();
   if(horizon+depth<H){const shade=c.createLinearGradient(0,horizon+depth-46,0,horizon+depth);shade.addColorStop(0,'#1b111b00');shade.addColorStop(1,'#1b111b');c.fillStyle=shade;c.fillRect(0,horizon+depth-46,W,46);}
   return true;
 }
@@ -350,10 +349,10 @@ function drawVillage(){
  document.body.classList.toggle('land',isLand());
  $('vres').innerHTML=RES.map(([k,i,n])=>'<span data-digits="'+Math.min(4,String(S.res[k]||0).length)+'" aria-label="'+(S.res[k]||0)+' '+n+'"><img alt="" src="art/v12/icon_'+i+'.webp">'+(S.res[k]||0)+'</span>').join('');
  const sc=$('scene');
- sc.innerHTML=BLD.map(b=>{
+ sc.innerHTML='<div class="v17-sceneComposition">'+BLD.map(b=>{
   const l=S.lv[b.id],r=V12_TILES[b.id],on=S.sel===b.id,upgrade=l<b.max&&!villageGate(l+1)&&canPay(b.cost(l+1));
   return '<button class="v12-building '+(on?'sel':'')+'" style="'+v12rect(r)+'" data-b="'+b.id+'" data-level="'+l+'" aria-label="'+b.n+' nivel '+l+'" aria-pressed="'+on+'"><img class="v12-art" alt="" draggable="false" src="art/v12/scene_'+b.id+'.webp"><span class="v12-tag" style="'+v12rect(V12_TAG[b.id],r)+'">Nv '+l+'</span>'+(upgrade?'<span class="v12-up" aria-label="Mejora disponible">↑</span>':'')+'</button>';
- }).join('')+'<div class="v12-hero" aria-label="Tu personaje" style="'+v12rect(V12_TILES.hero)+'"><img alt="" src="art/v12/scene_hero.webp"></div>';
+ }).join('')+'<div class="v12-hero" aria-label="Tu personaje" style="'+v12rect(V12_TILES.hero)+'"><img alt="" src="art/v12/scene_hero.webp"></div></div>';
  const b=BLD.find(x=>x.id===S.sel)||BLD[0],l=S.lv[b.id],mx=l>=b.max,cost=mx?{}:b.cost(l+1),lock=mx?'':villageGate(l+1);
  Object.keys(cost).forEach(k=>{if(!cost[k])delete cost[k]});
  const icoPath=b.id==='hoguera'?'art/v12/flame.webp':'art/'+b.s+'.webp';
@@ -750,15 +749,16 @@ function fitWorld(){
  const w=$('geoViewport'),world=$('geoWorld');if(!w||!world)return;
  const W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;
  const portrait=!isLand();
- const width=geoZoom?Math.min(W,H*(portrait?.5:.61)):W;
- const height=geoZoom?H:(portrait?Math.max(W*2.37,H*1.74):Math.max(W*1.94,H*1.65));
+ const ratio=portrait?512/1024:508/1024;
+ const width=geoZoom?Math.min(W,H*ratio):Math.max(W,H*ratio);
+ const height=width/ratio;
  world.style.width=width+'px';world.style.height=height+'px';world.style.left=(W-width)/2+'px';
  const y=nodePos(run.step,0,1)[1]/100*height;
  const heroPct=run.step?Math.min(97,nodePos(run.step-1,run.path[run.step-1],run.map[run.step-1].length)[1]+3.2):97;
  const focal=portrait?heroPct/100*height-H*.88:y-H*.57;
  const offset=geoZoom?0:Math.max(0,Math.min(height-H,focal));
- world.style.top=-offset+'px';
- const box=$('miniViewBox');if(box){box.style.top=(offset/height*100)+'%';box.style.height=(H/height*100)+'%'}
+ world.style.top=(geoZoom?(H-height)/2:-offset)+'px';
+ const box=$('miniViewBox');if(box){box.style.top=(offset/height*100)+'%';box.style.height=Math.min(100,H/height*100)+'%'}
  w.classList.toggle('zoomedOut',geoZoom);
  $('miniToggle')?.setAttribute('aria-expanded',String(geoZoom));
  const miniLabel=$('miniToggle')?.querySelector('b');if(miniLabel)miniLabel.textContent=geoZoom?'ACERCAR':'MAPA ⤢';
@@ -1646,12 +1646,40 @@ function loseFight(){clearInterval(window._tick);F.hand.forEach(c=>c._el&&c._el.
 
 /* ---------- boot ---------- */
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{layout();if($('village').classList.contains('on'))drawVillage();if(F)land($('fland'),TERR[run.t],'fight');if(run&&$('map').classList.contains('on'))drawMap()},120)});
+
+function showIntroV16(){
+  const box=$('introV16'),vid=$('introVideoV16'),skip=$('introSkipV16'),play=$('introStartV16');
+  const params=new URLSearchParams(location.search);
+  if(params.get('intro')==='0')return;
+  let closed=false,watchdog;
+  box.hidden=false;vid.muted=muted;music(false);
+  function finish(){
+    if(closed)return;closed=true;clearTimeout(watchdog);
+    vid.pause();box.hidden=true;document.removeEventListener('keydown',escapeIntro);
+    document.removeEventListener('visibilitychange',pauseIntro);
+    if(!muted)music(true,0);
+  }
+  function escapeIntro(e){if(e.key==='Escape'){e.preventDefault();finish()}}
+  function pauseIntro(){if(document.hidden)vid.pause();else if(!closed&&play.hidden)begin()}
+  function begin(){
+    clearTimeout(watchdog);play.hidden=true;
+    vid.play().catch(()=>{if(!closed)play.hidden=false});
+    watchdog=setTimeout(()=>{if(!closed&&(vid.readyState<2||vid.error))finish()},12000);
+  }
+  skip.onclick=finish;play.onclick=begin;
+  vid.addEventListener('ended',finish,{once:true});vid.addEventListener('error',finish,{once:true});
+  document.addEventListener('keydown',escapeIntro);
+  document.addEventListener('visibilitychange',pauseIntro);
+  begin();
+}
+
 function start(d){
   S=Object.assign(fresh(),(d&&d.save)||load()||{});const f=fresh();S.lv=Object.assign(f.lv,S.lv);S.res=Object.assign(f.res,S.res);S.eq=Object.assign(f.eq,S.eq);
   if(!S.items||!S.items.includes('garrote'))S.items=['garrote',...(S.items||[])];S.ilv=S.ilv||{};S.jerky=S.jerky||0;S.asc=S.asc||0;S.ascMax=S.ascMax||0;
   if(!validCheckpoint(S.active))delete S.active;
   muted=!!S.mute;layout();show('title');
   drawTitleRes();const t=$('tland');land(t,TERR[0],'vill');$('thero').innerHTML=frontHTML(Math.max(3,Math.min(8,Math.floor(Math.min(innerWidth,innerHeight)*.42/44))));
+  showIntroV16();
 }
 
 // Vista móvil. Comparte la mano y el evento de juego con el abanico.
@@ -1859,5 +1887,4 @@ function warmArt(){
 window.addEventListener('load',warmArt,{once:true});
 Promise.race([Promise.all(imgs),wait(2000)]).then(()=>window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{}));
 }
-
 
