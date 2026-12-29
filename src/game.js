@@ -1597,10 +1597,12 @@ async function v18enemyCard(c,f){
  const s0=Math.max(.18,Math.min(.6,(sr.height||60)/(er.height||300))),txt=ecText(c).length;
  const hit=c.a||c.psn||c.brn||c.wk||c.sap||c.thief||c.curse,to=(hit?$('pl'):$('foe')).getBoundingClientRect(),T=v18center(to);
  // Sitio de lectura: el centro de la escena, pero sin tapar las barras de vida ni el aviso; en celular, algo más pequeña.
- let rs=v18phone()?.82:1,ry=0;const bot=$('bot')?.getBoundingClientRect(),bars=['plinfo','foeinfo','env'].map(id=>$(id)?.getBoundingClientRect()).filter(r=>r&&r.width);
+ let rs=v18phone()?.82:1,ry=0;const bot=$('bot')?.getBoundingClientRect(),bars=['plinfo','foeinfo','env','v15rule'].map(id=>{const e=$(id);return e&&!e.hidden?e.getBoundingClientRect():null}).filter(r=>r&&r.width);
  const box=()=>({l:E.x-er.width*rs/2,r:E.x+er.width*rs/2,t:E.y+ry-er.height*rs/2,b:E.y+ry+er.height*rs/2});
  for(const z of bars){const b=box();if(b.l<z.right&&b.r>z.left&&b.t<z.bottom+6&&b.b>z.top)ry+=z.bottom+6-b.t}
- const lim=bot&&bot.height?bot.top-6:innerHeight-6;if(box().b>lim){const t0=box().t;rs=Math.max(.55,(lim-t0)/er.height);ry=t0+er.height*rs/2-E.y}
+ // Primero cabe sobre la barra de abajo; si así queda muy pequeña (celular acostado), puede bajar sobre la mano, que en el turno rival no se usa.
+ let lim=bot&&bot.height?bot.top-6:innerHeight-6;if((lim-box().t)/er.height<.72)lim=innerHeight-8;
+ if(box().b>lim){const t0=box().t;rs=Math.max(.55,(lim-t0)/er.height);ry=t0+er.height*rs/2-E.y}
  g.set(ec,{x:S0.x-E.x,y:S0.y-E.y,scale:s0,rotation:10,opacity:1,transformOrigin:'50% 50%'});g.set(flip,{rotationY:180,transformPerspective:900});
  sfx.flip();
  // Lectura: más tiempo la primera vez que el jugador ve esa carta en la pelea; las repetidas pasan más rápido.
