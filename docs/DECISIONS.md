@@ -18,3 +18,11 @@
 | Dic 27 | Tribu y Evento fuera del menú | El juego no tiene nada que mostrar ahí todavía; un botón vacío confunde |
 | Dic 27 | Texto de las cartas lo pone el juego, no la imagen | Para que se lea y se pueda cambiar; números escritos en imágenes de ChatGPT son de ejemplo |
 | Dic 27 | Marco y reverso de carta sacados de la hoja de interfaz de ChatGPT | Es la dirección visual que eligió Marvic |
+| Dic 29 (V18) | El rival planifica toda su cadena al empezar tu turno y la intención enseña el total | Las muertes llegaban por daño que no se veía (solo se anunciaba la 1.ª carta) |
+| Dic 29 (V18) | La Racha sube solo al cambiar de tipo; la primera carta del turno no suma | Antes ganaba "juega lo barato primero"; ahora alternar es una decisión |
+| Dic 29 (V18) | Vida del Bosque +35% y mínimo 26 (el pedido era +20%) | Con +20% los bots ganaban en el turno 1 el 18% y la media era 2.3 turnos; con +35%/26 es 8% y 2.6 |
+| Dic 29 (V18) | Una sola ley por jefe (quitadas Coraza tribal, Estampida y Ritual) | Una regla que se lee en el mapa; las anteriores eran ventajas del jefe sin salida clara |
+| Dic 29 (V18) | Rastreadora: solo la primera carta guardada por turno | Con todas las guardadas ganaba 69% de cacerías contra 13-19% de los otros |
+| Dic 29 (V18) | Caza rápida por turnos (2/3/3) y el reloj muestra turnos | El reloj contaba segundos pero el bono era por turnos; con ≤3 salía casi siempre |
+| Dic 29 (V18) | Tambor: la carta enseña su coste real y el aviso va en el panel | Poner 0 en toda la mano mentía: solo una sale gratis |
+

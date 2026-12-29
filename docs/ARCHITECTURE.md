@@ -20,7 +20,7 @@ Todo el juego es una sola página. `tools/build.py` copia `src/game.css` dentro 
 | equipment | `equip()`, `equipScreen()`, `itemPop()`, `dropItem()` |
 | run & map | `startRun()`, `genMap()` (7 pasos, 2 caminos), `drawMap()`, `nextStep()` |
 | overlays | `ov()`, `cardHTML()`, `showDeck()`, `camp()`, `cardChoice()`, `treasure()`, `cave()`, `endRun()` |
-| fight | `mkFoe()`, `foeE()` (energía rival), `foeDraw()`, `startFight()`, `layout()` (medidas en `L`), `foeScale()`, `drawFoe()`, `drawPl()`, `layHand()` (abanico), `deal()`, `envTick()`, `startTurn()`, `checkAuto()` (fin de turno automático), jugar carta, botón Terminar turno (`$('endt').onclick`: turno rival en bucle de combo), `foePlay()`, `checkPhase()`, `winFight()`, `loseFight()` |
+| fight | `mkFoe()`, `foeE()` (energía rival), `foeQ()`/`foeDraw()` (cola de cartas del rival), `foePlan()` (cadena que jugará), `foeForecast()` (total anunciado), `intentHTML()` (intención sobre el rival), `startFight()`, `layout()` (medidas en `L`), `foeScale()`, `drawFoe()`, `drawPl()`, `layHand()` (abanico), `deal()`, `envTick()`, `startTurn()`, `checkAuto()` (fin de turno automático), jugar carta, botón Terminar turno (`$('endt').onclick`: turno rival en bucle de combo), `foePlay()`, `checkPhase()`, `winFight()`, `loseFight()` |
 | boot | espera a que carguen las imágenes y llama `start()` (o `claude.hot.ready(start)` cuando corre como artifact de Claude) |
 
 ## Estado
@@ -30,6 +30,8 @@ Todo el juego es una sola página. `tools/build.py` copia `src/game.css` dentro 
 - `L`: medidas de la pantalla de pelea, se recalcula en `layout()`.
 
 ## Pruebas (tests/)
-- `bots.js <persona> <cacerías>`: un bot juega cacerías completas y revisa que el héroe y el rival estén en pantalla, que la aldea tenga 6 edificios y que no haya errores. Personas: novato, casual, agresivo, impaciente, defensivo, optimizador. Con `T=0|1|2` empieza con aldea mejorada en ese territorio.
+- `bots.js <persona> <cacerías>`: un bot juega cacerías completas (aldea v12, mentor, escenas de fogata y cueva, premios) y revisa héroe, rival y errores. Juega las cartas llamando a `window.__tribu.play(i)` y no depende de gestos. Personas: novato, casual, agresivo, impaciente, defensivo, optimizador. `T=0|1|2` aldea mejorada en ese territorio; `MENTOR=` fija el mentor; `JSON=1` salida JSON; `DUMP=archivo` vuelca cada pelea.
+- `medir.js [cacerías] [procesos] [personas]`: corre bots en paralelo y da % de peleas normales ganadas en el turno 1, turnos medios por tipo, victorias de élite y jefe, y turnos en que el rival pegó más de lo anunciado (debe ser 0). `analiza.js <dump> [foe|mentor|persona]`: lo mismo por rival o mentor.
+- `window.__tribu` (final de la sección fight en game.js): gancho de pruebas con S, run, F, busy, play, forecast, startRun, startFight, drawMap. `window.__tribuStats` (solo si existe) recibe una fila por turno rival y por pelea.
 - `arbol.js`: compra un nodo del árbol. `reset.js`: prueba Empezar de cero.
 - Corren en jsdom con los temporizadores acelerados; no prueban cómo se ve.

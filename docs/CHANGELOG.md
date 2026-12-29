@@ -1,4 +1,16 @@
 # Versiones
+- **V18 · Jugabilidad (Dic 29, 2026):**
+  - Intención completa del rival: al empezar tu turno el rival arma la cadena que podrá pagar (hasta 3 cartas) y sobre él ves el total: daño (ya con Furia y Carga), Bloqueo, cuántas cartas trae e iconos de efectos (veneno, quema, débil...). Las cartas siguen boca abajo, solo se ve el color de cada reverso. Se recalcula si cambias algo (Débil, Furia del jefe). Bots: 0 de 1085 turnos rivales pegaron más de lo anunciado (antes 23%, hasta +36).
+  - Racha: sube 1 solo si juegas una carta de otro tipo que la anterior (ataque, defensa, habilidad/poder). Debajo dice "Otro tipo: +1"; las cartas que la suben brillan en rosa; al subir sale "¡Racha +N!".
+  - Rivales normales del Bosque: +35% de vida y mínimo 26.
+  - Cartas: siempre enseñan su número real ("Daño 8"); el efecto del Bloqueo rival solo sale en la vista previa. Mismo texto en premio y en mano. Tambor ya no pone 0 en toda la mano: aviso "Próxima carta: gratis". Un solo término: Bloqueo (Rompe escudos → Martillo de esquirlas, Escudo de mamut → Muralla de mamut, Escudo de púas → Coraza de púas; rivales: Guardia de cuero, Guardia del jefe).
+  - Mentores con regla: Rastreadora (la primera carta guardada que juegas cada turno cuesta 1 menos), Forjador (tu Bloqueo baja a la mitad en vez de perderse; mazo Hacha + Embestida), Chamán (la Quema del rival no baja).
+  - Jefes con ley: Colmillo Rojo (3+ cartas en un turno: +2 Furia), Mamut lanudo (golpes de menos de 6 hacen 0), Mamut de lava (tu Quema te quema la mitad). Se lee en el mapa, la fogata, el banner de la pelea y el chip de reglas. Quitadas Coraza tribal, Estampida y Ritual. El jefe deja trofeo completo (los 3 materiales ×4 y 6 huesos).
+  - Caza rápida ×1.25: ganar en 2 turnos (normal), 3 (élite) o 3 (jefe). El reloj ahora cuenta turnos (⌛ 1/2).
+  - ¡Remate!: matar con 4 o más de sobra da +1 hueso.
+  - Clima: la Ventisca, el Viento y la Ceniza se anuncian el turno anterior (banner y panel de intención).
+  - Textos: "X entra a tu mazo"; en la aldea "Cacerías ganadas".
+  - Pruebas: tests/bots.js reescrito para el flujo V17 (juega por window.__tribu), tests/medir.js (balance en paralelo), tests/analiza.js (por rival y mentor).
 - **Repo (Dec 27, 2026):** primera subida a GitHub con documentación; sin referencias de Pinterest.
 - **v6.2 (Dec 27, 2026):** botón Empezar de cero con confirmación.
 - **v6.1:** inicio con menú (Aldea, Cacería, Equipo, Árbol, JUGAR) y Árbol de la tribu con 4 ramas.
